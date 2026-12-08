@@ -12,84 +12,754 @@
   --atlas-card: #fffcf5;
   --atlas-text: #262621;
   --atlas-accent: #963d2b;
-  --atlas-line: color-mix(in srgb, var(--atlas-text) 26%, var(--atlas-bg));
-  --atlas-wash: color-mix(in srgb, var(--atlas-accent) 12%, var(--atlas-card));
-  --atlas-mono: 'IBM Plex Mono', 'Courier Prime', ui-monospace, monospace;
+  --atlas-on-accent: #fffdf9;
+  --atlas-line: color-mix(in srgb, var(--atlas-text) 14%, var(--atlas-bg));
+  --atlas-line-strong: color-mix(in srgb, var(--atlas-text) 28%, var(--atlas-bg));
+  --atlas-muted: color-mix(in srgb, var(--atlas-text) 62%, var(--atlas-bg));
+  --atlas-subtle: color-mix(in srgb, var(--atlas-text) 4%, var(--atlas-card));
+  --atlas-wash: color-mix(in srgb, var(--atlas-accent) 11%, var(--atlas-card));
+  --atlas-wash-strong: color-mix(in srgb, var(--atlas-accent) 18%, var(--atlas-card));
+  --atlas-surface-glass: color-mix(in srgb, var(--atlas-bg) 86%, transparent);
+  --atlas-shadow-sm: 0 1px 2px rgba(15, 16, 18, .06), 0 4px 12px rgba(15, 16, 18, .04);
+  --atlas-shadow-md: 0 4px 10px rgba(15, 16, 18, .09), 0 14px 28px rgba(15, 16, 18, .08);
+  --atlas-shadow-lg: 0 12px 28px rgba(10, 12, 16, .18), 0 24px 52px rgba(10, 12, 16, .14);
+  --atlas-serif: 'Iowan Old Style', 'Palatino Linotype', 'Baskervville', Georgia, 'Songti SC', 'STSong', serif;
+  --atlas-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Source Sans 3', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --atlas-mono: 'SF Mono', ui-monospace, 'IBM Plex Mono', 'Courier Prime', Menlo, monospace;
+  --atlas-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --atlas-sticky-offset: 8.5rem;
 }
-body { margin: 0; font: 16px/1.6 'Source Sans 3', Arial, sans-serif; background: var(--atlas-bg); color: var(--atlas-text); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15.5px/1.62 var(--atlas-sans);
+  background: var(--atlas-bg);
+  color: var(--atlas-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms var(--atlas-ease), color 220ms var(--atlas-ease);
+}
 [hidden] { display: none !important; }
-.atlas-wrap { max-width: 76rem; width: calc(100% - 2rem); margin-inline: auto; }
-.atlas-header { padding-top: clamp(1.25rem, 4vw, 3rem); }
-.atlas-masthead { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem; }
-.atlas-kicker { margin: 0; font: 700 .8rem/1.6 var(--atlas-mono); letter-spacing: .12em; }
-.atlas-header h1 { font: 700 clamp(1.85rem, 5vw, 4rem)/1.1 'Baskervville', Georgia, serif; margin: .4rem 0; letter-spacing: -.035em; }
-.atlas-meta { margin: .4rem 0; font-size: .875rem; }
+.atlas-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 40;
+  pointer-events: none;
+  background: transparent;
+}
+.atlas-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--atlas-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+.atlas-wrap { max-width: 78rem; width: calc(100% - 2.5rem); margin-inline: auto; }
+.atlas-header { padding-top: clamp(1.25rem, 3.6vw, 2.5rem); padding-bottom: 1rem; }
+.atlas-masthead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 1rem 1.5rem; }
+.atlas-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  font: 700 .75rem/1.4 var(--atlas-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--atlas-accent);
+}
+.atlas-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--atlas-accent);
+  flex-shrink: 0;
+}
+.atlas-header h1 {
+  font: 700 clamp(1.9rem, 4.4vw, 3.35rem)/1.08 var(--atlas-serif);
+  margin: .35rem 0 .45rem;
+  letter-spacing: -.03em;
+}
+.atlas-lead {
+  margin: 0 0 .65rem;
+  max-width: 44rem;
+  font-size: .95rem;
+  line-height: 1.58;
+  color: var(--atlas-muted);
+}
+.atlas-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .85rem;
+  font-size: .82rem;
+  color: var(--atlas-muted);
+}
+.atlas-meta { margin: 0; font-size: .82rem; color: var(--atlas-muted); font-variant-numeric: tabular-nums; }
+.atlas-kbd-tip { display: inline-flex; align-items: center; gap: .3rem; }
+.atlas-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: .05rem .35rem;
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 4px;
+  background: var(--atlas-card);
+  color: var(--atlas-text);
+  font: 600 .72rem/1.3 var(--atlas-mono);
+  box-shadow: 0 1px 0 var(--atlas-line);
+}
 .atlas-theme { position: relative; }
 .atlas-theme summary, .atlas-button, .atlas-tab {
   box-sizing: border-box;
-  min-height: 44px;
+  min-height: 38px;
   border: 1px solid var(--atlas-line);
-  border-radius: 5px;
-  padding: .5rem .75rem;
+  border-radius: 8px;
+  padding: .42rem .75rem;
   background: var(--atlas-card);
   color: var(--atlas-text);
-  font: inherit;
+  font: 500 .875rem/1.2 var(--atlas-sans);
   cursor: pointer;
+  transition: background-color 150ms var(--atlas-ease), border-color 150ms var(--atlas-ease), color 150ms var(--atlas-ease), transform 120ms var(--atlas-ease), box-shadow 150ms var(--atlas-ease);
 }
-.atlas-theme summary { width: max-content; }
-.atlas-theme[open] summary { background: var(--atlas-wash); }
-.atlas-palette { position: absolute; z-index: 2; right: 0; width: min(27rem, 100vw - 4rem); padding: 1rem; margin-top: .5rem; border: 1px solid var(--atlas-line); border-radius: 8px; background: var(--atlas-card); box-shadow: 0 8px 24px #0002; }
-.atlas-palette > p { margin-top: 0; font-size: .875rem; }
-.atlas-palette > p:last-child { margin: .5rem 0 0; }
+.atlas-theme summary:active, .atlas-button:not(:disabled):active, .atlas-tab:active { transform: scale(0.97); }
+.atlas-theme summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  width: max-content;
+  min-height: 40px;
+  padding: .45rem .82rem;
+  list-style: none;
+  box-shadow: var(--atlas-shadow-sm);
+}
+.atlas-theme summary::-webkit-details-marker { display: none; }
+.atlas-theme-dots { display: inline-flex; align-items: center; gap: 3px; }
+.atlas-theme-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--atlas-text) 22%, transparent);
+}
+.atlas-theme-dot--bg { background: var(--atlas-bg); }
+.atlas-theme-dot--accent { background: var(--atlas-accent); }
+.atlas-theme-dot--text { background: var(--atlas-text); }
+.atlas-theme-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--atlas-muted);
+  transition: transform 180ms var(--atlas-ease);
+}
+.atlas-theme[open] summary {
+  background: var(--atlas-wash);
+  border-color: color-mix(in srgb, var(--atlas-accent) 45%, var(--atlas-line));
+}
+.atlas-theme[open] .atlas-theme-chevron { transform: rotate(180deg); }
+@keyframes atlas-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.atlas-palette {
+  position: absolute;
+  z-index: 35;
+  right: 0;
+  width: min(26.5rem, 100vw - 2.5rem);
+  padding: 1rem;
+  margin-top: .5rem;
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 12px;
+  background: var(--atlas-card);
+  box-shadow: var(--atlas-shadow-lg);
+  transform-origin: top right;
+  animation: atlas-pop-in 180ms var(--atlas-ease);
+}
+.atlas-palette-title {
+  margin: 0 0 .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--atlas-muted);
+  text-transform: uppercase;
+}
+.atlas-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  margin-bottom: .9rem;
+}
+.atlas-preset {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 38px;
+  padding: .4rem .6rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-subtle);
+  color: var(--atlas-text);
+  font: 600 .82rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms var(--atlas-ease), border-color 150ms var(--atlas-ease), transform 120ms var(--atlas-ease);
+}
+.atlas-preset:active { transform: scale(0.97); }
+.atlas-preset[aria-pressed='true'] {
+  border-color: var(--atlas-accent);
+  background: var(--atlas-wash);
+}
+.atlas-preset-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--atlas-text) 8%, transparent);
+  flex-shrink: 0;
+}
+.atlas-preset-swatch span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 127, 127, .28);
+}
+.atlas-palette > p { margin-top: 0; margin-bottom: .65rem; font-size: .82rem; color: var(--atlas-muted); }
+.atlas-palette > p:last-child { margin: .55rem 0 0; }
 .atlas-palette > p:empty { display: none; }
 .atlas-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .75rem; }
-.atlas-colors fieldset { display: grid; grid-template-columns: 44px minmax(0, 1fr); min-inline-size: 0; padding: .4rem; gap: .35rem; margin: 0; border: 1px solid var(--atlas-line); border-radius: 5px; }
-.atlas-colors legend { font-size: .82rem; padding-inline: .25rem; }
-.atlas-colors input, #atlas-search { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--atlas-line); border-radius: 5px; background: var(--atlas-card); color: var(--atlas-text); }
-.atlas-colors input[type='text'] { padding: .35rem; font: .875rem var(--atlas-mono); }
-.atlas-colors input[type='color'] { padding: 3px; cursor: pointer; }
-.atlas-colors [aria-invalid='true'] { border: 2px dashed currentColor; }
-#atlas-nav { display: flex; flex-wrap: wrap; gap: .4rem; border-block: 1px solid var(--atlas-line); margin-top: 1.25rem; padding: .55rem 0; }
-.atlas-tab { border-color: transparent; background: transparent; font-weight: 600; }
-.atlas-tab[aria-pressed='true'] { border-color: var(--atlas-accent); box-shadow: inset 0 -3px var(--atlas-accent); background: var(--atlas-wash); }
-.atlas-searchbar { display: grid; grid-template-columns: auto minmax(0, 29rem) 1fr; align-items: center; gap: .65rem; padding-block: .75rem; border-bottom: 1px solid var(--atlas-line); }
-.atlas-searchbar label { font-weight: 600; }
-#atlas-search { padding: .5rem .75rem; font: inherit; }
-#atlas-search::placeholder { color: var(--atlas-text); opacity: .68; }
-#atlas-count { font-size: .875rem; justify-self: end; font-variant-numeric: tabular-nums; }
-#atlas-results { padding-bottom: 3rem; }
-.atlas-section { margin-top: 1.5rem; }
-.atlas-category { font-size: 1.28rem; margin: 0 0 .6rem; }
-.atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .75rem; }
-.atlas-card { display: flex; flex-direction: column; gap: .4rem; min-width: 0; padding: 1rem; background: var(--atlas-card); border: 1px solid var(--atlas-line); border-radius: 8px; scroll-margin-block-start: 1rem; }
+.atlas-colors fieldset {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  min-inline-size: 0;
+  padding: .35rem .4rem .4rem;
+  gap: .35rem;
+  margin: 0;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-subtle);
+}
+.atlas-colors legend { font-size: .78rem; padding-inline: .25rem; color: var(--atlas-muted); font-weight: 600; }
+.atlas-colors input, #atlas-search, #atlas-type-filter {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 7px;
+  background: var(--atlas-card);
+  color: var(--atlas-text);
+  transition: border-color 150ms var(--atlas-ease), box-shadow 150ms var(--atlas-ease), background-color 150ms var(--atlas-ease);
+}
+.atlas-colors input[type='text'] { padding: .3rem .45rem; font: .82rem var(--atlas-mono); }
+.atlas-colors input[type='color'] { padding: 2px; cursor: pointer; }
+.atlas-colors [aria-invalid='true'] { border: 2px dashed var(--atlas-accent); }
+.atlas-palette-footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+
+/* Sticky toolbar */
+.atlas-toolbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--atlas-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-block: 1px solid var(--atlas-line);
+  transition: background-color 220ms var(--atlas-ease), box-shadow 180ms var(--atlas-ease), border-color 180ms var(--atlas-ease);
+}
+.atlas-toolbar-wrap.is-stuck {
+  box-shadow: 0 6px 20px rgba(15, 16, 18, .09);
+}
+.atlas-toolbar { padding-block: .55rem .6rem; display: grid; gap: .5rem; }
+.atlas-nav-shell { position: relative; min-width: 0; }
+#atlas-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  gap: .35rem;
+  padding: .1rem .05rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#atlas-nav::-webkit-scrollbar { display: none; }
+.atlas-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: .36rem .72rem;
+  border-radius: 999px;
+  border-color: transparent;
+  background: transparent;
+  font-weight: 600;
+  font-size: .855rem;
+  white-space: nowrap;
+}
+.atlas-tab-count {
+  font: 600 .72rem/1 var(--atlas-mono);
+  padding: .16rem .38rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--atlas-text) 7%, transparent);
+  color: var(--atlas-muted);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms var(--atlas-ease), color 150ms var(--atlas-ease);
+}
+.atlas-tab[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--atlas-accent) 42%, transparent);
+  background: var(--atlas-accent);
+  color: var(--atlas-on-accent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--atlas-accent) 26%, transparent);
+}
+.atlas-tab[aria-pressed='true'] .atlas-tab-count {
+  background: color-mix(in srgb, var(--atlas-on-accent) 20%, transparent);
+  color: var(--atlas-on-accent);
+}
+.atlas-searchbar {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) auto 1fr;
+  align-items: center;
+  gap: .55rem .7rem;
+}
+.atlas-search-field { position: relative; display: flex; align-items: center; min-width: 0; }
+.atlas-search-icon {
+  position: absolute;
+  left: .72rem;
+  width: 15px;
+  height: 15px;
+  color: var(--atlas-muted);
+  pointer-events: none;
+}
+#atlas-search {
+  padding: .42rem 2.4rem .42rem 2.2rem;
+  font: inherit;
+  font-size: .9rem;
+  border-radius: 9px;
+}
+#atlas-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+#atlas-search::placeholder { color: var(--atlas-muted); opacity: .88; }
+#atlas-search:focus, #atlas-type-filter:focus {
+  outline: none;
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--atlas-accent) 16%, transparent);
+}
+.atlas-search-kbd {
+  position: absolute;
+  right: .55rem;
+  pointer-events: none;
+}
+.atlas-search-clear {
+  position: absolute;
+  right: .32rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--atlas-muted);
+  cursor: pointer;
+  transition: background-color 140ms var(--atlas-ease), color 140ms var(--atlas-ease);
+}
+.atlas-type-wrap { display: inline-flex; align-items: center; gap: .4rem; }
+.atlas-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+#atlas-type-filter {
+  width: auto;
+  padding: .38rem 1.85rem .38rem .68rem;
+  font: 500 .84rem/1.2 var(--atlas-sans);
+  border-radius: 9px;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--atlas-muted) 50%), linear-gradient(135deg, var(--atlas-muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+#atlas-count {
+  font-size: .82rem;
+  justify-self: end;
+  color: var(--atlas-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Main results & sections */
+#atlas-results { padding-bottom: 4.5rem; }
+.atlas-section { margin-top: 2rem; }
+.atlas-section-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .9rem;
+}
+.atlas-section-num {
+  font: 700 .74rem/1 var(--atlas-mono);
+  letter-spacing: .06em;
+  color: var(--atlas-accent);
+  padding: .24rem .44rem;
+  border-radius: 5px;
+  background: var(--atlas-wash);
+}
+.atlas-category {
+  font: 700 1.24rem/1.2 var(--atlas-sans);
+  letter-spacing: -.015em;
+  margin: 0;
+}
+.atlas-section-count {
+  font: 600 .78rem/1 var(--atlas-mono);
+  color: var(--atlas-muted);
+  font-variant-numeric: tabular-nums;
+}
+.atlas-section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--atlas-line);
+}
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr));
+  gap: 1rem;
+}
+.atlas-card {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1.05rem 1.1rem 1rem;
+  background: var(--atlas-card);
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  box-shadow: var(--atlas-shadow-sm);
+  scroll-margin-block-start: var(--atlas-sticky-offset);
+  transition: transform 180ms var(--atlas-ease), box-shadow 200ms var(--atlas-ease), border-color 180ms var(--atlas-ease), background-color 220ms var(--atlas-ease);
+}
+.atlas-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 22px;
+}
+.atlas-card-id {
+  font: 600 .72rem/1 var(--atlas-mono);
+  letter-spacing: .04em;
+  color: var(--atlas-muted);
+}
+.atlas-badges { display: inline-flex; align-items: center; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.atlas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .26rem;
+  padding: .16rem .48rem;
+  border-radius: 999px;
+  font: 600 .72rem/1.25 var(--atlas-sans);
+  background: var(--atlas-subtle);
+  border: 1px solid var(--atlas-line);
+  color: var(--atlas-muted);
+}
+.atlas-badge svg { width: 11px; height: 11px; flex-shrink: 0; }
+.atlas-badge--interactive {
+  background: var(--atlas-wash);
+  border-color: color-mix(in srgb, var(--atlas-accent) 26%, transparent);
+  color: var(--atlas-accent);
+}
+.atlas-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+}
 .atlas-term, .atlas-translation, .atlas-description, .atlas-hint, .atlas-stage-message, .atlas-distinction { margin: 0; overflow-wrap: anywhere; }
-.atlas-term { font: 700 1.4rem/1.15 'Baskervville', Georgia, serif; }
-.atlas-translation { font-weight: 600; }
-.atlas-description { margin-bottom: .15rem; }
-.atlas-demo-note { margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .5rem; font-size: .875rem; }
-.atlas-tag { padding: .1rem .35rem; border-radius: 3px; background: var(--atlas-wash); }
-.atlas-stage { box-sizing: border-box; min-block-size: 10rem; min-width: 0; padding: .75rem; overflow: auto; border: 1px solid #d6d5ce; border-radius: 6px; background: #eeede7; color: #232822; color-scheme: light; }
-.atlas-stage-message { font-size: .875rem; }
-.atlas-controls { display: flex; gap: .4rem; flex-wrap: wrap; }
-.atlas-button:disabled { cursor: default; opacity: .62; }
-.atlas-related { display: flex; flex-wrap: wrap; gap: 0 .65rem; align-items: center; padding-top: .3rem; border-top: 1px solid var(--atlas-line); font-size: .875rem; overflow-wrap: anywhere; }
-.atlas-related a { display: inline-flex; align-items: center; min-height: 44px; color: var(--atlas-text); text-decoration-color: var(--atlas-accent); text-underline-offset: .22em; }
-.atlas-distinction { font-size: .9rem; background: var(--atlas-wash); padding: .6rem; border-radius: 4px; }
-.atlas-highlight { outline: 2px solid var(--atlas-accent); outline-offset: -3px; }
-.atlas-wrap :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.atlas-card.atlas-highlight:focus-visible { outline-color: var(--atlas-accent); outline-offset: 2px; box-shadow: inset 0 0 0 1px var(--atlas-text); }
+.atlas-term {
+  font: 700 1.38rem/1.16 var(--atlas-serif);
+  letter-spacing: -.015em;
+}
+.atlas-copy {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  min-height: 30px;
+  padding: .2rem .5rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--atlas-muted);
+  font: 600 .74rem/1 var(--atlas-sans);
+  cursor: pointer;
+  transition: background-color 140ms var(--atlas-ease), border-color 140ms var(--atlas-ease), color 140ms var(--atlas-ease), transform 120ms var(--atlas-ease);
+}
+.atlas-copy svg { width: 13px; height: 13px; }
+.atlas-copy:active { transform: scale(0.95); }
+.atlas-copy.is-copied {
+  background: var(--atlas-wash);
+  border-color: color-mix(in srgb, var(--atlas-accent) 34%, transparent);
+  color: var(--atlas-accent);
+}
+.atlas-translation { font-weight: 600; font-size: .92rem; color: var(--atlas-muted); }
+.atlas-description { font-size: .94rem; line-height: 1.55; color: var(--atlas-text); }
+.atlas-demo-note {
+  margin-top: .1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem .45rem;
+  padding: .42rem .58rem;
+  border-radius: 7px;
+  background: var(--atlas-subtle);
+  border: 1px solid color-mix(in srgb, var(--atlas-line) 65%, transparent);
+  font-size: .8rem;
+  line-height: 1.48;
+  color: var(--atlas-muted);
+}
+.atlas-tag {
+  padding: .08rem .36rem;
+  border-radius: 4px;
+  background: var(--atlas-wash);
+  color: var(--atlas-accent);
+  font-weight: 600;
+  font-size: .74rem;
+}
+.atlas-stage {
+  box-sizing: border-box;
+  min-block-size: 10.25rem;
+  min-width: 0;
+  padding: .75rem;
+  overflow: auto;
+  border: 1px solid #d7d5cc;
+  border-radius: 9px;
+  background: #eeede7;
+  color: #232822;
+  color-scheme: light;
+  box-shadow: inset 0 1px 2px rgba(20, 20, 16, .06);
+}
+.atlas-stage-message { font-size: .84rem; color: var(--atlas-accent); }
+.atlas-controls { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+.atlas-controls .atlas-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-height: 36px;
+  padding: .34rem .72rem;
+  font-size: .84rem;
+}
+.atlas-controls .atlas-button svg { width: 13px; height: 13px; flex-shrink: 0; }
+.atlas-button--primary {
+  background: var(--atlas-accent);
+  border-color: var(--atlas-accent);
+  color: var(--atlas-on-accent);
+  font-weight: 600;
+}
+.atlas-button:disabled { cursor: default; opacity: .55; }
+.atlas-related {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .4rem;
+  align-items: center;
+  padding-top: .55rem;
+  border-top: 1px solid var(--atlas-line);
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+.atlas-related-label {
+  font-weight: 600;
+  color: var(--atlas-muted);
+  margin-right: .15rem;
+  font-size: .76rem;
+}
+.atlas-related a {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  min-height: 30px;
+  padding: .18rem .52rem;
+  border-radius: 999px;
+  border: 1px solid var(--atlas-line);
+  background: var(--atlas-subtle);
+  color: var(--atlas-text);
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 500;
+  transition: background-color 140ms var(--atlas-ease), border-color 140ms var(--atlas-ease), color 140ms var(--atlas-ease), transform 120ms var(--atlas-ease);
+}
+.atlas-related a:active { transform: scale(0.96); }
+.atlas-related-arrow { font-size: .72rem; color: var(--atlas-accent); transition: transform 150ms var(--atlas-ease); }
+@keyframes atlas-distinction-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.atlas-distinction {
+  display: grid;
+  gap: .45rem;
+  font-size: .84rem;
+  line-height: 1.52;
+  background: var(--atlas-wash);
+  border: 1px solid color-mix(in srgb, var(--atlas-accent) 26%, transparent);
+  border-left: 3px solid var(--atlas-accent);
+  padding: .65rem .75rem;
+  border-radius: 8px;
+  animation: atlas-distinction-in 180ms var(--atlas-ease);
+}
+.atlas-distinction-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--atlas-accent);
+}
+.atlas-distinction-actions { display: inline-flex; align-items: center; gap: .35rem; }
+.atlas-distinction-btn {
+  border: 1px solid color-mix(in srgb, var(--atlas-accent) 32%, transparent);
+  border-radius: 5px;
+  background: var(--atlas-card);
+  color: var(--atlas-text);
+  padding: .16rem .45rem;
+  font: 600 .74rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+  transition: background-color 140ms var(--atlas-ease), transform 120ms var(--atlas-ease);
+}
+.atlas-distinction-btn:active { transform: scale(0.96); }
+.atlas-distinction-text { margin: 0; color: var(--atlas-text); }
+@keyframes atlas-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--atlas-accent) 42%, transparent), var(--atlas-shadow-md); }
+  100% { box-shadow: 0 0 0 8px transparent, var(--atlas-shadow-md); }
+}
+.atlas-highlight {
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--atlas-accent) 26%, transparent), var(--atlas-shadow-md);
+  animation: atlas-pulse 650ms var(--atlas-ease);
+}
+.atlas-empty {
+  margin: 2.5rem auto 4rem;
+  padding: 2.25rem 1.5rem;
+  max-width: 30rem;
+  text-align: center;
+  border: 1px dashed var(--atlas-line-strong);
+  border-radius: 14px;
+  background: var(--atlas-card);
+}
+.atlas-empty p { margin: 0 0 .9rem; color: var(--atlas-muted); }
+.atlas-back-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  min-height: 40px;
+  padding: .45rem .82rem;
+  border: 1px solid var(--atlas-line-strong);
+  border-radius: 999px;
+  background: var(--atlas-card);
+  color: var(--atlas-text);
+  font: 600 .82rem/1 var(--atlas-sans);
+  box-shadow: var(--atlas-shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 180ms var(--atlas-ease), transform 200ms var(--atlas-ease), background-color 150ms var(--atlas-ease), border-color 150ms var(--atlas-ease);
+}
+.atlas-back-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.atlas-back-top:active { transform: scale(0.96); }
+.atlas-wrap :focus-visible, .atlas-back-top:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 2px; }
+.atlas-card.atlas-highlight:focus-visible { outline-color: var(--atlas-accent); outline-offset: 2px; }
+
 @media (hover: hover) {
-  .atlas-tab:hover, .atlas-button:not(:disabled):hover, .atlas-theme summary:hover { background: var(--atlas-wash); }
+  .atlas-tab:not([aria-pressed='true']):hover,
+  .atlas-button:not(:disabled):not(.atlas-button--primary):hover,
+  .atlas-theme summary:hover,
+  .atlas-preset:not([aria-pressed='true']):hover,
+  .atlas-back-top:hover {
+    background: var(--atlas-wash);
+    border-color: color-mix(in srgb, var(--atlas-accent) 32%, var(--atlas-line));
+  }
+  .atlas-button--primary:not(:disabled):hover {
+    filter: brightness(1.07);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--atlas-accent) 30%, transparent);
+  }
+  .atlas-card:hover {
+    border-color: var(--atlas-line-strong);
+    box-shadow: var(--atlas-shadow-md);
+  }
+  .atlas-copy:hover {
+    background: var(--atlas-subtle);
+    border-color: var(--atlas-line);
+    color: var(--atlas-text);
+  }
+  .atlas-search-clear:hover {
+    background: var(--atlas-subtle);
+    color: var(--atlas-text);
+  }
+  .atlas-related a:hover {
+    background: var(--atlas-wash);
+    border-color: color-mix(in srgb, var(--atlas-accent) 42%, transparent);
+    color: var(--atlas-accent);
+  }
+  .atlas-related a:hover .atlas-related-arrow { transform: translate(1px, -1px); }
+  .atlas-distinction-btn:hover { background: var(--atlas-wash); }
 }
-@media (max-width: 40rem) {
-  .atlas-masthead { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
-  .atlas-palette { position: static; width: auto; box-shadow: none; }
-  .atlas-searchbar { grid-template-columns: minmax(0, 1fr) auto; }
-  #atlas-search { grid-column: 1 / -1; grid-row: 2; }
-  #atlas-count { grid-column: 2; grid-row: 1; }
-  .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 48rem) {
+  :root { --atlas-sticky-offset: 8.75rem; }
+  .atlas-wrap { width: calc(100% - 1.5rem); }
+  .atlas-header { padding-top: .95rem; padding-bottom: .65rem; }
+  .atlas-masthead { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .65rem; align-items: start; }
+  .atlas-header h1 { font-size: 1.65rem; margin: .18rem 0 .22rem; }
+  .atlas-lead { font-size: .84rem; margin: .35rem 0 .35rem; }
+  .atlas-kbd-tip { display: none; }
+  .atlas-theme summary { min-height: 36px; padding: .35rem .6rem; font-size: .8rem; margin-top: .1rem; }
+  .atlas-theme-label { display: none; }
+  .atlas-palette { right: 0; width: min(22rem, 100vw - 1.5rem); }
+  .atlas-toolbar { padding-block: .42rem .48rem; gap: .42rem; }
+  #atlas-nav { padding-right: 1.5rem; mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); }
+  .atlas-searchbar { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem .5rem; }
+  .atlas-search-field { grid-column: 1 / -1; }
+  .atlas-search-kbd { display: none; }
+  .atlas-type-wrap { grid-column: 1; }
+  #atlas-count { grid-column: 2; }
+  .atlas-grid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .atlas-card { padding: .92rem .92rem .88rem; }
+  .atlas-back-top { right: .85rem; bottom: .85rem; }
 }
-@media (max-width: 21rem) { .atlas-colors { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 24rem) {
+  .atlas-presets, .atlas-colors { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .atlas-palette, .atlas-toolbar-wrap, .atlas-tab, .atlas-tab-count,
+  .atlas-button, .atlas-theme summary, .atlas-theme-chevron, .atlas-preset,
+  .atlas-card, .atlas-copy, .atlas-related a, .atlas-related-arrow,
+  .atlas-distinction, .atlas-highlight, .atlas-back-top, .atlas-search-clear,
+  .atlas-colors input, #atlas-search, #atlas-type-filter {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 
 </style>
 <style>
@@ -1614,34 +2284,85 @@ body { margin: 0; font: 16px/1.6 'Source Sans 3', Arial, sans-serif; background:
 </style>
 </head>
 <body>
+  <div class="atlas-progress" aria-hidden="true"><div class="atlas-progress-bar" id="atlas-progress-bar"></div></div>
   <header class="atlas-wrap atlas-header">
     <div class="atlas-masthead">
       <div>
-        <p class="atlas-kicker">VIBE CODING / 互动图鉴</p>
+        <p class="atlas-kicker"><span class="atlas-kicker-dot" aria-hidden="true"></span>VIBE CODING · 互动图鉴</p>
         <h1>Vibe Coding 词汇表</h1>
-        <p id="atlas-total" class="atlas-meta"></p>
       </div>
       <details class="atlas-theme" id="atlas-theme">
-        <summary>主题配色</summary>
+        <summary aria-label="切换或自定义主题配色">
+          <span class="atlas-theme-dots" aria-hidden="true">
+            <span class="atlas-theme-dot atlas-theme-dot--bg"></span>
+            <span class="atlas-theme-dot atlas-theme-dot--accent"></span>
+            <span class="atlas-theme-dot atlas-theme-dot--text"></span>
+          </span>
+          <span class="atlas-theme-label">主题配色</span>
+          <svg class="atlas-theme-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </summary>
         <div class="atlas-palette">
-          <p id="atlas-theme-help">可用取色器或输入 HEX（如 #B94C34）。演示区保留自己的配色。</p>
+          <p class="atlas-palette-title">快速预设</p>
+          <div class="atlas-presets" id="atlas-presets" role="group" aria-label="预设配色方案"></div>
+          <p id="atlas-theme-help">或用取色器 / HEX（如 #B94C34）微调。演示舞台始终保留自身教学色。</p>
           <div class="atlas-colors" id="atlas-colors"></div>
-          <button type="button" id="atlas-theme-reset" class="atlas-button">恢复默认配色</button>
+          <div class="atlas-palette-footer">
+            <button type="button" id="atlas-theme-reset" class="atlas-button">恢复默认配色</button>
+          </div>
           <p id="atlas-theme-status" class="atlas-meta" role="status"></p>
         </div>
       </details>
     </div>
-    <nav aria-label="词条分类" id="atlas-nav"></nav>
-    <div class="atlas-searchbar">
-      <label for="atlas-search">搜索词条</label>
-      <input id="atlas-search" type="search" placeholder="输入术语、中文名或说明" autocomplete="off">
-      <span id="atlas-count" role="status"></span>
+    <p class="atlas-lead">每个词条自带实时演练场——悬停、点按、滚动或重播，直观分辨前端视觉、动效与交互术语。</p>
+    <div class="atlas-meta-row">
+      <p id="atlas-total" class="atlas-meta"></p>
+      <span class="atlas-kbd-tip" aria-hidden="true">· 按 <kbd class="atlas-kbd">/</kbd> 快速搜索 · 点击术语可复制</span>
     </div>
   </header>
+  <div class="atlas-toolbar-wrap" id="atlas-toolbar-wrap">
+    <div class="atlas-wrap atlas-toolbar">
+      <div class="atlas-nav-shell">
+        <nav aria-label="词条分类" id="atlas-nav"></nav>
+      </div>
+      <div class="atlas-searchbar">
+        <div class="atlas-search-field">
+          <svg class="atlas-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.8"/><path d="M11 11l3.2 3.2"/></svg>
+          <label for="atlas-search" class="atlas-sr-only">搜索词条</label>
+          <input id="atlas-search" type="search" placeholder="搜索英文术语、中文说明或效果…" autocomplete="off">
+          <kbd class="atlas-kbd atlas-search-kbd" id="atlas-search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="atlas-search-clear" id="atlas-search-clear" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          </button>
+        </div>
+        <div class="atlas-type-wrap">
+          <label for="atlas-type-filter" class="atlas-sr-only">按交互方式筛选</label>
+          <select id="atlas-type-filter" aria-label="按交互方式筛选">
+            <option value="all">全部体验方式</option>
+            <option value="interactive">仅可交互演示</option>
+            <option value="animation">动效播放</option>
+            <option value="hover">悬停体验</option>
+            <option value="click">点击交互</option>
+            <option value="scroll">滚动体验</option>
+            <option value="state">状态 / 拖拽 / 键盘</option>
+            <option value="simulated">模拟演示</option>
+            <option value="static">静态示例</option>
+          </select>
+        </div>
+        <span id="atlas-count" role="status"></span>
+      </div>
+    </div>
+  </div>
   <main class="atlas-wrap" aria-label="图鉴词条">
-    <p id="atlas-empty" hidden>没有匹配的词条。试试其他关键词或分类。</p>
+    <div id="atlas-empty" class="atlas-empty" hidden>
+      <p>没有匹配的词条，试试换个关键词或放宽筛选条件。</p>
+      <button type="button" id="atlas-clear-filters" class="atlas-button">重置全部筛选</button>
+    </div>
     <div id="atlas-results"></div>
   </main>
+  <button type="button" class="atlas-back-top" id="atlas-back-top" aria-label="返回顶部">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
+    <span>顶部</span>
+  </button>
   <noscript><p class="atlas-wrap">请启用 JavaScript 以搜索词条和操作演示。</p></noscript>
   <script id="terms-data" type="application/json">[{"id":"c1-01","category_index":1,"category_name":"视觉风格","term_en":"Bento Grid","term_zh":"","desc_zh":"苹果官网那种大小不一、错落有致的卡片布局","demo_type":"static","touch_fallback":null,"confusable_with":["c7-01","c7-03","c7-06"],"distinction":"用不同大小、可跨行列的卡片拼成规则网格，分别对照按列紧密堆叠的瀑布流、强调构图失衡的非对称布局和按屏宽换列的网格。"},{"id":"c1-02","category_index":1,"category_name":"视觉风格","term_en":"Glassmorphism","term_zh":"","desc_zh":"半透明磨砂玻璃质感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-05","c2-10"],"distinction":"用半透明磨砂面板呈现完整的玻璃风格，对照单独的背景模糊，以及会弯折背景图案的液态玻璃。"},{"id":"c1-03","category_index":1,"category_name":"视觉风格","term_en":"Neumorphism","term_zh":"","desc_zh":"按钮像从背景中浮出来的柔和立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-04","c2-02"],"distinction":"用相近的背景色和成对软阴影让控件从平面浮起，对照黏土般饱满的体块和往内部凹陷的阴影。"},{"id":"c1-04","category_index":1,"category_name":"视觉风格","term_en":"Claymorphism","term_zh":"","desc_zh":"像黏土捏出来一样的圆润立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03"],"distinction":"用厚实圆润的体块表现黏土质感，对照主要靠同色底和软阴影塑形的控件。"},{"id":"c1-05","category_index":1,"category_name":"视觉风格","term_en":"Neobrutalism","term_zh":"","desc_zh":"粗黑边框、高饱和色彩、硬阴影","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c1-06","category_index":1,"category_name":"视觉风格","term_en":"Mesh Gradient","term_zh":"","desc_zh":"多团颜色自然融合的网格渐变","demo_type":"static","touch_fallback":null,"confusable_with":["c1-07"],"distinction":"停留在多处色团互相融合的构图上，对照持续流动的极光色带。"},{"id":"c1-07","category_index":1,"category_name":"视觉风格","term_en":"Aurora Gradient","term_zh":"","desc_zh":"像极光一样流动的渐变背景","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-06"],"distinction":"让色带持续漂移呈现极光感，对照静态融合的多处色团。"},{"id":"c1-08","category_index":1,"category_name":"视觉风格","term_en":"Film Grain","term_zh":"","desc_zh":"细微的电影胶片颗粒感","demo_type":"static","touch_fallback":null,"confusable_with":["c1-09"],"distinction":"覆盖细小无规则的胶片噪点，对照规则排列、用大小表现明暗的印刷圆点。"},{"id":"c1-09","category_index":1,"category_name":"视觉风格","term_en":"Halftone","term_zh":"","desc_zh":"由大小不同的圆点组成的复古印刷效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-08"],"distinction":"把明暗转成规则排列、大小不一的圆点，对照细小无规则的胶片噪点。"},{"id":"c1-10","category_index":1,"category_name":"视觉风格","term_en":"Duotone","term_zh":"","desc_zh":"用两种主色重新渲染整张图片","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c2-01","category_index":2,"category_name":"光影与质感","term_en":"Glow Effect","term_zh":"","desc_zh":"元素边缘向外散发柔和光芒","demo_type":"static","touch_fallback":null,"confusable_with":["c2-06","c2-08"],"distinction":"让光从元素边缘向外扩散，对照随指针移动的局部照明和贴在物体表面的高光。"},{"id":"c2-02","category_index":2,"category_name":"光影与质感","term_en":"Inner Shadow","term_zh":"","desc_zh":"元素内部向下凹陷的阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03","c2-03","c2-04"],"distinction":"把阴影放进元素内侧形成凹陷，对照从背景浮起的新拟态，以及落在物体外部的多层阴影与环境阴影。"},{"id":"c2-03","category_index":2,"category_name":"光影与质感","term_en":"Layered Shadows","term_zh":"","desc_zh":"多层不同浓度的阴影，营造真实空间感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-04"],"distinction":"叠加几层浓淡不同的外部投影，对照内部凹影和只强调周围柔和散射的环境阴影。"},{"id":"c2-04","category_index":2,"category_name":"光影与质感","term_en":"Ambient Shadow","term_zh":"","desc_zh":"物体周围柔和自然的环境阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-03"],"distinction":"在物体周围铺一片柔和散开的阴影，对照内缘凹影和具有多级浓淡的外部投影。"},{"id":"c2-05","category_index":2,"category_name":"光影与质感","term_en":"Backdrop Blur","term_zh":"","desc_zh":"面板后面的背景被模糊处理","demo_type":"static","touch_fallback":null,"confusable_with":["c1-02","c2-10"],"distinction":"单独模糊面板后方的背景，对照还包含半透明面板造型的毛玻璃风格及带折射形变的液态玻璃。"},{"id":"c2-06","category_index":2,"category_name":"光影与质感","term_en":"Spotlight Effect","term_zh":"","desc_zh":"像聚光灯一样跟随鼠标照亮局部区域","demo_type":"hover","touch_fallback":"在面板内点按选定聚光位置。","confusable_with":["c2-01","c2-08","c4-10"],"distinction":"移动指针照亮原有内容的一块区域，对照元素边缘发光、物面高光和直接移动的彩色渐变光斑。"},{"id":"c2-07","category_index":2,"category_name":"光影与质感","term_en":"Gradient Border","term_zh":"","desc_zh":"边框呈连续变化的渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04"],"distinction":"把渐变限制在边框，对照将渐变填进字形内部的渐变文字。"},{"id":"c2-08","category_index":2,"category_name":"光影与质感","term_en":"Specular Highlight","term_zh":"","desc_zh":"物体表面像被光照射一样产生高光","demo_type":"static","touch_fallback":null,"confusable_with":["c2-01","c2-06"],"distinction":"把亮斑贴在物体受光表面，对照从轮廓溢出的光晕和随指针移动照亮局部内容的聚光灯。"},{"id":"c2-09","category_index":2,"category_name":"光影与质感","term_en":"Chromatic Aberration","term_zh":"","desc_zh":"画面边缘出现轻微的红蓝色分离","demo_type":"static","touch_fallback":null,"confusable_with":["c6-10"],"distinction":"固定展示轮廓边缘的红蓝色分离，对照伴随错位和闪烁的故障文字。"},{"id":"c2-10","category_index":2,"category_name":"光影与质感","term_en":"Liquid Glass","term_zh":"","desc_zh":"透明材质产生类似液态玻璃的折射和形变","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-02","c2-05"],"distinction":"让透过材质看到的背景图案弯折变形，对照磨砂玻璃风格和单独降低背景清晰度的模糊。"},{"id":"c3-01","category_index":3,"category_name":"动画效果","term_en":"Staggered Animation","term_zh":"","desc_zh":"多个元素按时间差依次出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c5-02"],"distinction":"错开多个元素的启动时间，对照单个元素的透明度渐变和进入视口后才触发的入场。"},{"id":"c3-02","category_index":3,"category_name":"动画效果","term_en":"Spring Animation","term_zh":"","desc_zh":"元素移动时带着自然的物理弹性","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-03","c3-10","c8-10"],"distinction":"让元素像受弹簧牵引一样弹动并衰减，对照只改变速度曲线的缓动、越过终点再回来的轨迹和滚动越界回弹。"},{"id":"c3-03","category_index":3,"category_name":"动画效果","term_en":"Easing","term_zh":"","desc_zh":"动画自然加速和减速","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-10"],"distinction":"在同一路径上比较到达终点前的加减速，对照带弹性的运动和明确越过终点的运动。"},{"id":"c3-04","category_index":3,"category_name":"动画效果","term_en":"Fade In","term_zh":"","desc_zh":"元素从透明逐渐变清晰","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-01","c3-05","c5-02","c6-05"],"distinction":"固定元素位置并提高不透明度，对照分批启动、位移入场、视口触发和遮罩推进。"},{"id":"c3-05","category_index":3,"category_name":"动画效果","term_en":"Slide In","term_zh":"","desc_zh":"元素从某个方向滑入画面","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c3-06","c5-02"],"distinction":"让元素从一侧平移入场，对照改变不透明度、改变大小和等待进入视口才触发的入场。"},{"id":"c3-06","category_index":3,"category_name":"动画效果","term_en":"Scale Animation","term_zh":"","desc_zh":"通过放大缩小产生动效","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-05","c3-07"],"distinction":"按比例放大或缩小同一形状，对照整体平移入场和轮廓变为另一形状。"},{"id":"c3-07","category_index":3,"category_name":"动画效果","term_en":"Morphing","term_zh":"","desc_zh":"一个形状平滑变成另一个形状","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-06","c3-08","c3-09"],"distinction":"直接插值两种形状的轮廓，对照等比例缩放、跨视图延续同一元素和布局变化时的位置尺寸补偿。"},{"id":"c3-08","category_index":3,"category_name":"动画效果","term_en":"Shared Element Transition","term_zh":"","desc_zh":"卡片平滑变成下一页的详情区域","demo_type":"click","touch_fallback":null,"confusable_with":["c3-07","c3-09"],"distinction":"点击卡片切换到详情视图，让同一视觉对象延续过去，对照单纯改变轮廓和在同一布局内过渡位置尺寸。"},{"id":"c3-09","category_index":3,"category_name":"动画效果","term_en":"FLIP Animation","term_zh":"","desc_zh":"元素改变位置或尺寸时保持平滑过渡","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-07","c3-08"],"distinction":"切换同一布局中元素的位置或尺寸并补出连续移动，对照轮廓变形和跨视图的共享元素过渡。"},{"id":"c3-10","category_index":3,"category_name":"动画效果","term_en":"Overshoot","term_zh":"","desc_zh":"运动时略微超过目标位置再回弹","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-03","c8-10"],"distinction":"让元素明确越过目标点后再归位，对照物理弹簧响应、到达终点前的速度调整和滚动边界回弹。"},{"id":"c3-11","category_index":3,"category_name":"动画效果","term_en":"Hitstop","term_zh":"","desc_zh":"攻击命中瞬间短暂停顿，增强打击感","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-12"],"distinction":"让游戏命中时的动作短暂停住，对照碰撞时插入高反差画面。"},{"id":"c3-12","category_index":3,"category_name":"动画效果","term_en":"Impact Frame","term_zh":"","desc_zh":"碰撞瞬间插入高反差画面，增强视觉冲击","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-11"],"distinction":"在游戏碰撞瞬间插入高反差一帧，对照短暂停住原动作。"},{"id":"c4-01","category_index":4,"category_name":"鼠标交互","term_en":"Magnetic Button","term_zh":"","desc_zh":"鼠标靠近时按钮主动向鼠标偏移","demo_type":"hover","touch_fallback":"点按按钮周围的示意区域，让按钮向触点偏移。","confusable_with":["c4-02","c4-04"],"distinction":"让按钮整体向指针接近的方向平移，对照卡片绕轴倾斜和进入悬停态后固定幅度的抬升。"},{"id":"c4-02","category_index":4,"category_name":"鼠标交互","term_en":"3D Tilt","term_zh":"","desc_zh":"鼠标移动时卡片随之立体倾斜","demo_type":"hover","touch_fallback":"点按卡片四角的示意区域，切换倾斜方向。","confusable_with":["c4-01","c4-04"],"distinction":"按指针相对位置改变卡片的立体角度，对照按钮追随指针平移和卡片整体抬升。"},{"id":"c4-03","category_index":4,"category_name":"鼠标交互","term_en":"Hover Reveal","term_zh":"","desc_zh":"悬停时才显示隐藏内容","demo_type":"hover","touch_fallback":"点按切换隐藏内容的显隐。","confusable_with":["c4-04","c5-02","c6-05","c8-06"],"distinction":"把内容显隐绑定到悬停状态，对照悬停时卡片抬升、滚入视口入场、遮罩显示文字和按需展开选项。"},{"id":"c4-04","category_index":4,"category_name":"鼠标交互","term_en":"Hover Lift","term_zh":"","desc_zh":"悬停时卡片轻微抬升","demo_type":"hover","touch_fallback":"点按卡片切换抬升状态。","confusable_with":["c4-01","c4-02","c4-03"],"distinction":"悬停时整体向上抬升固定距离，对照随指针偏移、绕轴倾斜和显示隐藏内容。"},{"id":"c4-05","category_index":4,"category_name":"鼠标交互","term_en":"Cursor Trail","term_zh":"","desc_zh":"鼠标移动时留下动态轨迹","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径显示轨迹。","confusable_with":["c4-06","c4-09","c4-10"],"distinction":"在指针后方保留连续的历史路径，对照只改变当前指针、沿途留下离散粒子和跟随当前指针的单个光斑。"},{"id":"c4-06","category_index":4,"category_name":"鼠标交互","term_en":"Custom Cursor","term_zh":"","desc_zh":"根据交互对象改变指针外观","demo_type":"hover","touch_fallback":"点按不同类型的交互对象，在触点旁短暂显示对应指针。","confusable_with":["c4-05"],"distinction":"只随交互对象切换当前指针外形，对照在移动路径上保留动态轨迹。"},{"id":"c4-07","category_index":4,"category_name":"鼠标交互","term_en":"Image Magnifier","term_zh":"","desc_zh":"鼠标移到图片上时局部放大","demo_type":"hover","touch_fallback":"点按图片选择放大区域。","confusable_with":["c7-10"],"distinction":"悬停图片时仅放大指针附近的一块，对照打开暗色遮罩并放大整张媒体。"},{"id":"c4-08","category_index":4,"category_name":"鼠标交互","term_en":"Ripple Effect","term_zh":"","desc_zh":"点击位置向外扩散水波纹","demo_type":"click","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c4-09","category_index":4,"category_name":"鼠标交互","term_en":"Particle Trail","term_zh":"","desc_zh":"鼠标经过时留下粒子","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径留下粒子。","confusable_with":["c4-05"],"distinction":"在指针经过的位置生成离散粒子，对照描出连续的指针轨迹。"},{"id":"c4-10","category_index":4,"category_name":"鼠标交互","term_en":"Cursor-following Gradient","term_zh":"","desc_zh":"渐变光斑跟随鼠标移动","demo_type":"hover","touch_fallback":"在演示区点按或滑动手指来移动渐变光斑。","confusable_with":["c2-06","c4-05"],"distinction":"让一个渐变色光斑的位置跟随当前指针，对照照亮已有内容和保留指针走过的路径。"},{"id":"c5-01","category_index":5,"category_name":"滚动效果","term_en":"Parallax Scrolling","term_zh":"","desc_zh":"前景与背景以不同速度移动，产生纵深感","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04"],"distinction":"让前后景在同一次滚动中以不同速度位移，对照滚动距离映射到任意属性的动画进度。"},{"id":"c5-02","category_index":5,"category_name":"滚动效果","term_en":"Scroll Reveal","term_zh":"","desc_zh":"内容进入可视区域时才播放入场动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-01","c3-04","c3-05","c4-03","c5-04","c5-08","c6-05"],"distinction":"用进入视口作为启动后的独立播放条件，区别于分批启动、透明度入场、位移入场、悬停显隐、连续跟随滚动和文字遮罩推进。"},{"id":"c5-03","category_index":5,"category_name":"滚动效果","term_en":"Scroll Snap","term_zh":"","desc_zh":"滚动结束时自动吸附到指定位置","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c8-10"],"distinction":"滚动停止时让容器归到指定停靠点，对照元素越过阈值后固定和越界拉伸后弹回边界。"},{"id":"c5-04","category_index":5,"category_name":"滚动效果","term_en":"Scroll-driven Animation","term_zh":"","desc_zh":"动画进度与滚动距离实时绑定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-01","c5-02","c5-07","c5-08","c5-09"],"distinction":"连续用滚动距离驱动属性变化，对照多层速度差、入场触发、进度读数、逐帧定位和分段叙事。"},{"id":"c5-05","category_index":5,"category_name":"滚动效果","term_en":"Sticky Scroll","term_zh":"","desc_zh":"元素滚动到指定位置后保持固定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-03","c7-05","c7-07"],"distinction":"让普通内容元素达到阈值才固定，对照容器滚停吸附、专门保持可达的导航和悬浮主操作按钮。"},{"id":"c5-06","category_index":5,"category_name":"滚动效果","term_en":"Horizontal Scroll","term_zh":"","desc_zh":"内容沿水平方向滚动","demo_type":"scroll","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"横向移动整条内容轨道，对照滑动单个列表项露出操作按钮。"},{"id":"c5-07","category_index":5,"category_name":"滚动效果","term_en":"Scroll Progress","term_zh":"","desc_zh":"页面顶部实时显示阅读进度","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08"],"distinction":"把滚动比例显示为阅读进度条，对照驱动视觉属性或定位动画帧。"},{"id":"c5-08","category_index":5,"category_name":"滚动效果","term_en":"Scroll Scrubbing","term_zh":"","desc_zh":"滚动页面像拖视频进度条一样控制动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-02","c5-04","c5-07","c5-09"],"distinction":"把滚动位置映射到可前后定位的帧或时间点，对照一次性入场、一般属性联动、阅读比例读数和分段叙事。"},{"id":"c5-09","category_index":5,"category_name":"滚动效果","term_en":"Scrollytelling","term_zh":"","desc_zh":"随滚动逐步展开叙事和视觉内容","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08","c5-10"],"distinction":"把滚动位置组织成一段段叙事及配图，对照联动属性、定位动画帧和到底继续追加数据。"},{"id":"c5-10","category_index":5,"category_name":"滚动效果","term_en":"Infinite Scroll","term_zh":"","desc_zh":"滚到底部自动加载下一批","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-09"],"distinction":"到底时加载并追加一批列表内容，对照按章节展示预置叙事。"},{"id":"c6-01","category_index":6,"category_name":"文字效果","term_en":"Kinetic Typography","term_zh":"","desc_zh":"文字本身通过运动传递信息","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-06","c6-08"],"distinction":"用文字动作表达语义，对照横向循环搬运整段文字和连续调节字体轴。"},{"id":"c6-02","category_index":6,"category_name":"文字效果","term_en":"Typewriter Effect","term_zh":"","desc_zh":"文字像打字机一样逐字出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-03","c6-05","c6-07"],"distinction":"按从前到后的次序添加确定字符，对照随机字符归位、遮罩推进和数值递增。"},{"id":"c6-03","category_index":6,"category_name":"文字效果","term_en":"Text Scramble","term_zh":"","desc_zh":"字符随机变化后组成目标文字","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02","c6-10"],"distinction":"让随机字符最终稳定为目标文字，对照按顺序追加字符和制造故障般的画面错位。"},{"id":"c6-04","category_index":6,"category_name":"文字效果","term_en":"Gradient Text","term_zh":"","desc_zh":"文字内部呈渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c2-07","c6-09"],"distinction":"把渐变填进字形内部，对照仅对面板边框着色和沿字形轮廓描边。"},{"id":"c6-05","category_index":6,"category_name":"文字效果","term_en":"Text Reveal","term_zh":"","desc_zh":"文字通过遮罩逐渐显现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c4-03","c5-02","c6-02"],"distinction":"用移动遮罩露出已经排好的文字，对照渐变透明度、悬停显隐、视口触发入场和逐字添加。"},{"id":"c6-06","category_index":6,"category_name":"文字效果","term_en":"Text Marquee","term_zh":"","desc_zh":"文字像跑马灯一样循环滚动","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"让整段文字沿同一方向反复经过视区，对照以文字运动表达语义。"},{"id":"c6-07","category_index":6,"category_name":"文字效果","term_en":"Count-up Animation","term_zh":"","desc_zh":"数字从初始值滚动到目标值","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02"],"distinction":"递增显示同一数值字段直至目标值，对照将字符逐个追加到一串文本。"},{"id":"c6-08","category_index":6,"category_name":"文字效果","term_en":"Variable Font Animation","term_zh":"","desc_zh":"字体粗细、宽度等属性连续变化","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"固定文字位置并连续调整字重或字宽，对照用文字动作表达语义的编排。"},{"id":"c6-09","category_index":6,"category_name":"文字效果","term_en":"Text Stroke","term_zh":"","desc_zh":"文字只显示轮廓或带描边","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04"],"distinction":"沿字形边缘画轮廓，对照在字形内部填入渐变。"},{"id":"c6-10","category_index":6,"category_name":"文字效果","term_en":"Glitch Effect","term_zh":"","desc_zh":"文字出现电子故障般的错位和闪烁","demo_type":"animation","touch_fallback":null,"confusable_with":["c2-09","c6-03"],"distinction":"让文字闪烁并出现局部错位，对照静态轮廓色偏和随机字符最终组成目标文字。"},{"id":"c7-01","category_index":7,"category_name":"页面布局","term_en":"Masonry Layout","term_zh":"","desc_zh":"高低不一的图片紧密排列成瀑布流","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-06"],"distinction":"让不同高度的图片在各列紧密向下堆叠，对照用跨行列的大小卡片拼格和按屏宽变化的列数。"},{"id":"c7-02","category_index":7,"category_name":"页面布局","term_en":"Split Screen","term_zh":"","desc_zh":"页面分成两个独立展示区域","demo_type":"static","touch_fallback":null,"confusable_with":["c7-03"],"distinction":"把页面分成两个各自展示内容的区域，对照用不均衡的大小或对齐来构图。"},{"id":"c7-03","category_index":7,"category_name":"页面布局","term_en":"Asymmetric Layout","term_zh":"","desc_zh":"非对称排版营造视觉张力","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-02"],"distinction":"用不均衡的尺寸与对齐营造张力，对照规则网格内的错落卡片和两个独立展示区。"},{"id":"c7-04","category_index":7,"category_name":"页面布局","term_en":"Hero Section","term_zh":"","desc_zh":"网站首页最醒目的主视觉区域","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c7-05","category_index":7,"category_name":"页面布局","term_en":"Sticky Navigation","term_zh":"","desc_zh":"滚动时固定在指定位置的导航栏","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c7-07"],"distinction":"固定的是一组导航入口，对照普通内容到达阈值后的固定和悬浮的单个主按钮。"},{"id":"c7-06","category_index":7,"category_name":"页面布局","term_en":"Responsive Grid","term_zh":"","desc_zh":"按屏幕尺寸自动调整列数的网格","demo_type":"simulated","touch_fallback":null,"confusable_with":["c1-01","c7-01"],"distinction":"缩放模拟视口以展示列数自动变化，对照卡片跨格拼排与按列堆叠不同高度的图片。"},{"id":"c7-07","category_index":7,"category_name":"页面布局","term_en":"Floating Action Button","term_zh":"","desc_zh":"悬浮在页面上的主要操作按钮","demo_type":"click","touch_fallback":null,"confusable_with":["c5-05","c7-05"],"distinction":"在页面上悬浮一个主要操作按钮，对照按阈值固定的普通内容和包含多个入口的固定导航。"},{"id":"c7-08","category_index":7,"category_name":"页面布局","term_en":"Bottom Sheet","term_zh":"","desc_zh":"从屏幕底部滑出的操作面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-09","c7-10"],"distinction":"从底边滑出操作面板，对照从侧面滑出的功能面板和暗背景中的媒体放大。"},{"id":"c7-09","category_index":7,"category_name":"页面布局","term_en":"Drawer","term_zh":"","desc_zh":"从页面侧边滑出的功能面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-08","c7-10"],"distinction":"从侧边滑出功能面板，对照从底边展开的操作面板和用来放大媒体的浮层。"},{"id":"c7-10","category_index":7,"category_name":"页面布局","term_en":"Lightbox","term_zh":"","desc_zh":"背景变暗，放大展示图片或视频","demo_type":"click","touch_fallback":null,"confusable_with":["c4-07","c7-08","c7-09"],"distinction":"让背景变暗并放大整张图片或视频，对照局部放大镜和从边缘滑入的操作面板。"},{"id":"c8-01","category_index":8,"category_name":"操作与交互","term_en":"Command Palette","term_zh":"","desc_zh":"快捷键唤出的全局搜索和命令面板","demo_type":"keyboard","touch_fallback":"点按命令面板入口打开面板。","confusable_with":["c8-03"],"distinction":"用快捷键打开可跨页面执行命令的面板，对照随当前输入出现的补全建议。"},{"id":"c8-02","category_index":8,"category_name":"操作与交互","term_en":"Drag and Drop","term_zh":"","desc_zh":"直接拖动元素完成排序、上传或移动","demo_type":"drag","touch_fallback":"点按选中条目，再点按目标位置完成移动。","confusable_with":["c8-09"],"distinction":"抓住元素移动并在目标处释放，对照把列表项横向划开以露出操作。"},{"id":"c8-03","category_index":8,"category_name":"操作与交互","term_en":"Autocomplete","term_zh":"","desc_zh":"输入时实时给补全建议","demo_type":"state","touch_fallback":null,"confusable_with":["c8-01","c8-04"],"distinction":"展示输入时出现的候选内容，对照全局命令入口和停输后才执行的操作。"},{"id":"c8-04","category_index":8,"category_name":"操作与交互","term_en":"Debounce","term_zh":"","desc_zh":"停止连续输入后再执行搜索等操作","demo_type":"state","touch_fallback":null,"confusable_with":["c8-03","c8-12","c8-13"],"distinction":"停止连续输入后才执行一次操作，对照实时给候选、请求确认前先改界面和用反馈改善等待感受。"},{"id":"c8-05","category_index":8,"category_name":"操作与交互","term_en":"Inline Editing","term_zh":"","desc_zh":"不开新页面，直接改当前位置的内容","demo_type":"click","touch_fallback":"点按内容进入编辑，点按保存确认修改。","confusable_with":[],"distinction":""},{"id":"c8-06","category_index":8,"category_name":"操作与交互","term_en":"Progressive Disclosure","term_zh":"","desc_zh":"先展示核心功能，需要时再展开复杂选项","demo_type":"click","touch_fallback":null,"confusable_with":["c4-03"],"distinction":"让额外选项随用户主动展开而保持可见，对照由悬停状态控制内容显隐。"},{"id":"c8-07","category_index":8,"category_name":"操作与交互","term_en":"Undo Pattern","term_zh":"","desc_zh":"删除或修改后允许短时间内撤销","demo_type":"state","touch_fallback":null,"confusable_with":["c8-12"],"distinction":"提供由用户主动触发的撤销，对照请求确认前先更新界面。"},{"id":"c8-08","category_index":8,"category_name":"操作与交互","term_en":"Long Press","term_zh":"","desc_zh":"长按触发更多操作","demo_type":"click","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"保持按压达到时长阈值后显示操作，对照横向移动达到距离阈值后露出按钮。"},{"id":"c8-09","category_index":8,"category_name":"操作与交互","term_en":"Swipe Actions","term_zh":"","desc_zh":"左右滑动列表项显示快捷操作","demo_type":"drag","touch_fallback":null,"confusable_with":["c5-06","c8-02","c8-08"],"distinction":"横向滑开一个列表项来露出动作，对照整条内容横滚、移动条目到目标和按住到时触发。"},{"id":"c8-10","category_index":8,"category_name":"操作与交互","term_en":"Rubber Banding","term_zh":"","desc_zh":"滚到边界后橡皮筋般回弹","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-02","c3-10","c5-03"],"distinction":"把回弹限制在超过滚动边界后，对照普通弹簧响应、越过动画目标和滚停后对齐停靠点。"},{"id":"c8-11","category_index":8,"category_name":"操作与交互","term_en":"Coyote Time","term_zh":"","desc_zh":"游戏角色已跑出悬崖，短时间内仍允许起跳","demo_type":"simulated","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c8-12","category_index":8,"category_name":"操作与交互","term_en":"Optimistic UI","term_zh":"","desc_zh":"点赞立即显示成功，后台再确认请求结果","demo_type":"state","touch_fallback":null,"confusable_with":["c8-04","c8-07","c8-13"],"distinction":"在请求确认前先显示成功状态，对照停输后再提交、由用户主动撤销和仅靠反馈让等待感觉更短。"},{"id":"c8-13","category_index":8,"category_name":"操作与交互","term_en":"Perceived Latency","term_zh":"","desc_zh":"实际耗时不变，靠反馈设计让人感觉更快","demo_type":"simulated","touch_fallback":null,"confusable_with":["c8-04","c8-12"],"distinction":"保持同一实际耗时并对比等待反馈，对照延迟触发操作和请求确认前先显示成功。"}]</script>
 <script id="build-info" type="application/json">{"mock":false,"cat":null}</script>
@@ -4694,13 +5415,22 @@ window.runDemoFile(8, () => {
 (() => {
   'use strict';
   const root = document.documentElement;
+  const themeDetails = document.getElementById('atlas-theme');
+  const presetsWrap = document.getElementById('atlas-presets');
   const controls = document.getElementById('atlas-colors');
   const status = document.getElementById('atlas-theme-status');
   const key = 'vibe-coding-atlas.theme.v1';
   const fields = { bg: '背景色', card: '卡片色', text: '文字色', accent: '强调色' };
+  const presets = [
+    { id: 'paper', name: '暖纸典藏', colors: { bg: '#f4f1e8', card: '#fffcf5', text: '#262621', accent: '#963d2b' } },
+    { id: 'ink', name: '深墨暗夜', colors: { bg: '#141517', card: '#1d1f23', text: '#ecebe4', accent: '#d96b4e' } },
+    { id: 'blueprint', name: '蓝图工坊', colors: { bg: '#edf2f7', card: '#fbfdff', text: '#182436', accent: '#2359a8' } },
+    { id: 'sage', name: '青瓷松烟', colors: { bg: '#eef3ee', card: '#fafcfa', text: '#1d2b24', accent: '#2b6f57' } },
+  ];
   const defaults = {};
   const inputs = {};
   const colors = {};
+  const presetButtons = [];
   let canStore = true;
   let saved;
 
@@ -4710,16 +5440,32 @@ window.runDemoFile(8, () => {
     const value = match[1].toLowerCase();
     return `#${value.length === 3 ? [...value].map(c => c + c).join('') : value}`;
   }
+  function onAccentColor(value) {
+    const rgb = [1, 3, 5].map(i => {
+      const c = parseInt(value.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    return luminance > 0.36 ? '#181815' : '#fffdf9';
+  }
   try { saved = JSON.parse(localStorage.getItem(key)); }
   catch { canStore = false; }
 
+  function syncPresets() {
+    for (const { preset, btn } of presetButtons) {
+      const matched = Object.keys(fields).every(k => colors[k] === preset.colors[k]);
+      btn.setAttribute('aria-pressed', String(matched));
+    }
+  }
   function setColor(name, value, updateText = true) {
     colors[name] = value;
     root.style.setProperty(`--atlas-${name}`, value);
+    if (name === 'accent') root.style.setProperty('--atlas-on-accent', onAccentColor(value));
     const { picker, input } = inputs[name];
     picker.value = value;
     if (updateText) input.value = value.toUpperCase();
     input.removeAttribute('aria-invalid');
+    syncPresets();
   }
   function say(text = '') {
     status.textContent = [text, canStore ? '' : '无法使用本地存储，配色仅在当前页面保留。'].filter(Boolean).join(' ');
@@ -4730,6 +5476,31 @@ window.runDemoFile(8, () => {
       else localStorage.setItem(key, JSON.stringify(colors));
       canStore = true;
     } catch { canStore = false; }
+  }
+
+  for (const preset of presets) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'atlas-preset';
+    btn.dataset.preset = preset.id;
+    const swatch = document.createElement('span');
+    swatch.className = 'atlas-preset-swatch';
+    swatch.setAttribute('aria-hidden', 'true');
+    for (const keyName of ['bg', 'accent', 'text']) {
+      const dot = document.createElement('span');
+      dot.style.background = preset.colors[keyName];
+      swatch.append(dot);
+    }
+    const label = document.createElement('span');
+    label.textContent = preset.name;
+    btn.append(swatch, label);
+    btn.addEventListener('click', () => {
+      for (const [k, v] of Object.entries(preset.colors)) setColor(k, v);
+      persist(preset.id === 'paper');
+      say(`已切换至「${preset.name}」配色。`);
+    });
+    presetsWrap.append(btn);
+    presetButtons.push({ preset, btn });
   }
 
   for (const [name, label] of Object.entries(fields)) {
@@ -4779,6 +5550,18 @@ window.runDemoFile(8, () => {
     persist(true);
     say('已恢复默认配色。');
   });
+
+  document.addEventListener('pointerdown', event => {
+    if (themeDetails.open && !themeDetails.contains(event.target)) themeDetails.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && themeDetails.open) {
+      themeDetails.open = false;
+      themeDetails.querySelector('summary')?.focus();
+    }
+  });
+
+  syncPresets();
   say();
 })();
 
@@ -4793,8 +5576,43 @@ window.runDemoFile(8, () => {
   const termsById = new Map(terms.map(term => [term.id, term]));
   const categories = new Map(terms.map(term => [term.category_index, term.category_name]));
   const search = byId('atlas-search');
+  const searchClear = byId('atlas-search-clear');
+  const searchKbd = byId('atlas-search-kbd');
+  const typeFilter = byId('atlas-type-filter');
+  const toolbarWrap = byId('atlas-toolbar-wrap');
+  const progressBar = byId('atlas-progress-bar');
+  const backTop = byId('atlas-back-top');
+  const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   let category = previewCat || 0;
   let highlighted;
+
+  const ICONS = {
+    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2l8.5 4.8-8.5 4.8z"/></svg>',
+    reset: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.4-3.5L3 6"/><path d="M3 2.8V6h3.2"/></svg>',
+    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="8" rx="1.4"/><path d="M3.5 10.5H3a1.2 1.2 0 0 1-1.2-1.2V3.2A1.2 1.2 0 0 1 3 2h6.1a1.2 1.2 0 0 1 1.2 1.2v.6"/></svg>',
+    check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3 3.1 6.6-6.8"/></svg>',
+    static: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="2"/><circle cx="6.2" cy="6.6" r="1.2"/></svg>',
+    animation: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.6l7.5 4.4L5 12.4z"/></svg>',
+    hover: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5l8.5 5.2-3.8 1.2-1.5 3.8z"/></svg>',
+    click: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6"/></svg>',
+    scroll: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.2" width="7" height="11.6" rx="3.5"/><path d="M8 5.2v2.4"/></svg>',
+    drag: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11M6 4.5L8 2.5l2 2M6 11.5l2 2 2-2"/></svg>',
+    keyboard: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.8"/><path d="M4.8 7h1.4M7.3 7h1.4M9.8 7h1.4M5.2 9.8h5.6"/></svg>',
+    state: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="5" width="12" height="6" rx="3"/><circle cx="11" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>',
+    simulated: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 10.5L6.2 7l2.5 2.4L13 4.8"/><path d="M10.2 4.8H13v2.8"/></svg>',
+  };
+
+  const DEMO_TYPES = {
+    static: { label: '静态示例', interactive: false },
+    animation: { label: '动效播放', interactive: true },
+    hover: { label: '悬停体验', interactive: true },
+    click: { label: '点击交互', interactive: true },
+    scroll: { label: '滚动体验', interactive: true },
+    drag: { label: '拖拽交互', interactive: true },
+    keyboard: { label: '快捷键', interactive: true },
+    state: { label: '状态交互', interactive: true },
+    simulated: { label: '模拟演示', interactive: true },
+  };
 
   function element(tag, className, text) {
     const el = document.createElement(tag);
@@ -4802,57 +5620,112 @@ window.runDemoFile(8, () => {
     if (text) el.textContent = text;
     return el;
   }
-  function button(text, className = 'atlas-button') {
-    const el = element('button', className, text);
+  function button(text, className = 'atlas-button', iconHtml = '') {
+    const el = element('button', className);
     el.type = 'button';
+    if (iconHtml) el.innerHTML = `${iconHtml}<span></span>`;
+    if (iconHtml) el.lastElementChild.textContent = text;
+    else el.textContent = text;
     return el;
   }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    area.remove();
+    return ok;
+  }
 
-  function buildCard(term) {
+  function buildCard(term, indexInCategory) {
     const spec = demos.get(term.id);
+    const typeInfo = DEMO_TYPES[term.demo_type] || { label: '演示', interactive: true };
     const article = element('article', 'atlas-card');
     article.id = term.id;
     article.tabIndex = 0;
     article.setAttribute('aria-labelledby', `${term.id}-title`);
+
+    const topbar = element('div', 'atlas-card-top');
+    const code = `${String(term.category_index).padStart(2, '0')}.${String(indexInCategory).padStart(2, '0')}`;
+    topbar.append(element('span', 'atlas-card-id', `${code} · ${term.category_name}`));
+    const badges = element('div', 'atlas-badges');
+    const badge = element('span', `atlas-badge${typeInfo.interactive ? ' atlas-badge--interactive' : ''}`);
+    badge.innerHTML = `${ICONS[term.demo_type] || ICONS.click}<span></span>`;
+    badge.lastElementChild.textContent = typeInfo.label;
+    badges.append(badge);
+    topbar.append(badges);
+    article.append(topbar);
+
+    const titleRow = element('div', 'atlas-title-row');
     const title = element('h3', 'atlas-term', term.term_en);
     title.lang = 'en';
     title.id = `${term.id}-title`;
-    article.append(title);
+    const copyBtn = button('复制', 'atlas-copy', ICONS.copy);
+    copyBtn.setAttribute('aria-label', `复制术语 ${term.term_en}`);
+    let copyTimer;
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyText(term.term_en);
+      clearTimeout(copyTimer);
+      copyBtn.classList.add('is-copied');
+      copyBtn.innerHTML = `${ICONS.check}<span>${ok ? '已复制' : '请手动复制'}</span>`;
+      copyTimer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyBtn.innerHTML = `${ICONS.copy}<span>复制</span>`;
+      }, 1500);
+    });
+    titleRow.append(title, copyBtn);
+    article.append(titleRow);
+
     if (term.term_zh) article.append(element('p', 'atlas-translation', term.term_zh));
     article.append(element('p', 'atlas-description', term.desc_zh));
+
     const note = element('div', 'atlas-demo-note');
     if (spec?.simulated === true) note.append(element('span', 'atlas-tag', '模拟演示'));
     const hint = element('p', 'atlas-hint', spec?.hint || '演示尚未接入。');
     note.append(hint);
     article.append(note);
+
     const stage = element('div', 'atlas-stage');
     stage.dataset.demo = term.id;
     const message = element('p', 'atlas-stage-message');
     message.setAttribute('role', 'status');
     const controls = element('div', 'atlas-controls');
-    const replay = button('重播');
-    const reset = button('重置');
+    const replay = button('重播', 'atlas-button atlas-button--primary', ICONS.play);
+    const reset = button('重置', 'atlas-button', ICONS.reset);
     replay.hidden = true;
     reset.disabled = true;
     controls.append(replay, reset);
+    if (term.demo_type === 'static') controls.hidden = true;
     article.append(stage, message, controls);
 
     const related = element('div', 'atlas-related');
-    const comparison = element('p', 'atlas-distinction');
+    const comparison = element('div', 'atlas-distinction');
     comparison.setAttribute('role', 'status');
     comparison.hidden = true;
     if (term.confusable_with.length) {
-      related.append(element('span', '', '易混淆'));
+      related.append(element('span', 'atlas-related-label', '易混淆'));
       for (const id of term.confusable_with) {
         const target = termsById.get(id);
         if (!target) continue;
-        const link = element('a', '', target.term_en);
+        const link = element('a', '');
         link.lang = 'en';
         link.href = `#${id}`;
+        link.append(document.createTextNode(target.term_en), element('span', 'atlas-related-arrow', '↗'));
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
           event.preventDefault();
-          jump(id, term.distinction);
+          jump(id, term.distinction, term.id);
         });
         related.append(link);
       }
@@ -4863,6 +5736,7 @@ window.runDemoFile(8, () => {
     let instance;
     let cleanup = [];
     let failed = false;
+    let pureStatic = term.demo_type === 'static';
     function pause() {
       const handle = instance;
       instance = undefined;
@@ -4879,6 +5753,7 @@ window.runDemoFile(8, () => {
       stage.replaceChildren();
       replay.hidden = true;
       reset.disabled = !spec || failed;
+      controls.hidden = pureStatic && !failed;
       if (error && !failed) showError(error);
     }
     function showError(error) {
@@ -4891,7 +5766,7 @@ window.runDemoFile(8, () => {
       if (!spec || instance || failed || article.hidden) return;
       stage.style.removeProperty('min-block-size');
       const isTouch = (navigator.maxTouchPoints || 0) > 0 || matchMedia('(any-pointer: coarse)').matches;
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reducedMotion = reducedMotionQuery.matches;
       try {
         instance = spec.mount(stage, {
           isTouch, reducedMotion,
@@ -4902,7 +5777,13 @@ window.runDemoFile(8, () => {
         });
         if (typeof instance?.reset !== 'function') throw new TypeError('mount() 必须返回 reset()');
         message.hidden = true;
-        replay.hidden = typeof instance.replay !== 'function';
+        const hasReplay = typeof instance.replay === 'function';
+        const hasInnerControls = Boolean(stage.querySelector('button, input, select, textarea, details, [tabindex], [contenteditable]'));
+        pureStatic = term.demo_type === 'static' && !hasReplay && !hasInnerControls;
+        replay.hidden = !hasReplay;
+        reset.hidden = pureStatic;
+        reset.disabled = false;
+        controls.hidden = pureStatic;
         if (isTouch && term.touch_fallback) hint.textContent = `${spec.hint} 触屏：${term.touch_fallback}`;
       } catch (error) { showError(error); }
     }
@@ -4921,6 +5802,7 @@ window.runDemoFile(8, () => {
     } else {
       message.hidden = true;
       stage.hidden = true;
+      controls.hidden = true;
     }
     return { term, article, comparison, mount, pause, spec };
   }
@@ -4930,6 +5812,10 @@ window.runDemoFile(8, () => {
   const nav = byId('atlas-nav');
   const navButtons = new Map();
   const results = byId('atlas-results');
+  const categoryTotals = new Map();
+  for (const term of terms) {
+    categoryTotals.set(term.category_index, (categoryTotals.get(term.category_index) || 0) + 1);
+  }
   const visibleObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) cards.get(entry.target.id).mount();
   }) : null;
@@ -4937,28 +5823,43 @@ window.runDemoFile(8, () => {
     for (const entry of entries) if (!entry.isIntersecting) cards.get(entry.target.id).pause();
   }, { rootMargin: '480px 0px' });
 
-  function addNav(index, label) {
-    const tab = button(label, 'atlas-tab');
+  function addNav(index, label, count) {
+    const tab = element('button', 'atlas-tab');
+    tab.type = 'button';
     tab.dataset.category = index;
-    tab.addEventListener('click', () => { category = index; filter(); });
+    tab.append(element('span', '', label), element('span', 'atlas-tab-count', String(count)));
+    tab.addEventListener('click', () => {
+      category = index;
+      filter();
+      tab.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+    });
     navButtons.set(index, tab);
     nav.append(tab);
   }
-  if (!previewCat) addNav(0, '全部');
+  if (!previewCat) addNav(0, '全部', terms.length);
   const orderedCategories = [...categories].sort(([a], [b]) => a - b);
   for (const [index, name] of orderedCategories) {
-    addNav(index, name);
+    addNav(index, name, categoryTotals.get(index) || 0);
     const section = element('section', 'atlas-section');
+    const head = element('div', 'atlas-section-head');
+    const num = element('span', 'atlas-section-num', String(index).padStart(2, '0'));
     const heading = element('h2', 'atlas-category', name);
     heading.id = `atlas-category-${index}`;
+    const sectionCount = element('span', 'atlas-section-count', `${categoryTotals.get(index) || 0} 项`);
+    const rule = element('span', 'atlas-section-rule');
+    rule.setAttribute('aria-hidden', 'true');
+    head.append(num, heading, sectionCount, rule);
     section.setAttribute('aria-labelledby', heading.id);
     const grid = element('div', 'atlas-grid');
-    section.append(heading, grid);
+    section.append(head, grid);
     results.append(section);
-    groups.set(index, { section, grid });
+    groups.set(index, { section, grid, sectionCount });
   }
+  const seenPerCategory = new Map();
   for (const term of terms) {
-    const card = buildCard(term);
+    const idx = (seenPerCategory.get(term.category_index) || 0) + 1;
+    seenPerCategory.set(term.category_index, idx);
+    const card = buildCard(term, idx);
     cards.set(term.id, card);
     groups.get(term.category_index).grid.append(card.article);
     if (card.spec && visibleObserver) {
@@ -4967,50 +5868,186 @@ window.runDemoFile(8, () => {
     }
   }
 
+  nav.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const tabs = [...navButtons.values()];
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    tabs[next].focus();
+    tabs[next].click();
+  });
+
+  function matchesType(term, mode) {
+    if (mode === 'all') return true;
+    if (mode === 'interactive') return term.demo_type !== 'static';
+    if (mode === 'state') return ['state', 'drag', 'keyboard'].includes(term.demo_type);
+    return term.demo_type === mode;
+  }
+
   function filter() {
     const query = search.value.trim().toLowerCase();
+    const mode = typeFilter.value;
     let count = 0;
-    const visibleCategories = new Set();
+    const visiblePerCategory = new Map();
+    searchClear.hidden = !search.value.length;
+    searchKbd.hidden = Boolean(search.value.length);
     for (const [index, tab] of navButtons) tab.setAttribute('aria-pressed', String(index === category));
     for (const { term, article, pause } of cards.values()) {
       const matches = (!category || term.category_index === category) &&
-        [term.term_en, term.term_zh, term.desc_zh].some(field => field.toLowerCase().includes(query));
+        matchesType(term, mode) &&
+        (!query || [term.term_en, term.term_zh, term.desc_zh, term.category_name].some(field => field.toLowerCase().includes(query)));
       if (!matches && !article.hidden) pause();
       article.hidden = !matches;
       if (matches) {
         count++;
-        visibleCategories.add(term.category_index);
+        visiblePerCategory.set(term.category_index, (visiblePerCategory.get(term.category_index) || 0) + 1);
       }
     }
-    for (const [index, { section }] of groups) section.hidden = !visibleCategories.has(index);
-    byId('atlas-count').textContent = `匹配 ${count} / ${terms.length}`;
+    for (const [index, { section, sectionCount }] of groups) {
+      const visible = visiblePerCategory.get(index) || 0;
+      section.hidden = visible === 0;
+      sectionCount.textContent = `${visible} 项`;
+    }
+    byId('atlas-count').textContent = `显示 ${count} / ${terms.length}`;
     byId('atlas-empty').hidden = count > 0;
   }
 
-  function jump(id, distinction = '') {
+  function clearHighlight() {
+    if (!highlighted) return;
+    highlighted.article.classList.remove('atlas-highlight');
+    highlighted.comparison.hidden = true;
+    highlighted.comparison.replaceChildren();
+    highlighted = undefined;
+  }
+
+  function jump(id, distinction = '', fromId = '') {
     const target = cards.get(id);
     if (!target) return;
     if (target.article.hidden) {
       search.value = '';
+      typeFilter.value = 'all';
       if (category) category = target.term.category_index;
       filter();
     }
-    if (highlighted) {
-      highlighted.article.classList.remove('atlas-highlight');
-      highlighted.comparison.hidden = true;
-    }
+    clearHighlight();
     highlighted = target;
-    target.comparison.textContent = distinction || target.term.distinction;
-    target.comparison.hidden = !target.comparison.textContent;
+    const text = distinction || target.term.distinction;
+    if (text) {
+      const head = element('div', 'atlas-distinction-head');
+      const fromTerm = fromId ? termsById.get(fromId) : null;
+      head.append(element('span', '', fromTerm ? `与 ${fromTerm.term_en} 辨析` : '易混淆辨析'));
+      const actions = element('div', 'atlas-distinction-actions');
+      if (fromTerm) {
+        const back = button(`← 返回 ${fromTerm.term_en}`, 'atlas-distinction-btn');
+        back.addEventListener('click', () => jump(fromTerm.id, '', ''));
+        actions.append(back);
+      }
+      const close = button('收起', 'atlas-distinction-btn');
+      close.addEventListener('click', clearHighlight);
+      actions.append(close);
+      head.append(actions);
+      target.comparison.append(head, element('p', 'atlas-distinction-text', text));
+      target.comparison.hidden = false;
+    }
+    target.article.classList.remove('atlas-highlight');
+    void target.article.offsetWidth;
     target.article.classList.add('atlas-highlight');
+    target.mount();
     target.article.focus({ preventScroll: true });
-    target.article.scrollIntoView({ block: 'start' });
+    const distance = Math.abs(target.article.getBoundingClientRect().top);
+    const behavior = (reducedMotionQuery.matches || distance > window.innerHeight * 2.5) ? 'instant' : 'smooth';
+    target.article.scrollIntoView({ behavior, block: 'start' });
+    if (behavior === 'instant') {
+      // Re-align once after nearby lazy-mounted demos settle above the target.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (highlighted !== target || target.article.hidden) return;
+        const offset = toolbarWrap.getBoundingClientRect().height + 16;
+        if (Math.abs(target.article.getBoundingClientRect().top - offset) > 24) {
+          target.article.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      }));
+    }
   }
 
-  byId('atlas-total').textContent = `${terms.length} 个词条 · ${categories.size} 个分类${mock ? ' · Mock 数据' : ''}${previewCat ? ' · 单类预览' : ''}`;
+  function syncStickyOffset() {
+    const height = toolbarWrap.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--atlas-sticky-offset', `${Math.ceil(height + 16)}px`);
+  }
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(syncStickyOffset).observe(toolbarWrap);
+  }
+  syncStickyOffset();
+
+  let scrollTicking = false;
+  function updateScrollUI() {
+    scrollTicking = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    toolbarWrap.classList.toggle('is-stuck', toolbarWrap.getBoundingClientRect().top <= 1 && window.scrollY > 40);
+    backTop.classList.toggle('is-visible', window.scrollY > 480);
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+  });
+
+  searchClear.addEventListener('click', () => {
+    search.value = '';
+    filter();
+    search.focus();
+  });
+  byId('atlas-clear-filters').addEventListener('click', () => {
+    category = previewCat || 0;
+    search.value = '';
+    typeFilter.value = 'all';
+    filter();
+    search.focus();
+  });
+  document.addEventListener('keydown', event => {
+    const target = event.target;
+    const inStage = target instanceof Element && Boolean(target.closest('.atlas-stage'));
+    const inField = target instanceof Element && Boolean(target.closest('input, textarea, select, [contenteditable]'));
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !inStage && !inField) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !inStage) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    } else if (event.key === 'Escape' && !inStage) {
+      if (document.activeElement === search) {
+        if (search.value) {
+          search.value = '';
+          filter();
+        } else {
+          search.blur();
+        }
+      } else if (highlighted) {
+        clearHighlight();
+      }
+    }
+  });
+
+  const interactiveCount = terms.filter(t => t.demo_type !== 'static').length;
+  byId('atlas-total').textContent = `${terms.length} 个词条（${interactiveCount} 个可交互）· ${categories.size} 个分类${mock ? ' · Mock 数据' : ''}${previewCat ? ' · 单类预览' : ''}`;
   search.addEventListener('input', filter);
+  typeFilter.addEventListener('change', filter);
   window.addEventListener('hashchange', () => jump(location.hash.slice(1)));
   filter();
+  updateScrollUI();
   if (location.hash) jump(location.hash.slice(1));
 })();
 
