@@ -941,6 +941,121 @@ body {
 [data-demo="c1-09"] figcaption,
 [data-demo="c1-10"] figcaption { margin-top: 4px; color: #303633; font-size: .82rem; }
 
+/* c1-11 Dot Grid */
+[data-demo="c1-11"] .c1-dot-wrap { display: grid; gap: 8px; }
+[data-demo="c1-11"] .c1-dot-canvas {
+  position: relative;
+  min-height: 118px;
+  border-radius: 8px;
+  border: 1px solid #cbd3dc;
+  background: #f8fafc;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-surface="dark"] {
+  background: #10151f;
+  border-color: #273244;
+}
+[data-demo="c1-11"] .c1-dot-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #7c8aa1 1.25px, transparent 1.35px);
+  background-size: 16px 16px;
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-surface="dark"] .c1-dot-pattern {
+  background-image: radial-gradient(circle, #536685 1.25px, transparent 1.35px);
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-pattern="grid"] .c1-dot-pattern {
+  background-image: linear-gradient(to right, rgba(100, 116, 139, .24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, .24) 1px, transparent 1px);
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-pattern="cross"] .c1-dot-pattern {
+  background-image:
+    linear-gradient(to right, transparent 44%, rgba(100, 116, 139, .45) 44% 56%, transparent 56%),
+    linear-gradient(to bottom, transparent 44%, rgba(100, 116, 139, .45) 44% 56%, transparent 56%);
+  background-size: 18px 18px;
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-density="dense"] .c1-dot-pattern { background-size: 11px 11px; }
+[data-demo="c1-11"] .c1-dot-canvas[data-mask="radial"] .c1-dot-pattern {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 38%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 38%, transparent 100%);
+}
+[data-demo="c1-11"] .c1-dot-node {
+  position: relative;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .08);
+  color: #1e293b;
+  font-size: .82rem;
+  font-weight: 600;
+}
+[data-demo="c1-11"] .c1-dot-canvas[data-surface="dark"] .c1-dot-node {
+  background: rgba(22, 30, 44, .92);
+  border-color: #384a66;
+  color: #e2e8f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+[data-demo="c1-11"] .c1-dot-bar,
+[data-demo="c1-12"] .c1-sq-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+[data-demo="c1-11"] .c1-dot-btn,
+[data-demo="c1-12"] .c1-sq-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #aeb8c4;
+  background: #fff;
+  color: #1f2937;
+  font: 600 .76rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c1-11"] .c1-dot-btn[aria-pressed="true"],
+[data-demo="c1-12"] .c1-sq-btn[aria-pressed="true"] {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #f8fafc;
+}
+[data-demo="c1-11"] .c1-dot-btn:focus-visible,
+[data-demo="c1-12"] .c1-sq-btn:focus-visible { outline: 2px solid #235b73; outline-offset: 2px; }
+[data-demo="c1-11"] .c1-dot-status,
+[data-demo="c1-12"] .c1-sq-status { margin: 0; font-size: .78rem; color: #364152; }
+
+/* c1-12 Squircle */
+[data-demo="c1-12"] .c1-sq-wrap { display: grid; gap: 8px; }
+[data-demo="c1-12"] .c1-sq-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #f5f3ec;
+  border: 1px solid #d5d1c5;
+  flex-wrap: wrap;
+}
+[data-demo="c1-12"] .c1-sq-item { display: grid; justify-items: center; gap: 4px; }
+[data-demo="c1-12"] .c1-sq-item span { font-size: .75rem; color: #3d4347; font-weight: 600; }
+[data-demo="c1-12"] .c1-sq-svg { width: 82px; height: 82px; display: block; overflow: visible; }
+[data-demo="c1-12"] .c1-sq-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  color: #2c343d;
+  font-variant-numeric: tabular-nums;
+}
+[data-demo="c1-12"] .c1-sq-slider input { width: 92px; accent-color: #1e3a5f; }
+
 </style>
 <style>
 /* 第 2 类教学色。每个选择器都挂在对应 [data-demo] 下。 */
@@ -1186,6 +1301,137 @@ body {
   [data-demo="c2-09"] .c2-chroma span { font-size: 1.45rem; }
 }
 
+/* c2-11 Shimmer Effect */
+[data-demo="c2-11"] .c2-shim-wrap { display: grid; gap: 8px; width: 100%; }
+[data-demo="c2-11"] .c2-shim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+[data-demo="c2-11"] .c2-shim-card {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #d5dbe2;
+  display: grid;
+  gap: 7px;
+}
+[data-demo="c2-11"] .c2-shim-cap {
+  font-size: .72rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: .02em;
+}
+[data-demo="c2-11"] .c2-shim-row { display: flex; align-items: center; gap: 7px; }
+[data-demo="c2-11"] .c2-shim-bone {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #dde3ea;
+}
+[data-demo="c2-11"] .c2-shim-avatar { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+[data-demo="c2-11"] .c2-shim-lines { flex: 1; display: grid; gap: 5px; }
+[data-demo="c2-11"] .c2-shim-line { height: 9px; width: 100%; }
+[data-demo="c2-11"] .c2-shim-line--short { width: 64%; }
+[data-demo="c2-11"] .c2-shim-block { height: 34px; width: 100%; }
+[data-demo="c2-11"] .c2-shim-active .c2-shim-bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, .82) 50%, transparent 78%);
+  animation: c2-shimmer-sweep 1.45s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+[data-demo="c2-11"] .c2-shim-active.is-paused .c2-shim-bone::after {
+  animation-play-state: paused;
+}
+[data-demo="c2-11"] .c2-shim-active.is-reduced .c2-shim-bone::after {
+  animation: none;
+  transform: translateX(-8%);
+}
+[data-demo="c2-11"] .c2-shim-ai {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #162032;
+  color: #cbd5e1;
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+}
+[data-demo="c2-11"] .c2-shim-ai-text {
+  background: linear-gradient(105deg, #94a3b8 25%, #ffffff 50%, #94a3b8 75%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: c2-shimmer-text 1.7s linear infinite;
+}
+[data-demo="c2-11"] .c2-shim-ai.is-paused .c2-shim-ai-text { animation-play-state: paused; }
+[data-demo="c2-11"] .c2-shim-ai.is-reduced .c2-shim-ai-text { animation: none; background-position: 50% 0; }
+@keyframes c2-shimmer-sweep { to { transform: translateX(100%); } }
+@keyframes c2-shimmer-text { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+[data-demo="c2-11"] .c2-shim-bar,
+[data-demo="c2-12"] .c2-beam-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-demo="c2-11"] .c2-shim-btn,
+[data-demo="c2-12"] .c2-beam-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #aeb8c4;
+  background: #fff;
+  color: #1e293b;
+  font: 600 .76rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c2-11"] .c2-shim-btn[aria-pressed="true"],
+[data-demo="c2-12"] .c2-beam-btn[aria-pressed="true"] { background: #162032; border-color: #162032; color: #f8fafc; }
+[data-demo="c2-11"] .c2-shim-status,
+[data-demo="c2-12"] .c2-beam-status { margin: 0; font-size: .78rem; color: #364152; }
+
+/* c2-12 Border Beam */
+[data-demo="c2-12"] .c2-beam-wrap { display: grid; gap: 8px; width: 100%; }
+[data-demo="c2-12"] .c2-beam-stage {
+  display: grid;
+  place-items: center;
+  padding: 16px 12px;
+  border-radius: 8px;
+  background: #0d1321;
+}
+[data-demo="c2-12"] .c2-beam-card {
+  position: relative;
+  width: min(100%, 248px);
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #141c2f;
+  color: #e8eef9;
+  text-align: center;
+}
+[data-demo="c2-12"] .c2-beam-card strong { display: block; font-size: .88rem; }
+[data-demo="c2-12"] .c2-beam-card span { display: block; margin-top: 2px; font-size: .74rem; color: #94a3b8; }
+[data-demo="c2-12"] .c2-beam-svg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  overflow: visible;
+}
+[data-demo="c2-12"] .c2-beam-base { fill: none; stroke: rgba(148, 163, 184, .28); stroke-width: 1.5; }
+[data-demo="c2-12"] .c2-beam-glow {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 5px var(--beam-color, #38bdf8));
+  animation: c2-beam-orbit var(--beam-dur, 2.6s) linear infinite;
+}
+[data-demo="c2-12"] .c2-beam-card.is-paused .c2-beam-glow { animation-play-state: paused; }
+[data-demo="c2-12"] .c2-beam-card.is-reduced .c2-beam-glow { animation: none; stroke-dashoffset: 84; }
+@keyframes c2-beam-orbit { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
 </style>
 <style>
 /* Shared geometry is scoped to the exact category 3 IDs. */
@@ -1405,6 +1651,111 @@ body {
 }
 [data-demo="c3-12"] [data-played="impact-still"] .c3-impact { opacity: 1; }
 
+/* c3-13 Sliding Pill */
+[data-demo="c3-13"] .c3-pill-wrap { display: grid; gap: 9px; }
+[data-demo="c3-13"] .c3-pill-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: #dfe4ec;
+  border: 1px solid #c5cedb;
+  max-width: 100%;
+  overflow-x: auto;
+}
+[data-demo="c3-13"] .c3-pill-indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: #17253b;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .22);
+  transition: transform 320ms cubic-bezier(.22, 1.12, .36, 1), width 320ms cubic-bezier(.22, 1.12, .36, 1);
+  pointer-events: none;
+}
+[data-demo="c3-13"] .c3-pill-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 30px;
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #334155;
+  font: 600 .78rem/1.2 var(--atlas-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+[data-demo="c3-13"] .c3-pill-tab[aria-selected="true"] { color: #f8fafc; }
+[data-demo="c3-13"] .c3-pill-tab:focus-visible { outline: 2px solid #235b73; outline-offset: 2px; }
+[data-demo="c3-13"] .c3-pill-panel {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #d4dce6;
+  font-size: .8rem;
+  color: #273446;
+}
+[data-demo="c3-13"] .c3-pill-status { margin: 0; font-size: .76rem; color: #475569; }
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="c3-13"] .c3-pill-indicator { transition: none; }
+}
+
+/* c3-14 Micro-celebration */
+[data-demo="c3-14"] .c3-cel-wrap {
+  position: relative;
+  min-height: 132px;
+  border-radius: 8px;
+  background: #f8f7f2;
+  border: 1px solid #d7d2c6;
+  display: grid;
+  place-items: center;
+  padding: 14px 12px;
+  overflow: hidden;
+  gap: 8px;
+}
+[data-demo="c3-14"] .c3-cel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-demo="c3-14"] .c3-cel-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #1b4332;
+  background: #1b4332;
+  color: #f4fbf7;
+  font: 700 .84rem/1 var(--atlas-sans);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(.22, 1.3, .36, 1), background-color 180ms ease;
+}
+[data-demo="c3-14"] .c3-cel-btn.is-done { background: #147a57; border-color: #0f6246; }
+[data-demo="c3-14"] .c3-cel-btn.is-pop { transform: scale(1.07); }
+[data-demo="c3-14"] .c3-cel-btn:focus-visible { outline: 2px solid #235b73; outline-offset: 3px; }
+[data-demo="c3-14"] .c3-cel-status {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: .78rem;
+  color: #364152;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="c3-14"] .c3-cel-btn { transition: none; }
+  [data-demo="c3-14"] .c3-cel-btn.is-pop { transform: none; }
+}
+
 </style>
 <style>
 :is([data-demo="c4-01"], [data-demo="c4-02"], [data-demo="c4-03"], [data-demo="c4-04"], [data-demo="c4-05"], [data-demo="c4-06"], [data-demo="c4-07"], [data-demo="c4-08"], [data-demo="c4-09"], [data-demo="c4-10"]) {
@@ -1509,6 +1860,80 @@ body {
   [data-demo="c4-02"] .cat4-tilt,
   [data-demo="c4-04"] .cat4-lift { transition: transform .16s ease-out; }
 }
+
+/* c4-11 Selection Floating Toolbar */
+[data-demo="c4-11"] .c4-sel-wrap {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+[data-demo="c4-11"] .c4-sel-doc {
+  position: relative;
+  padding: 44px 12px 12px;
+  border-radius: 8px;
+  background: #fffdf9;
+  border: 1px solid #d5d0c4;
+  color: #24292e;
+  font-size: .86rem;
+  line-height: 1.72;
+  user-select: text;
+}
+[data-demo="c4-11"] .c4-sel-phrase {
+  display: inline;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border-bottom: 1.5px dashed #8a6d3b;
+  cursor: pointer;
+  background: rgba(245, 222, 168, .22);
+}
+[data-demo="c4-11"] .c4-sel-phrase.is-selected {
+  background: #cfe5ff;
+  border-bottom-color: #2359a8;
+}
+[data-demo="c4-11"] .c4-sel-phrase.is-bold { font-weight: 750; }
+[data-demo="c4-11"] .c4-sel-phrase.is-mark { background: #fde68a; }
+[data-demo="c4-11"] .c4-sel-phrase.is-selected.is-mark { background: #fcd34d; outline: 2px solid #2359a8; }
+[data-demo="c4-11"] .c4-sel-toolbar {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: #171d29;
+  color: #f8fafc;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .28);
+  white-space: nowrap;
+}
+[data-demo="c4-11"] .c4-sel-toolbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: #171d29;
+  transform: translateX(-50%) rotate(45deg);
+}
+[data-demo="c4-11"] .c4-sel-toolbar button {
+  position: relative;
+  z-index: 1;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #f1f5f9;
+  font: 600 .74rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c4-11"] .c4-sel-toolbar button:hover { background: rgba(255, 255, 255, .14); }
+[data-demo="c4-11"] .c4-sel-toolbar button[aria-pressed="true"] { background: #2d6cdf; color: #fff; }
+[data-demo="c4-11"] .c4-sel-status { margin: 0; font-size: .78rem; color: #364152; }
 
 </style>
 <style>
@@ -1660,6 +2085,60 @@ body {
 [data-demo="c5-10"] .c5-feed { margin: 0; padding: 0; list-style: none; }
 [data-demo="c5-10"] .c5-feed-row { box-sizing: border-box; min-height: 46px; padding: 11px; border-bottom: 1px solid #ccd3c6; }
 [data-demo="c5-10"] .c5-feed-row:nth-child(even) { background: #e5ebe0; }
+
+/* c5-11 Scroll Fade Mask */
+[data-demo="c5-11"] .c5-fade-wrap { display: grid; gap: 8px; }
+[data-demo="c5-11"] .c5-fade-shell {
+  position: relative;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #cbd3dc;
+  padding: 10px 0;
+  overflow: hidden;
+}
+[data-demo="c5-11"] .c5-fade-rail {
+  display: flex;
+  gap: 8px;
+  padding: 2px 12px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+[data-demo="c5-11"] .c5-fade-chip {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #eaf1f8;
+  border: 1px solid #bdd0e4;
+  color: #1c3552;
+  font: 600 .78rem/1.2 var(--atlas-sans);
+  white-space: nowrap;
+}
+[data-demo="c5-11"] .c5-fade-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+[data-demo="c5-11"] .c5-fade-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #96a497;
+  background: #fff;
+  color: #1d3632;
+  font: 600 .76rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c5-11"] .c5-fade-btn[aria-pressed="true"] {
+  background: #1d3632;
+  border-color: #1d3632;
+  color: #f4fbf8;
+}
+[data-demo="c5-11"] .c5-fade-status { margin: 0; font-size: .78rem; color: #364152; }
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="c5-11"] .c5-fade-rail { scroll-behavior: auto; }
+}
 
 </style>
 <style>
@@ -1852,6 +2331,145 @@ body {
   [data-demo="c6-09"] .c6-stroke { font-size: 1.05rem; }
   [data-demo="c6-04"] .c6-gradient-border { font-size: .82rem; }
 }
+
+/* c6-11 Streaming Text */
+[data-demo="c6-11"] .c6-stream-wrap { display: grid; gap: 8px; }
+[data-demo="c6-11"] .c6-stream-bubble {
+  min-height: 82px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #141923;
+  color: #e6edf7;
+  font-size: .84rem;
+  line-height: 1.6;
+  border: 1px solid #283347;
+}
+[data-demo="c6-11"] .c6-stream-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: .72rem;
+  color: #93a7c4;
+}
+[data-demo="c6-11"] .c6-stream-chunk { animation: c6-chunk-in 200ms ease-out both; }
+[data-demo="c6-11"] .c6-stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: #60a5fa;
+  animation: c6-stream-blink 720ms ease-in-out infinite;
+}
+@keyframes c6-chunk-in { from { opacity: .15; } to { opacity: 1; } }
+@keyframes c6-stream-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="c6-11"] .c6-stream-chunk,
+  [data-demo="c6-11"] .c6-stream-cursor { animation: none; }
+}
+[data-demo="c6-11"] .c6-stream-bar,
+[data-demo="c6-12"] .c6-tab-bar,
+[data-demo="c6-13"] .c6-clamp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-demo="c6-11"] .c6-mini-btn,
+[data-demo="c6-12"] .c6-mini-btn,
+[data-demo="c6-13"] .c6-mini-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #aeb8c4;
+  background: #fff;
+  color: #1e293b;
+  font: 600 .76rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c6-11"] .c6-mini-btn[aria-pressed="true"],
+[data-demo="c6-12"] .c6-mini-btn[aria-pressed="true"],
+[data-demo="c6-13"] .c6-mini-btn[aria-pressed="true"] { background: #1e3a5f; border-color: #1e3a5f; color: #f8fafc; }
+[data-demo="c6-11"] .c6-mini-btn:disabled { opacity: .5; cursor: default; }
+
+/* c6-12 Tabular Numbers */
+[data-demo="c6-12"] .c6-tab-wrap { display: grid; gap: 8px; }
+[data-demo="c6-12"] .c6-tab-board {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #cfd6df;
+}
+[data-demo="c6-12"] .c6-tab-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f5f7fa;
+}
+[data-demo="c6-12"] .c6-tab-label { font-size: .74rem; font-weight: 700; color: #475569; }
+[data-demo="c6-12"] .c6-tab-num {
+  position: relative;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #111827;
+  padding-right: 4px;
+  border-right: 2px dashed #c2410c;
+  letter-spacing: 0;
+}
+[data-demo="c6-12"] .c6-tab-num--prop { font-variant-numeric: proportional-nums; }
+[data-demo="c6-12"] .c6-tab-num--tab {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border-right-color: #0f766e;
+  color: #0f5132;
+}
+
+/* c6-13 Line Clamp */
+[data-demo="c6-13"] .c6-clamp-wrap { display: grid; gap: 8px; }
+[data-demo="c6-13"] .c6-clamp-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #d1d7e0;
+  display: grid;
+  gap: 5px;
+}
+[data-demo="c6-13"] .c6-clamp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #475569;
+}
+[data-demo="c6-13"] .c6-clamp-code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #eef2f7;
+  font-family: var(--atlas-mono);
+  color: #1e3a5f;
+}
+[data-demo="c6-13"] .c6-clamp-text {
+  margin: 0;
+  font-size: .83rem;
+  line-height: 1.55;
+  color: #1f2937;
+}
+[data-demo="c6-13"] .c6-clamp-text[data-lines="1"],
+[data-demo="c6-13"] .c6-clamp-text[data-lines="2"],
+[data-demo="c6-13"] .c6-clamp-text[data-lines="3"] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+[data-demo="c6-13"] .c6-clamp-text[data-lines="1"] { -webkit-line-clamp: 1; line-clamp: 1; }
+[data-demo="c6-13"] .c6-clamp-text[data-lines="2"] { -webkit-line-clamp: 2; line-clamp: 2; }
+[data-demo="c6-13"] .c6-clamp-text[data-lines="3"] { -webkit-line-clamp: 3; line-clamp: 3; }
 
 </style>
 <style>
@@ -2171,9 +2789,142 @@ body {
   [data-demo="c7-02"] .c7-pane { min-height: 64px; }
 }
 
+/* c7-11 Resizable Split Pane */
+[data-demo="c7-11"] .c7-rs-wrap { display: grid; gap: 8px; }
+[data-demo="c7-11"] .c7-rs-box {
+  display: flex;
+  align-items: stretch;
+  height: 112px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #c6ced8;
+  background: #fff;
+  touch-action: none;
+  user-select: none;
+}
+[data-demo="c7-11"] .c7-rs-left {
+  flex: 0 0 var(--rs-pct, 46%);
+  min-width: 0;
+  padding: 9px;
+  background: #17202e;
+  color: #dbeafe;
+  font: 500 .74rem/1.45 var(--atlas-mono);
+  overflow: hidden;
+}
+[data-demo="c7-11"] .c7-rs-handle {
+  flex: 0 0 12px;
+  display: grid;
+  place-items: center;
+  background: #e2e8f0;
+  border-inline: 1px solid #cbd5e1;
+  cursor: col-resize;
+}
+[data-demo="c7-11"] .c7-rs-handle::after {
+  content: "";
+  width: 3px;
+  height: 26px;
+  border-radius: 999px;
+  background: #64748b;
+}
+[data-demo="c7-11"] .c7-rs-handle:hover,
+[data-demo="c7-11"] .c7-rs-handle.is-dragging { background: #cbd5e1; }
+[data-demo="c7-11"] .c7-rs-handle:focus-visible { outline: 2px solid #2359a8; outline-offset: -2px; }
+[data-demo="c7-11"] .c7-rs-right {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px;
+  background: #f8fafc;
+  color: #1e293b;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  overflow: hidden;
+}
+[data-demo="c7-11"] .c7-rs-right strong { font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-demo="c7-11"] .c7-rs-right span { font-size: .74rem; color: #475569; }
+[data-demo="c7-11"] .c7-rs-bar,
+[data-demo="c7-12"] .c7-toast-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+[data-demo="c7-11"] .c7-mini-btn,
+[data-demo="c7-12"] .c7-mini-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #aeb8c4;
+  background: #fff;
+  color: #1e293b;
+  font: 600 .76rem/1.2 var(--atlas-sans);
+  cursor: pointer;
+}
+[data-demo="c7-11"] .c7-mini-btn[aria-pressed="true"],
+[data-demo="c7-12"] .c7-mini-btn[aria-pressed="true"] { background: #1e3a5f; border-color: #1e3a5f; color: #f8fafc; }
+
+/* c7-12 Stacked Toast */
+[data-demo="c7-12"] .c7-toast-wrap { display: grid; gap: 8px; }
+[data-demo="c7-12"] .c7-toast-viewport {
+  position: relative;
+  min-height: 156px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f3f6fa, #e7edf5);
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+[data-demo="c7-12"] .c7-toast-stack {
+  position: relative;
+  width: min(100%, 248px);
+  height: 132px;
+}
+[data-demo="c7-12"] .c7-toast-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .11);
+  color: #1e293b;
+  font-size: .78rem;
+  transform-origin: bottom center;
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+}
+[data-demo="c7-12"] .c7-toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #16a34a;
+}
+[data-demo="c7-12"] .c7-toast-item[data-tone="info"] .c7-toast-dot { background: #2563eb; }
+[data-demo="c7-12"] .c7-toast-item[data-tone="warn"] .c7-toast-dot { background: #d97706; }
+[data-demo="c7-12"] .c7-toast-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+[data-demo="c7-12"] .c7-toast-close {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: .85rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+[data-demo="c7-12"] .c7-toast-close:hover { background: #eef2f7; color: #0f172a; }
+@media (prefers-reduced-motion: reduce) {
+  [data-demo="c7-12"] .c7-toast-item { transition: none; }
+}
+
 </style>
 <style>
-:is([data-demo="c8-01"], [data-demo="c8-02"], [data-demo="c8-03"], [data-demo="c8-04"], [data-demo="c8-05"], [data-demo="c8-06"], [data-demo="c8-07"], [data-demo="c8-08"], [data-demo="c8-09"], [data-demo="c8-10"], [data-demo="c8-11"], [data-demo="c8-12"], [data-demo="c8-13"]) .c8-panel {
+:is([data-demo="c8-01"], [data-demo="c8-02"], [data-demo="c8-03"], [data-demo="c8-04"], [data-demo="c8-05"], [data-demo="c8-06"], [data-demo="c8-07"], [data-demo="c8-08"], [data-demo="c8-09"], [data-demo="c8-10"], [data-demo="c8-11"], [data-demo="c8-12"], [data-demo="c8-13"], [data-demo="c8-14"], [data-demo="c8-15"]) .c8-panel {
   display: grid;
   align-content: start;
   justify-items: start;
@@ -2193,7 +2944,7 @@ body {
 }
 
 /* Shared rules are nested under the actual stage IDs. */
-:is([data-demo="c8-01"], [data-demo="c8-02"], [data-demo="c8-03"], [data-demo="c8-04"], [data-demo="c8-05"], [data-demo="c8-06"], [data-demo="c8-07"], [data-demo="c8-08"], [data-demo="c8-09"], [data-demo="c8-10"], [data-demo="c8-11"], [data-demo="c8-12"], [data-demo="c8-13"]) .c8-panel {
+:is([data-demo="c8-01"], [data-demo="c8-02"], [data-demo="c8-03"], [data-demo="c8-04"], [data-demo="c8-05"], [data-demo="c8-06"], [data-demo="c8-07"], [data-demo="c8-08"], [data-demo="c8-09"], [data-demo="c8-10"], [data-demo="c8-11"], [data-demo="c8-12"], [data-demo="c8-13"], [data-demo="c8-14"], [data-demo="c8-15"]) .c8-panel {
   & [hidden] { display: none !important; }
   & :is(p, summary) { margin: 0; }
   & :is(button, input, select) { font: inherit; color: inherit; box-sizing: border-box; }
@@ -2586,6 +3337,117 @@ body {
 [data-demo="c8-13"] .c8-box { min-height: 7rem; }
 [data-demo="c8-13"] progress { width: 100%; accent-color: #285ac4; }
 
+/* c8-14 Slash Command Menu */
+[data-demo="c8-14"] .c8-slash-doc {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  min-height: 48px;
+}
+[data-demo="c8-14"] .c8-slash-block {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #f4f7fb;
+  color: #1e293b;
+  font-size: .8rem;
+}
+[data-demo="c8-14"] .c8-slash-block--h2 { font-weight: 700; font-size: .88rem; background: #eef2ff; color: #1e3a8a; }
+[data-demo="c8-14"] .c8-slash-block--code { font-family: var(--atlas-mono); font-size: .74rem; background: #17202e; color: #e2e8f0; }
+[data-demo="c8-14"] .c8-slash-input-wrap { width: 100%; position: relative; display: grid; gap: 5px; }
+[data-demo="c8-14"] .c8-panel .c8-slash-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  background: #fff;
+  color: #0f172a;
+  font: 500 .82rem/1.3 var(--atlas-sans);
+}
+[data-demo="c8-14"] .c8-slash-menu {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #94a3b8;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .14);
+}
+[data-demo="c8-14"] .c8-panel .c8-slash-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #1e293b;
+  font: 600 .78rem/1.2 var(--atlas-sans);
+  text-align: left;
+  cursor: pointer;
+}
+[data-demo="c8-14"] .c8-panel .c8-slash-opt[aria-selected="true"],
+[data-demo="c8-14"] .c8-panel .c8-slash-opt:hover { background: #e0edff; color: #1d4ed8; }
+[data-demo="c8-14"] .c8-slash-tag { font: 500 .7rem/1 var(--atlas-mono); color: #64748b; }
+
+/* c8-15 Diff View */
+[data-demo="c8-15"] .c8-diff-head {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: .74rem;
+}
+[data-demo="c8-15"] .c8-diff-stats { display: inline-flex; gap: 6px; font-family: var(--atlas-mono); font-weight: 700; }
+[data-demo="c8-15"] .c8-diff-add-stat { color: #15803d; }
+[data-demo="c8-15"] .c8-diff-del-stat { color: #b91c1c; }
+[data-demo="c8-15"] .c8-diff-code {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  overflow: hidden;
+  font: 500 .74rem/1.55 var(--atlas-mono);
+}
+[data-demo="c8-15"] .c8-diff-line {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 4px;
+  padding: 2px 8px;
+  color: #1e293b;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+[data-demo="c8-15"] .c8-diff-line--del { background: #fee2e2; color: #7f1d1d; }
+[data-demo="c8-15"] .c8-diff-line--add { background: #dcfce7; color: #14532d; }
+[data-demo="c8-15"] .c8-diff-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+[data-demo="c8-15"] .c8-diff-col { min-width: 0; }
+[data-demo="c8-15"] .c8-diff-col + .c8-diff-col { border-left: 1px solid #cbd5e1; }
+[data-demo="c8-15"] .c8-diff-col-title {
+  padding: 3px 8px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe2ea;
+  font-size: .68rem;
+  font-weight: 700;
+  color: #475569;
+}
+
 </style>
 </head>
 <body>
@@ -2669,7 +3531,7 @@ body {
     <span>顶部</span>
   </button>
   <noscript><p class="atlas-wrap">请启用 JavaScript 以搜索词条和操作演示。</p></noscript>
-  <script id="terms-data" type="application/json">[{"id":"c1-01","category_index":1,"category_name":"视觉风格","term_en":"Bento Grid","term_zh":"","desc_zh":"苹果官网那种大小不一、错落有致的卡片布局","demo_type":"static","touch_fallback":null,"confusable_with":["c7-01","c7-03","c7-06"],"distinction":"用不同大小、可跨行列的卡片拼成规则网格，分别对照按列紧密堆叠的瀑布流、强调构图失衡的非对称布局和按屏宽换列的网格。"},{"id":"c1-02","category_index":1,"category_name":"视觉风格","term_en":"Glassmorphism","term_zh":"","desc_zh":"半透明磨砂玻璃质感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-05","c2-10"],"distinction":"用半透明磨砂面板呈现完整的玻璃风格，对照单独的背景模糊，以及会弯折背景图案的液态玻璃。"},{"id":"c1-03","category_index":1,"category_name":"视觉风格","term_en":"Neumorphism","term_zh":"","desc_zh":"按钮像从背景中浮出来的柔和立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-04","c2-02"],"distinction":"用相近的背景色和成对软阴影让控件从平面浮起，对照黏土般饱满的体块和往内部凹陷的阴影。"},{"id":"c1-04","category_index":1,"category_name":"视觉风格","term_en":"Claymorphism","term_zh":"","desc_zh":"像黏土捏出来一样的圆润立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03"],"distinction":"用厚实圆润的体块表现黏土质感，对照主要靠同色底和软阴影塑形的控件。"},{"id":"c1-05","category_index":1,"category_name":"视觉风格","term_en":"Neobrutalism","term_zh":"","desc_zh":"粗黑边框、高饱和色彩、硬阴影","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c1-06","category_index":1,"category_name":"视觉风格","term_en":"Mesh Gradient","term_zh":"","desc_zh":"多团颜色自然融合的网格渐变","demo_type":"static","touch_fallback":null,"confusable_with":["c1-07"],"distinction":"停留在多处色团互相融合的构图上，对照持续流动的极光色带。"},{"id":"c1-07","category_index":1,"category_name":"视觉风格","term_en":"Aurora Gradient","term_zh":"","desc_zh":"像极光一样流动的渐变背景","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-06"],"distinction":"让色带持续漂移呈现极光感，对照静态融合的多处色团。"},{"id":"c1-08","category_index":1,"category_name":"视觉风格","term_en":"Film Grain","term_zh":"","desc_zh":"细微的电影胶片颗粒感","demo_type":"static","touch_fallback":null,"confusable_with":["c1-09"],"distinction":"覆盖细小无规则的胶片噪点，对照规则排列、用大小表现明暗的印刷圆点。"},{"id":"c1-09","category_index":1,"category_name":"视觉风格","term_en":"Halftone","term_zh":"","desc_zh":"由大小不同的圆点组成的复古印刷效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-08"],"distinction":"把明暗转成规则排列、大小不一的圆点，对照细小无规则的胶片噪点。"},{"id":"c1-10","category_index":1,"category_name":"视觉风格","term_en":"Duotone","term_zh":"","desc_zh":"用两种主色重新渲染整张图片","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c2-01","category_index":2,"category_name":"光影与质感","term_en":"Glow Effect","term_zh":"","desc_zh":"元素边缘向外散发柔和光芒","demo_type":"static","touch_fallback":null,"confusable_with":["c2-06","c2-08"],"distinction":"让光从元素边缘向外扩散，对照随指针移动的局部照明和贴在物体表面的高光。"},{"id":"c2-02","category_index":2,"category_name":"光影与质感","term_en":"Inner Shadow","term_zh":"","desc_zh":"元素内部向下凹陷的阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03","c2-03","c2-04"],"distinction":"把阴影放进元素内侧形成凹陷，对照从背景浮起的新拟态，以及落在物体外部的多层阴影与环境阴影。"},{"id":"c2-03","category_index":2,"category_name":"光影与质感","term_en":"Layered Shadows","term_zh":"","desc_zh":"多层不同浓度的阴影，营造真实空间感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-04"],"distinction":"叠加几层浓淡不同的外部投影，对照内部凹影和只强调周围柔和散射的环境阴影。"},{"id":"c2-04","category_index":2,"category_name":"光影与质感","term_en":"Ambient Shadow","term_zh":"","desc_zh":"物体周围柔和自然的环境阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-03"],"distinction":"在物体周围铺一片柔和散开的阴影，对照内缘凹影和具有多级浓淡的外部投影。"},{"id":"c2-05","category_index":2,"category_name":"光影与质感","term_en":"Backdrop Blur","term_zh":"","desc_zh":"面板后面的背景被模糊处理","demo_type":"static","touch_fallback":null,"confusable_with":["c1-02","c2-10"],"distinction":"单独模糊面板后方的背景，对照还包含半透明面板造型的毛玻璃风格及带折射形变的液态玻璃。"},{"id":"c2-06","category_index":2,"category_name":"光影与质感","term_en":"Spotlight Effect","term_zh":"","desc_zh":"像聚光灯一样跟随鼠标照亮局部区域","demo_type":"hover","touch_fallback":"在面板内点按选定聚光位置。","confusable_with":["c2-01","c2-08","c4-10"],"distinction":"移动指针照亮原有内容的一块区域，对照元素边缘发光、物面高光和直接移动的彩色渐变光斑。"},{"id":"c2-07","category_index":2,"category_name":"光影与质感","term_en":"Gradient Border","term_zh":"","desc_zh":"边框呈连续变化的渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04"],"distinction":"把渐变限制在边框，对照将渐变填进字形内部的渐变文字。"},{"id":"c2-08","category_index":2,"category_name":"光影与质感","term_en":"Specular Highlight","term_zh":"","desc_zh":"物体表面像被光照射一样产生高光","demo_type":"static","touch_fallback":null,"confusable_with":["c2-01","c2-06"],"distinction":"把亮斑贴在物体受光表面，对照从轮廓溢出的光晕和随指针移动照亮局部内容的聚光灯。"},{"id":"c2-09","category_index":2,"category_name":"光影与质感","term_en":"Chromatic Aberration","term_zh":"","desc_zh":"画面边缘出现轻微的红蓝色分离","demo_type":"static","touch_fallback":null,"confusable_with":["c6-10"],"distinction":"固定展示轮廓边缘的红蓝色分离，对照伴随错位和闪烁的故障文字。"},{"id":"c2-10","category_index":2,"category_name":"光影与质感","term_en":"Liquid Glass","term_zh":"","desc_zh":"透明材质产生类似液态玻璃的折射和形变","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-02","c2-05"],"distinction":"让透过材质看到的背景图案弯折变形，对照磨砂玻璃风格和单独降低背景清晰度的模糊。"},{"id":"c3-01","category_index":3,"category_name":"动画效果","term_en":"Staggered Animation","term_zh":"","desc_zh":"多个元素按时间差依次出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c5-02"],"distinction":"错开多个元素的启动时间，对照单个元素的透明度渐变和进入视口后才触发的入场。"},{"id":"c3-02","category_index":3,"category_name":"动画效果","term_en":"Spring Animation","term_zh":"","desc_zh":"元素移动时带着自然的物理弹性","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-03","c3-10","c8-10"],"distinction":"让元素像受弹簧牵引一样弹动并衰减，对照只改变速度曲线的缓动、越过终点再回来的轨迹和滚动越界回弹。"},{"id":"c3-03","category_index":3,"category_name":"动画效果","term_en":"Easing","term_zh":"","desc_zh":"动画自然加速和减速","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-10"],"distinction":"在同一路径上比较到达终点前的加减速，对照带弹性的运动和明确越过终点的运动。"},{"id":"c3-04","category_index":3,"category_name":"动画效果","term_en":"Fade In","term_zh":"","desc_zh":"元素从透明逐渐变清晰","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-01","c3-05","c5-02","c6-05"],"distinction":"固定元素位置并提高不透明度，对照分批启动、位移入场、视口触发和遮罩推进。"},{"id":"c3-05","category_index":3,"category_name":"动画效果","term_en":"Slide In","term_zh":"","desc_zh":"元素从某个方向滑入画面","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c3-06","c5-02"],"distinction":"让元素从一侧平移入场，对照改变不透明度、改变大小和等待进入视口才触发的入场。"},{"id":"c3-06","category_index":3,"category_name":"动画效果","term_en":"Scale Animation","term_zh":"","desc_zh":"通过放大缩小产生动效","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-05","c3-07"],"distinction":"按比例放大或缩小同一形状，对照整体平移入场和轮廓变为另一形状。"},{"id":"c3-07","category_index":3,"category_name":"动画效果","term_en":"Morphing","term_zh":"","desc_zh":"一个形状平滑变成另一个形状","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-06","c3-08","c3-09"],"distinction":"直接插值两种形状的轮廓，对照等比例缩放、跨视图延续同一元素和布局变化时的位置尺寸补偿。"},{"id":"c3-08","category_index":3,"category_name":"动画效果","term_en":"Shared Element Transition","term_zh":"","desc_zh":"卡片平滑变成下一页的详情区域","demo_type":"click","touch_fallback":null,"confusable_with":["c3-07","c3-09"],"distinction":"点击卡片切换到详情视图，让同一视觉对象延续过去，对照单纯改变轮廓和在同一布局内过渡位置尺寸。"},{"id":"c3-09","category_index":3,"category_name":"动画效果","term_en":"FLIP Animation","term_zh":"","desc_zh":"元素改变位置或尺寸时保持平滑过渡","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-07","c3-08"],"distinction":"切换同一布局中元素的位置或尺寸并补出连续移动，对照轮廓变形和跨视图的共享元素过渡。"},{"id":"c3-10","category_index":3,"category_name":"动画效果","term_en":"Overshoot","term_zh":"","desc_zh":"运动时略微超过目标位置再回弹","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-03","c8-10"],"distinction":"让元素明确越过目标点后再归位，对照物理弹簧响应、到达终点前的速度调整和滚动边界回弹。"},{"id":"c3-11","category_index":3,"category_name":"动画效果","term_en":"Hitstop","term_zh":"","desc_zh":"攻击命中瞬间短暂停顿，增强打击感","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-12"],"distinction":"让游戏命中时的动作短暂停住，对照碰撞时插入高反差画面。"},{"id":"c3-12","category_index":3,"category_name":"动画效果","term_en":"Impact Frame","term_zh":"","desc_zh":"碰撞瞬间插入高反差画面，增强视觉冲击","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-11"],"distinction":"在游戏碰撞瞬间插入高反差一帧，对照短暂停住原动作。"},{"id":"c4-01","category_index":4,"category_name":"鼠标交互","term_en":"Magnetic Button","term_zh":"","desc_zh":"鼠标靠近时按钮主动向鼠标偏移","demo_type":"hover","touch_fallback":"点按按钮周围的示意区域，让按钮向触点偏移。","confusable_with":["c4-02","c4-04"],"distinction":"让按钮整体向指针接近的方向平移，对照卡片绕轴倾斜和进入悬停态后固定幅度的抬升。"},{"id":"c4-02","category_index":4,"category_name":"鼠标交互","term_en":"3D Tilt","term_zh":"","desc_zh":"鼠标移动时卡片随之立体倾斜","demo_type":"hover","touch_fallback":"点按卡片四角的示意区域，切换倾斜方向。","confusable_with":["c4-01","c4-04"],"distinction":"按指针相对位置改变卡片的立体角度，对照按钮追随指针平移和卡片整体抬升。"},{"id":"c4-03","category_index":4,"category_name":"鼠标交互","term_en":"Hover Reveal","term_zh":"","desc_zh":"悬停时才显示隐藏内容","demo_type":"hover","touch_fallback":"点按切换隐藏内容的显隐。","confusable_with":["c4-04","c5-02","c6-05","c8-06"],"distinction":"把内容显隐绑定到悬停状态，对照悬停时卡片抬升、滚入视口入场、遮罩显示文字和按需展开选项。"},{"id":"c4-04","category_index":4,"category_name":"鼠标交互","term_en":"Hover Lift","term_zh":"","desc_zh":"悬停时卡片轻微抬升","demo_type":"hover","touch_fallback":"点按卡片切换抬升状态。","confusable_with":["c4-01","c4-02","c4-03"],"distinction":"悬停时整体向上抬升固定距离，对照随指针偏移、绕轴倾斜和显示隐藏内容。"},{"id":"c4-05","category_index":4,"category_name":"鼠标交互","term_en":"Cursor Trail","term_zh":"","desc_zh":"鼠标移动时留下动态轨迹","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径显示轨迹。","confusable_with":["c4-06","c4-09","c4-10"],"distinction":"在指针后方保留连续的历史路径，对照只改变当前指针、沿途留下离散粒子和跟随当前指针的单个光斑。"},{"id":"c4-06","category_index":4,"category_name":"鼠标交互","term_en":"Custom Cursor","term_zh":"","desc_zh":"根据交互对象改变指针外观","demo_type":"hover","touch_fallback":"点按不同类型的交互对象，在触点旁短暂显示对应指针。","confusable_with":["c4-05"],"distinction":"只随交互对象切换当前指针外形，对照在移动路径上保留动态轨迹。"},{"id":"c4-07","category_index":4,"category_name":"鼠标交互","term_en":"Image Magnifier","term_zh":"","desc_zh":"鼠标移到图片上时局部放大","demo_type":"hover","touch_fallback":"点按图片选择放大区域。","confusable_with":["c7-10"],"distinction":"悬停图片时仅放大指针附近的一块，对照打开暗色遮罩并放大整张媒体。"},{"id":"c4-08","category_index":4,"category_name":"鼠标交互","term_en":"Ripple Effect","term_zh":"","desc_zh":"点击位置向外扩散水波纹","demo_type":"click","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c4-09","category_index":4,"category_name":"鼠标交互","term_en":"Particle Trail","term_zh":"","desc_zh":"鼠标经过时留下粒子","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径留下粒子。","confusable_with":["c4-05"],"distinction":"在指针经过的位置生成离散粒子，对照描出连续的指针轨迹。"},{"id":"c4-10","category_index":4,"category_name":"鼠标交互","term_en":"Cursor-following Gradient","term_zh":"","desc_zh":"渐变光斑跟随鼠标移动","demo_type":"hover","touch_fallback":"在演示区点按或滑动手指来移动渐变光斑。","confusable_with":["c2-06","c4-05"],"distinction":"让一个渐变色光斑的位置跟随当前指针，对照照亮已有内容和保留指针走过的路径。"},{"id":"c5-01","category_index":5,"category_name":"滚动效果","term_en":"Parallax Scrolling","term_zh":"","desc_zh":"前景与背景以不同速度移动，产生纵深感","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04"],"distinction":"让前后景在同一次滚动中以不同速度位移，对照滚动距离映射到任意属性的动画进度。"},{"id":"c5-02","category_index":5,"category_name":"滚动效果","term_en":"Scroll Reveal","term_zh":"","desc_zh":"内容进入可视区域时才播放入场动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-01","c3-04","c3-05","c4-03","c5-04","c5-08","c6-05"],"distinction":"用进入视口作为启动后的独立播放条件，区别于分批启动、透明度入场、位移入场、悬停显隐、连续跟随滚动和文字遮罩推进。"},{"id":"c5-03","category_index":5,"category_name":"滚动效果","term_en":"Scroll Snap","term_zh":"","desc_zh":"滚动结束时自动吸附到指定位置","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c8-10"],"distinction":"滚动停止时让容器归到指定停靠点，对照元素越过阈值后固定和越界拉伸后弹回边界。"},{"id":"c5-04","category_index":5,"category_name":"滚动效果","term_en":"Scroll-driven Animation","term_zh":"","desc_zh":"动画进度与滚动距离实时绑定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-01","c5-02","c5-07","c5-08","c5-09"],"distinction":"连续用滚动距离驱动属性变化，对照多层速度差、入场触发、进度读数、逐帧定位和分段叙事。"},{"id":"c5-05","category_index":5,"category_name":"滚动效果","term_en":"Sticky Scroll","term_zh":"","desc_zh":"元素滚动到指定位置后保持固定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-03","c7-05","c7-07"],"distinction":"让普通内容元素达到阈值才固定，对照容器滚停吸附、专门保持可达的导航和悬浮主操作按钮。"},{"id":"c5-06","category_index":5,"category_name":"滚动效果","term_en":"Horizontal Scroll","term_zh":"","desc_zh":"内容沿水平方向滚动","demo_type":"scroll","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"横向移动整条内容轨道，对照滑动单个列表项露出操作按钮。"},{"id":"c5-07","category_index":5,"category_name":"滚动效果","term_en":"Scroll Progress","term_zh":"","desc_zh":"页面顶部实时显示阅读进度","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08"],"distinction":"把滚动比例显示为阅读进度条，对照驱动视觉属性或定位动画帧。"},{"id":"c5-08","category_index":5,"category_name":"滚动效果","term_en":"Scroll Scrubbing","term_zh":"","desc_zh":"滚动页面像拖视频进度条一样控制动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-02","c5-04","c5-07","c5-09"],"distinction":"把滚动位置映射到可前后定位的帧或时间点，对照一次性入场、一般属性联动、阅读比例读数和分段叙事。"},{"id":"c5-09","category_index":5,"category_name":"滚动效果","term_en":"Scrollytelling","term_zh":"","desc_zh":"随滚动逐步展开叙事和视觉内容","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08","c5-10"],"distinction":"把滚动位置组织成一段段叙事及配图，对照联动属性、定位动画帧和到底继续追加数据。"},{"id":"c5-10","category_index":5,"category_name":"滚动效果","term_en":"Infinite Scroll","term_zh":"","desc_zh":"滚到底部自动加载下一批","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-09"],"distinction":"到底时加载并追加一批列表内容，对照按章节展示预置叙事。"},{"id":"c6-01","category_index":6,"category_name":"文字效果","term_en":"Kinetic Typography","term_zh":"","desc_zh":"文字本身通过运动传递信息","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-06","c6-08"],"distinction":"用文字动作表达语义，对照横向循环搬运整段文字和连续调节字体轴。"},{"id":"c6-02","category_index":6,"category_name":"文字效果","term_en":"Typewriter Effect","term_zh":"","desc_zh":"文字像打字机一样逐字出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-03","c6-05","c6-07"],"distinction":"按从前到后的次序添加确定字符，对照随机字符归位、遮罩推进和数值递增。"},{"id":"c6-03","category_index":6,"category_name":"文字效果","term_en":"Text Scramble","term_zh":"","desc_zh":"字符随机变化后组成目标文字","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02","c6-10"],"distinction":"让随机字符最终稳定为目标文字，对照按顺序追加字符和制造故障般的画面错位。"},{"id":"c6-04","category_index":6,"category_name":"文字效果","term_en":"Gradient Text","term_zh":"","desc_zh":"文字内部呈渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c2-07","c6-09"],"distinction":"把渐变填进字形内部，对照仅对面板边框着色和沿字形轮廓描边。"},{"id":"c6-05","category_index":6,"category_name":"文字效果","term_en":"Text Reveal","term_zh":"","desc_zh":"文字通过遮罩逐渐显现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c4-03","c5-02","c6-02"],"distinction":"用移动遮罩露出已经排好的文字，对照渐变透明度、悬停显隐、视口触发入场和逐字添加。"},{"id":"c6-06","category_index":6,"category_name":"文字效果","term_en":"Text Marquee","term_zh":"","desc_zh":"文字像跑马灯一样循环滚动","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"让整段文字沿同一方向反复经过视区，对照以文字运动表达语义。"},{"id":"c6-07","category_index":6,"category_name":"文字效果","term_en":"Count-up Animation","term_zh":"","desc_zh":"数字从初始值滚动到目标值","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02"],"distinction":"递增显示同一数值字段直至目标值，对照将字符逐个追加到一串文本。"},{"id":"c6-08","category_index":6,"category_name":"文字效果","term_en":"Variable Font Animation","term_zh":"","desc_zh":"字体粗细、宽度等属性连续变化","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"固定文字位置并连续调整字重或字宽，对照用文字动作表达语义的编排。"},{"id":"c6-09","category_index":6,"category_name":"文字效果","term_en":"Text Stroke","term_zh":"","desc_zh":"文字只显示轮廓或带描边","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04"],"distinction":"沿字形边缘画轮廓，对照在字形内部填入渐变。"},{"id":"c6-10","category_index":6,"category_name":"文字效果","term_en":"Glitch Effect","term_zh":"","desc_zh":"文字出现电子故障般的错位和闪烁","demo_type":"animation","touch_fallback":null,"confusable_with":["c2-09","c6-03"],"distinction":"让文字闪烁并出现局部错位，对照静态轮廓色偏和随机字符最终组成目标文字。"},{"id":"c7-01","category_index":7,"category_name":"页面布局","term_en":"Masonry Layout","term_zh":"","desc_zh":"高低不一的图片紧密排列成瀑布流","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-06"],"distinction":"让不同高度的图片在各列紧密向下堆叠，对照用跨行列的大小卡片拼格和按屏宽变化的列数。"},{"id":"c7-02","category_index":7,"category_name":"页面布局","term_en":"Split Screen","term_zh":"","desc_zh":"页面分成两个独立展示区域","demo_type":"static","touch_fallback":null,"confusable_with":["c7-03"],"distinction":"把页面分成两个各自展示内容的区域，对照用不均衡的大小或对齐来构图。"},{"id":"c7-03","category_index":7,"category_name":"页面布局","term_en":"Asymmetric Layout","term_zh":"","desc_zh":"非对称排版营造视觉张力","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-02"],"distinction":"用不均衡的尺寸与对齐营造张力，对照规则网格内的错落卡片和两个独立展示区。"},{"id":"c7-04","category_index":7,"category_name":"页面布局","term_en":"Hero Section","term_zh":"","desc_zh":"网站首页最醒目的主视觉区域","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c7-05","category_index":7,"category_name":"页面布局","term_en":"Sticky Navigation","term_zh":"","desc_zh":"滚动时固定在指定位置的导航栏","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c7-07"],"distinction":"固定的是一组导航入口，对照普通内容到达阈值后的固定和悬浮的单个主按钮。"},{"id":"c7-06","category_index":7,"category_name":"页面布局","term_en":"Responsive Grid","term_zh":"","desc_zh":"按屏幕尺寸自动调整列数的网格","demo_type":"simulated","touch_fallback":null,"confusable_with":["c1-01","c7-01"],"distinction":"缩放模拟视口以展示列数自动变化，对照卡片跨格拼排与按列堆叠不同高度的图片。"},{"id":"c7-07","category_index":7,"category_name":"页面布局","term_en":"Floating Action Button","term_zh":"","desc_zh":"悬浮在页面上的主要操作按钮","demo_type":"click","touch_fallback":null,"confusable_with":["c5-05","c7-05"],"distinction":"在页面上悬浮一个主要操作按钮，对照按阈值固定的普通内容和包含多个入口的固定导航。"},{"id":"c7-08","category_index":7,"category_name":"页面布局","term_en":"Bottom Sheet","term_zh":"","desc_zh":"从屏幕底部滑出的操作面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-09","c7-10"],"distinction":"从底边滑出操作面板，对照从侧面滑出的功能面板和暗背景中的媒体放大。"},{"id":"c7-09","category_index":7,"category_name":"页面布局","term_en":"Drawer","term_zh":"","desc_zh":"从页面侧边滑出的功能面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-08","c7-10"],"distinction":"从侧边滑出功能面板，对照从底边展开的操作面板和用来放大媒体的浮层。"},{"id":"c7-10","category_index":7,"category_name":"页面布局","term_en":"Lightbox","term_zh":"","desc_zh":"背景变暗，放大展示图片或视频","demo_type":"click","touch_fallback":null,"confusable_with":["c4-07","c7-08","c7-09"],"distinction":"让背景变暗并放大整张图片或视频，对照局部放大镜和从边缘滑入的操作面板。"},{"id":"c8-01","category_index":8,"category_name":"操作与交互","term_en":"Command Palette","term_zh":"","desc_zh":"快捷键唤出的全局搜索和命令面板","demo_type":"keyboard","touch_fallback":"点按命令面板入口打开面板。","confusable_with":["c8-03"],"distinction":"用快捷键打开可跨页面执行命令的面板，对照随当前输入出现的补全建议。"},{"id":"c8-02","category_index":8,"category_name":"操作与交互","term_en":"Drag and Drop","term_zh":"","desc_zh":"直接拖动元素完成排序、上传或移动","demo_type":"drag","touch_fallback":"点按选中条目，再点按目标位置完成移动。","confusable_with":["c8-09"],"distinction":"抓住元素移动并在目标处释放，对照把列表项横向划开以露出操作。"},{"id":"c8-03","category_index":8,"category_name":"操作与交互","term_en":"Autocomplete","term_zh":"","desc_zh":"输入时实时给补全建议","demo_type":"state","touch_fallback":null,"confusable_with":["c8-01","c8-04"],"distinction":"展示输入时出现的候选内容，对照全局命令入口和停输后才执行的操作。"},{"id":"c8-04","category_index":8,"category_name":"操作与交互","term_en":"Debounce","term_zh":"","desc_zh":"停止连续输入后再执行搜索等操作","demo_type":"state","touch_fallback":null,"confusable_with":["c8-03","c8-12","c8-13"],"distinction":"停止连续输入后才执行一次操作，对照实时给候选、请求确认前先改界面和用反馈改善等待感受。"},{"id":"c8-05","category_index":8,"category_name":"操作与交互","term_en":"Inline Editing","term_zh":"","desc_zh":"不开新页面，直接改当前位置的内容","demo_type":"click","touch_fallback":"点按内容进入编辑，点按保存确认修改。","confusable_with":[],"distinction":""},{"id":"c8-06","category_index":8,"category_name":"操作与交互","term_en":"Progressive Disclosure","term_zh":"","desc_zh":"先展示核心功能，需要时再展开复杂选项","demo_type":"click","touch_fallback":null,"confusable_with":["c4-03"],"distinction":"让额外选项随用户主动展开而保持可见，对照由悬停状态控制内容显隐。"},{"id":"c8-07","category_index":8,"category_name":"操作与交互","term_en":"Undo Pattern","term_zh":"","desc_zh":"删除或修改后允许短时间内撤销","demo_type":"state","touch_fallback":null,"confusable_with":["c8-12"],"distinction":"提供由用户主动触发的撤销，对照请求确认前先更新界面。"},{"id":"c8-08","category_index":8,"category_name":"操作与交互","term_en":"Long Press","term_zh":"","desc_zh":"长按触发更多操作","demo_type":"click","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"保持按压达到时长阈值后显示操作，对照横向移动达到距离阈值后露出按钮。"},{"id":"c8-09","category_index":8,"category_name":"操作与交互","term_en":"Swipe Actions","term_zh":"","desc_zh":"左右滑动列表项显示快捷操作","demo_type":"drag","touch_fallback":null,"confusable_with":["c5-06","c8-02","c8-08"],"distinction":"横向滑开一个列表项来露出动作，对照整条内容横滚、移动条目到目标和按住到时触发。"},{"id":"c8-10","category_index":8,"category_name":"操作与交互","term_en":"Rubber Banding","term_zh":"","desc_zh":"滚到边界后橡皮筋般回弹","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-02","c3-10","c5-03"],"distinction":"把回弹限制在超过滚动边界后，对照普通弹簧响应、越过动画目标和滚停后对齐停靠点。"},{"id":"c8-11","category_index":8,"category_name":"操作与交互","term_en":"Coyote Time","term_zh":"","desc_zh":"离开触发区后的短暂宽限：游戏跑出悬崖仍可起跳，Web 悬停（Hover）菜单经过缝隙也不闪关","demo_type":"simulated","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c8-12","category_index":8,"category_name":"操作与交互","term_en":"Optimistic UI","term_zh":"","desc_zh":"点赞立即显示成功，后台再确认请求结果","demo_type":"state","touch_fallback":null,"confusable_with":["c8-04","c8-07","c8-13"],"distinction":"在请求确认前先显示成功状态，对照停输后再提交、由用户主动撤销和仅靠反馈让等待感觉更短。"},{"id":"c8-13","category_index":8,"category_name":"操作与交互","term_en":"Perceived Latency","term_zh":"","desc_zh":"实际耗时不变，靠反馈设计让人感觉更快","demo_type":"simulated","touch_fallback":null,"confusable_with":["c8-04","c8-12"],"distinction":"保持同一实际耗时并对比等待反馈，对照延迟触发操作和请求确认前先显示成功。"}]</script>
+  <script id="terms-data" type="application/json">[{"id":"c1-01","category_index":1,"category_name":"视觉风格","term_en":"Bento Grid","term_zh":"","desc_zh":"苹果官网那种大小不一、错落有致的卡片布局","demo_type":"static","touch_fallback":null,"confusable_with":["c7-01","c7-03","c7-06"],"distinction":"用不同大小、可跨行列的卡片拼成规则网格，分别对照按列紧密堆叠的瀑布流、强调构图失衡的非对称布局和按屏宽换列的网格。"},{"id":"c1-02","category_index":1,"category_name":"视觉风格","term_en":"Glassmorphism","term_zh":"","desc_zh":"半透明磨砂玻璃质感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-05","c2-10"],"distinction":"用半透明磨砂面板呈现完整的玻璃风格，对照单独的背景模糊，以及会弯折背景图案的液态玻璃。"},{"id":"c1-03","category_index":1,"category_name":"视觉风格","term_en":"Neumorphism","term_zh":"","desc_zh":"按钮像从背景中浮出来的柔和立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-04","c2-02"],"distinction":"用相近的背景色和成对软阴影让控件从平面浮起，对照黏土般饱满的体块和往内部凹陷的阴影。"},{"id":"c1-04","category_index":1,"category_name":"视觉风格","term_en":"Claymorphism","term_zh":"","desc_zh":"像黏土捏出来一样的圆润立体效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03"],"distinction":"用厚实圆润的体块表现黏土质感，对照主要靠同色底和软阴影塑形的控件。"},{"id":"c1-05","category_index":1,"category_name":"视觉风格","term_en":"Neobrutalism","term_zh":"","desc_zh":"粗黑边框、高饱和色彩、硬阴影","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c1-06","category_index":1,"category_name":"视觉风格","term_en":"Mesh Gradient","term_zh":"","desc_zh":"多团颜色自然融合的网格渐变","demo_type":"static","touch_fallback":null,"confusable_with":["c1-07"],"distinction":"停留在多处色团互相融合的构图上，对照持续流动的极光色带。"},{"id":"c1-07","category_index":1,"category_name":"视觉风格","term_en":"Aurora Gradient","term_zh":"","desc_zh":"像极光一样流动的渐变背景","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-06"],"distinction":"让色带持续漂移呈现极光感，对照静态融合的多处色团。"},{"id":"c1-08","category_index":1,"category_name":"视觉风格","term_en":"Film Grain","term_zh":"","desc_zh":"细微的电影胶片颗粒感","demo_type":"static","touch_fallback":null,"confusable_with":["c1-09"],"distinction":"覆盖细小无规则的胶片噪点，对照规则排列、用大小表现明暗的印刷圆点。"},{"id":"c1-09","category_index":1,"category_name":"视觉风格","term_en":"Halftone","term_zh":"","desc_zh":"由大小不同的圆点组成的复古印刷效果","demo_type":"static","touch_fallback":null,"confusable_with":["c1-08","c1-11"],"distinction":"把明暗转成规则排列、大小不一的印刷圆点，对照细小无规则的胶片噪点和大小均匀的画布点阵网格。"},{"id":"c1-10","category_index":1,"category_name":"视觉风格","term_en":"Duotone","term_zh":"","desc_zh":"用两种主色重新渲染整张图片","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c1-11","category_index":1,"category_name":"视觉风格","term_en":"Dot Grid","term_zh":"","desc_zh":"规则点阵或画布背景网格，常搭配径向渐隐遮罩用于白板与 SaaS 产品主视觉","demo_type":"click","touch_fallback":null,"confusable_with":["c1-09","c1-01"],"distinction":"用大小均匀的点阵营造画布与界面网格背景，对照靠圆点大小表现图片明暗的半色调网点和由卡片拼成的便当网格。"},{"id":"c1-12","category_index":1,"category_name":"视觉风格","term_en":"Squircle","term_zh":"","desc_zh":"超椭圆平滑圆角，边角曲率连续过渡而非生硬圆弧（苹果图标与卡片同款几何）","demo_type":"state","touch_fallback":null,"confusable_with":["c1-04","c1-03"],"distinction":"核心在于超椭圆曲线带来的连续平滑边角曲率，对照厚实立体的黏土风和靠成对软阴影浮起的新拟态。"},{"id":"c2-01","category_index":2,"category_name":"光影与质感","term_en":"Glow Effect","term_zh":"","desc_zh":"元素边缘向外散发柔和光芒","demo_type":"static","touch_fallback":null,"confusable_with":["c2-06","c2-08"],"distinction":"让光从元素边缘向外扩散，对照随指针移动的局部照明和贴在物体表面的高光。"},{"id":"c2-02","category_index":2,"category_name":"光影与质感","term_en":"Inner Shadow","term_zh":"","desc_zh":"元素内部向下凹陷的阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c1-03","c2-03","c2-04"],"distinction":"把阴影放进元素内侧形成凹陷，对照从背景浮起的新拟态，以及落在物体外部的多层阴影与环境阴影。"},{"id":"c2-03","category_index":2,"category_name":"光影与质感","term_en":"Layered Shadows","term_zh":"","desc_zh":"多层不同浓度的阴影，营造真实空间感","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-04"],"distinction":"叠加几层浓淡不同的外部投影，对照内部凹影和只强调周围柔和散射的环境阴影。"},{"id":"c2-04","category_index":2,"category_name":"光影与质感","term_en":"Ambient Shadow","term_zh":"","desc_zh":"物体周围柔和自然的环境阴影","demo_type":"static","touch_fallback":null,"confusable_with":["c2-02","c2-03"],"distinction":"在物体周围铺一片柔和散开的阴影，对照内缘凹影和具有多级浓淡的外部投影。"},{"id":"c2-05","category_index":2,"category_name":"光影与质感","term_en":"Backdrop Blur","term_zh":"","desc_zh":"面板后面的背景被模糊处理","demo_type":"static","touch_fallback":null,"confusable_with":["c1-02","c2-10"],"distinction":"单独模糊面板后方的背景，对照还包含半透明面板造型的毛玻璃风格及带折射形变的液态玻璃。"},{"id":"c2-06","category_index":2,"category_name":"光影与质感","term_en":"Spotlight Effect","term_zh":"","desc_zh":"像聚光灯一样跟随鼠标照亮局部区域","demo_type":"hover","touch_fallback":"在面板内点按选定聚光位置。","confusable_with":["c2-01","c2-08","c4-10"],"distinction":"移动指针照亮原有内容的一块区域，对照元素边缘发光、物面高光和直接移动的彩色渐变光斑。"},{"id":"c2-07","category_index":2,"category_name":"光影与质感","term_en":"Gradient Border","term_zh":"","desc_zh":"边框呈连续变化的渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04","c2-12"],"distinction":"把静态渐变色铺满整圈边框，对照沿边框路径持续巡游的局部光束和填进字形内部的渐变文字。"},{"id":"c2-08","category_index":2,"category_name":"光影与质感","term_en":"Specular Highlight","term_zh":"","desc_zh":"物体表面像被光照射一样产生高光","demo_type":"static","touch_fallback":null,"confusable_with":["c2-01","c2-06"],"distinction":"把亮斑贴在物体受光表面，对照从轮廓溢出的光晕和随指针移动照亮局部内容的聚光灯。"},{"id":"c2-09","category_index":2,"category_name":"光影与质感","term_en":"Chromatic Aberration","term_zh":"","desc_zh":"画面边缘出现轻微的红蓝色分离","demo_type":"static","touch_fallback":null,"confusable_with":["c6-10"],"distinction":"固定展示轮廓边缘的红蓝色分离，对照伴随错位和闪烁的故障文字。"},{"id":"c2-10","category_index":2,"category_name":"光影与质感","term_en":"Liquid Glass","term_zh":"","desc_zh":"透明材质产生类似液态玻璃的折射和形变","demo_type":"animation","touch_fallback":null,"confusable_with":["c1-02","c2-05"],"distinction":"让透过材质看到的背景图案弯折变形，对照磨砂玻璃风格和单独降低背景清晰度的模糊。"},{"id":"c2-11","category_index":2,"category_name":"光影与质感","term_en":"Shimmer Effect","term_zh":"","desc_zh":"斜向高光持续扫过骨架屏占位块或按钮表面，直观传达加载中与 AI 思考状态","demo_type":"animation","touch_fallback":null,"confusable_with":["c2-08","c8-13"],"distinction":"用循环斜向扫光给占位骨架或文字增加加载质感，对照静止贴在物面的高光和用多阶段反馈缩短等待感知的整体策略。"},{"id":"c2-12","category_index":2,"category_name":"光影与质感","term_en":"Border Beam","term_zh":"","desc_zh":"一道高亮光束沿着卡片或输入框边框循环巡游，克制地强调核心交互入口","demo_type":"animation","touch_fallback":null,"confusable_with":["c2-07","c2-01"],"distinction":"让局部光束沿着边框路径持续绕行，对照整圈静止着色的渐变边框和从元素边缘向外弥散的静态光晕。"},{"id":"c3-01","category_index":3,"category_name":"动画效果","term_en":"Staggered Animation","term_zh":"","desc_zh":"多个元素按时间差依次出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c5-02"],"distinction":"错开多个元素的启动时间，对照单个元素的透明度渐变和进入视口后才触发的入场。"},{"id":"c3-02","category_index":3,"category_name":"动画效果","term_en":"Spring Animation","term_zh":"","desc_zh":"元素移动时带着自然的物理弹性","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-03","c3-10","c8-10"],"distinction":"让元素像受弹簧牵引一样弹动并衰减，对照只改变速度曲线的缓动、越过终点再回来的轨迹和滚动越界回弹。"},{"id":"c3-03","category_index":3,"category_name":"动画效果","term_en":"Easing","term_zh":"","desc_zh":"动画自然加速和减速","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-10"],"distinction":"在同一路径上比较到达终点前的加减速，对照带弹性的运动和明确越过终点的运动。"},{"id":"c3-04","category_index":3,"category_name":"动画效果","term_en":"Fade In","term_zh":"","desc_zh":"元素从透明逐渐变清晰","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-01","c3-05","c5-02","c6-05"],"distinction":"固定元素位置并提高不透明度，对照分批启动、位移入场、视口触发和遮罩推进。"},{"id":"c3-05","category_index":3,"category_name":"动画效果","term_en":"Slide In","term_zh":"","desc_zh":"元素从某个方向滑入画面","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c3-06","c5-02"],"distinction":"让元素从一侧平移入场，对照改变不透明度、改变大小和等待进入视口才触发的入场。"},{"id":"c3-06","category_index":3,"category_name":"动画效果","term_en":"Scale Animation","term_zh":"","desc_zh":"通过放大缩小产生动效","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-05","c3-07"],"distinction":"按比例放大或缩小同一形状，对照整体平移入场和轮廓变为另一形状。"},{"id":"c3-07","category_index":3,"category_name":"动画效果","term_en":"Morphing","term_zh":"","desc_zh":"一个形状平滑变成另一个形状","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-06","c3-08","c3-09"],"distinction":"直接插值两种形状的轮廓，对照等比例缩放、跨视图延续同一元素和布局变化时的位置尺寸补偿。"},{"id":"c3-08","category_index":3,"category_name":"动画效果","term_en":"Shared Element Transition","term_zh":"","desc_zh":"卡片平滑变成下一页的详情区域","demo_type":"click","touch_fallback":null,"confusable_with":["c3-07","c3-09","c3-13"],"distinction":"点击卡片切换到详情视图让同一视觉对象跨页延续，对照同排标签内滑动的高亮胶囊、单纯轮廓变形与同布局 FLIP 过渡。"},{"id":"c3-09","category_index":3,"category_name":"动画效果","term_en":"FLIP Animation","term_zh":"","desc_zh":"元素改变位置或尺寸时保持平滑过渡","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-07","c3-08"],"distinction":"切换同一布局中元素的位置或尺寸并补出连续移动，对照轮廓变形和跨视图的共享元素过渡。"},{"id":"c3-10","category_index":3,"category_name":"动画效果","term_en":"Overshoot","term_zh":"","desc_zh":"运动时略微超过目标位置再回弹","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-02","c3-03","c8-10"],"distinction":"让元素明确越过目标点后再归位，对照物理弹簧响应、到达终点前的速度调整和滚动边界回弹。"},{"id":"c3-11","category_index":3,"category_name":"动画效果","term_en":"Hitstop","term_zh":"","desc_zh":"攻击命中瞬间短暂停顿，增强打击感","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-12"],"distinction":"让游戏命中时的动作短暂停住，对照碰撞时插入高反差画面。"},{"id":"c3-12","category_index":3,"category_name":"动画效果","term_en":"Impact Frame","term_zh":"","desc_zh":"碰撞瞬间插入高反差画面，增强视觉冲击","demo_type":"simulated","touch_fallback":null,"confusable_with":["c3-11"],"distinction":"在游戏碰撞瞬间插入高反差一帧，对照短暂停住原动作。"},{"id":"c3-13","category_index":3,"category_name":"动画效果","term_en":"Sliding Pill","term_zh":"","desc_zh":"切换选项卡或分段控件时，高亮胶囊背景平滑滑移并自动适配目标标签宽度","demo_type":"click","touch_fallback":null,"confusable_with":["c3-08","c3-09"],"distinction":"在同一排标签或分段控件中滑动单个高亮胶囊指示器，对照跨页面延续卡片的共享元素过渡和任意列表重排的 FLIP 动画。"},{"id":"c3-14","category_index":3,"category_name":"动画效果","term_en":"Micro-celebration","term_zh":"","desc_zh":"任务完成或发布成功瞬间的轻量庆祝动效，如五彩纸屑（Confetti）迸发与勾选弹跳","demo_type":"click","touch_fallback":null,"confusable_with":["c4-08","c4-09"],"distinction":"在关键目标达成时给予一次短暂克制的正向情绪反馈，对照每次点击扩散的水波纹和随指针移动持续掉出的粒子拖尾。"},{"id":"c4-01","category_index":4,"category_name":"鼠标交互","term_en":"Magnetic Button","term_zh":"","desc_zh":"鼠标靠近时按钮主动向鼠标偏移","demo_type":"hover","touch_fallback":"点按按钮周围的示意区域，让按钮向触点偏移。","confusable_with":["c4-02","c4-04"],"distinction":"让按钮整体向指针接近的方向平移，对照卡片绕轴倾斜和进入悬停态后固定幅度的抬升。"},{"id":"c4-02","category_index":4,"category_name":"鼠标交互","term_en":"3D Tilt","term_zh":"","desc_zh":"鼠标移动时卡片随之立体倾斜","demo_type":"hover","touch_fallback":"点按卡片四角的示意区域，切换倾斜方向。","confusable_with":["c4-01","c4-04"],"distinction":"按指针相对位置改变卡片的立体角度，对照按钮追随指针平移和卡片整体抬升。"},{"id":"c4-03","category_index":4,"category_name":"鼠标交互","term_en":"Hover Reveal","term_zh":"","desc_zh":"悬停时才显示隐藏内容","demo_type":"hover","touch_fallback":"点按切换隐藏内容的显隐。","confusable_with":["c4-04","c5-02","c6-05","c8-06"],"distinction":"把内容显隐绑定到悬停状态，对照悬停时卡片抬升、滚入视口入场、遮罩显示文字和按需展开选项。"},{"id":"c4-04","category_index":4,"category_name":"鼠标交互","term_en":"Hover Lift","term_zh":"","desc_zh":"悬停时卡片轻微抬升","demo_type":"hover","touch_fallback":"点按卡片切换抬升状态。","confusable_with":["c4-01","c4-02","c4-03"],"distinction":"悬停时整体向上抬升固定距离，对照随指针偏移、绕轴倾斜和显示隐藏内容。"},{"id":"c4-05","category_index":4,"category_name":"鼠标交互","term_en":"Cursor Trail","term_zh":"","desc_zh":"鼠标移动时留下动态轨迹","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径显示轨迹。","confusable_with":["c4-06","c4-09","c4-10"],"distinction":"在指针后方保留连续的历史路径，对照只改变当前指针、沿途留下离散粒子和跟随当前指针的单个光斑。"},{"id":"c4-06","category_index":4,"category_name":"鼠标交互","term_en":"Custom Cursor","term_zh":"","desc_zh":"根据交互对象改变指针外观","demo_type":"hover","touch_fallback":"点按不同类型的交互对象，在触点旁短暂显示对应指针。","confusable_with":["c4-05"],"distinction":"只随交互对象切换当前指针外形，对照在移动路径上保留动态轨迹。"},{"id":"c4-07","category_index":4,"category_name":"鼠标交互","term_en":"Image Magnifier","term_zh":"","desc_zh":"鼠标移到图片上时局部放大","demo_type":"hover","touch_fallback":"点按图片选择放大区域。","confusable_with":["c7-10"],"distinction":"悬停图片时仅放大指针附近的一块，对照打开暗色遮罩并放大整张媒体。"},{"id":"c4-08","category_index":4,"category_name":"鼠标交互","term_en":"Ripple Effect","term_zh":"","desc_zh":"点击位置向外扩散水波纹","demo_type":"click","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c4-09","category_index":4,"category_name":"鼠标交互","term_en":"Particle Trail","term_zh":"","desc_zh":"鼠标经过时留下粒子","demo_type":"hover","touch_fallback":"在演示区滑动手指，沿触点路径留下粒子。","confusable_with":["c4-05"],"distinction":"在指针经过的位置生成离散粒子，对照描出连续的指针轨迹。"},{"id":"c4-10","category_index":4,"category_name":"鼠标交互","term_en":"Cursor-following Gradient","term_zh":"","desc_zh":"渐变光斑跟随鼠标移动","demo_type":"hover","touch_fallback":"在演示区点按或滑动手指来移动渐变光斑。","confusable_with":["c2-06","c4-05"],"distinction":"让一个渐变色光斑的位置跟随当前指针，对照照亮已有内容和保留指针走过的路径。"},{"id":"c4-11","category_index":4,"category_name":"鼠标交互","term_en":"Selection Floating Toolbar","term_zh":"","desc_zh":"划选或点选文本后就近弹出的悬浮工具条，常用于 Notion、Medium 与 AI 改写编辑器","demo_type":"click","touch_fallback":"点按带虚线的短语，直接在上方弹出悬浮工具条并应用格式。","confusable_with":["c4-03","c8-05"],"distinction":"只在选中文本后按选区位置就近浮出上下文操作条，对照鼠标悬停显示隐藏信息的 Hover Reveal 和直接原地改字的内联编辑。"},{"id":"c5-01","category_index":5,"category_name":"滚动效果","term_en":"Parallax Scrolling","term_zh":"","desc_zh":"前景与背景以不同速度移动，产生纵深感","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04"],"distinction":"让前后景在同一次滚动中以不同速度位移，对照滚动距离映射到任意属性的动画进度。"},{"id":"c5-02","category_index":5,"category_name":"滚动效果","term_en":"Scroll Reveal","term_zh":"","desc_zh":"内容进入可视区域时才播放入场动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-01","c3-04","c3-05","c4-03","c5-04","c5-08","c6-05"],"distinction":"用进入视口作为启动后的独立播放条件，区别于分批启动、透明度入场、位移入场、悬停显隐、连续跟随滚动和文字遮罩推进。"},{"id":"c5-03","category_index":5,"category_name":"滚动效果","term_en":"Scroll Snap","term_zh":"","desc_zh":"滚动结束时自动吸附到指定位置","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c8-10"],"distinction":"滚动停止时让容器归到指定停靠点，对照元素越过阈值后固定和越界拉伸后弹回边界。"},{"id":"c5-04","category_index":5,"category_name":"滚动效果","term_en":"Scroll-driven Animation","term_zh":"","desc_zh":"动画进度与滚动距离实时绑定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-01","c5-02","c5-07","c5-08","c5-09"],"distinction":"连续用滚动距离驱动属性变化，对照多层速度差、入场触发、进度读数、逐帧定位和分段叙事。"},{"id":"c5-05","category_index":5,"category_name":"滚动效果","term_en":"Sticky Scroll","term_zh":"","desc_zh":"元素滚动到指定位置后保持固定","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-03","c7-05","c7-07"],"distinction":"让普通内容元素达到阈值才固定，对照容器滚停吸附、专门保持可达的导航和悬浮主操作按钮。"},{"id":"c5-06","category_index":5,"category_name":"滚动效果","term_en":"Horizontal Scroll","term_zh":"","desc_zh":"内容沿水平方向滚动","demo_type":"scroll","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"横向移动整条内容轨道，对照滑动单个列表项露出操作按钮。"},{"id":"c5-07","category_index":5,"category_name":"滚动效果","term_en":"Scroll Progress","term_zh":"","desc_zh":"页面顶部实时显示阅读进度","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08"],"distinction":"把滚动比例显示为阅读进度条，对照驱动视觉属性或定位动画帧。"},{"id":"c5-08","category_index":5,"category_name":"滚动效果","term_en":"Scroll Scrubbing","term_zh":"","desc_zh":"滚动页面像拖视频进度条一样控制动画","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-02","c5-04","c5-07","c5-09"],"distinction":"把滚动位置映射到可前后定位的帧或时间点，对照一次性入场、一般属性联动、阅读比例读数和分段叙事。"},{"id":"c5-09","category_index":5,"category_name":"滚动效果","term_en":"Scrollytelling","term_zh":"","desc_zh":"随滚动逐步展开叙事和视觉内容","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-04","c5-08","c5-10"],"distinction":"把滚动位置组织成一段段叙事及配图，对照联动属性、定位动画帧和到底继续追加数据。"},{"id":"c5-10","category_index":5,"category_name":"滚动效果","term_en":"Infinite Scroll","term_zh":"","desc_zh":"滚到底部自动加载下一批","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-09"],"distinction":"到底时加载并追加一批列表内容，对照按章节展示预置叙事。"},{"id":"c5-11","category_index":5,"category_name":"滚动效果","term_en":"Scroll Fade Mask","term_zh":"","desc_zh":"滚动容器边缘自动施加渐隐遮罩，含蓄提示还有更多内容并在滚到尽头后自然消失","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-06","c5-07"],"distinction":"用边缘渐隐遮罩暗示溢出内容且到端自动撤除，对照单纯横向滚动轨道和以进度条显示比例的阅读进度。"},{"id":"c6-01","category_index":6,"category_name":"文字效果","term_en":"Kinetic Typography","term_zh":"","desc_zh":"文字本身通过运动传递信息","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-06","c6-08"],"distinction":"用文字动作表达语义，对照横向循环搬运整段文字和连续调节字体轴。"},{"id":"c6-02","category_index":6,"category_name":"文字效果","term_en":"Typewriter Effect","term_zh":"","desc_zh":"文字像打字机一样逐字出现","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-03","c6-05","c6-07","c6-11"],"distinction":"按固定节奏逐字追加确定字符，对照大模型按词块吐字并可中断的流式输出、随机字符归位、遮罩推进和数值递增。"},{"id":"c6-03","category_index":6,"category_name":"文字效果","term_en":"Text Scramble","term_zh":"","desc_zh":"字符随机变化后组成目标文字","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02","c6-10"],"distinction":"让随机字符最终稳定为目标文字，对照按顺序追加字符和制造故障般的画面错位。"},{"id":"c6-04","category_index":6,"category_name":"文字效果","term_en":"Gradient Text","term_zh":"","desc_zh":"文字内部呈渐变色","demo_type":"static","touch_fallback":null,"confusable_with":["c2-07","c6-09"],"distinction":"把渐变填进字形内部，对照仅对面板边框着色和沿字形轮廓描边。"},{"id":"c6-05","category_index":6,"category_name":"文字效果","term_en":"Text Reveal","term_zh":"","desc_zh":"文字通过遮罩逐渐显现","demo_type":"animation","touch_fallback":null,"confusable_with":["c3-04","c4-03","c5-02","c6-02"],"distinction":"用移动遮罩露出已经排好的文字，对照渐变透明度、悬停显隐、视口触发入场和逐字添加。"},{"id":"c6-06","category_index":6,"category_name":"文字效果","term_en":"Text Marquee","term_zh":"","desc_zh":"文字像跑马灯一样循环滚动","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"让整段文字沿同一方向反复经过视区，对照以文字运动表达语义。"},{"id":"c6-07","category_index":6,"category_name":"文字效果","term_en":"Count-up Animation","term_zh":"","desc_zh":"数字从初始值滚动到目标值","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02","c6-12"],"distinction":"递增显示数值直至目标值，对照防止数字跳动时左右晃动的等宽数字排版和逐字追加文本。"},{"id":"c6-08","category_index":6,"category_name":"文字效果","term_en":"Variable Font Animation","term_zh":"","desc_zh":"字体粗细、宽度等属性连续变化","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-01"],"distinction":"固定文字位置并连续调整字重或字宽，对照用文字动作表达语义的编排。"},{"id":"c6-09","category_index":6,"category_name":"文字效果","term_en":"Text Stroke","term_zh":"","desc_zh":"文字只显示轮廓或带描边","demo_type":"static","touch_fallback":null,"confusable_with":["c6-04"],"distinction":"沿字形边缘画轮廓，对照在字形内部填入渐变。"},{"id":"c6-10","category_index":6,"category_name":"文字效果","term_en":"Glitch Effect","term_zh":"","desc_zh":"文字出现电子故障般的错位和闪烁","demo_type":"animation","touch_fallback":null,"confusable_with":["c2-09","c6-03"],"distinction":"让文字闪烁并出现局部错位，对照静态轮廓色偏和随机字符最终组成目标文字。"},{"id":"c6-11","category_index":6,"category_name":"文字效果","term_en":"Streaming Text","term_zh":"","desc_zh":"AI 对话式流式输出，按词块（Token）节奏渐进吐字并支持随时停止生成","demo_type":"animation","touch_fallback":null,"confusable_with":["c6-02","c6-05"],"distinction":"模拟大模型按词块不均匀节奏实时输出并可中途停止，对照机械等速逐字敲击的打字机效果和一次性遮罩揭开的文字显现。"},{"id":"c6-12","category_index":6,"category_name":"文字效果","term_en":"Tabular Numbers","term_zh":"","desc_zh":"等宽数字排版（tabular-nums），让倒计时、价格与仪表盘数字跳动时稳固对齐不左右抖动","demo_type":"state","touch_fallback":null,"confusable_with":["c6-07","c6-08"],"distinction":"通过统一每位数字的宽度消除跳表时的横向抖动，对照展示数值增长过程的递增动画和连续改变字重字宽的可变字体动画。"},{"id":"c6-13","category_index":6,"category_name":"文字效果","term_en":"Line Clamp","term_zh":"","desc_zh":"多行文本截断省略（line-clamp），超出指定行数自动收束并补上省略号，保持卡片齐整","demo_type":"click","touch_fallback":null,"confusable_with":["c8-06","c6-05"],"distinction":"按固定行数上限裁切并添加省略号以统一卡片高度，对照按需展开复杂选项的渐进式披露和遮罩动画揭开的文字显现。"},{"id":"c7-01","category_index":7,"category_name":"页面布局","term_en":"Masonry Layout","term_zh":"","desc_zh":"高低不一的图片紧密排列成瀑布流","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-06"],"distinction":"让不同高度的图片在各列紧密向下堆叠，对照用跨行列的大小卡片拼格和按屏宽变化的列数。"},{"id":"c7-02","category_index":7,"category_name":"页面布局","term_en":"Split Screen","term_zh":"","desc_zh":"页面分成两个独立展示区域","demo_type":"static","touch_fallback":null,"confusable_with":["c7-03","c7-11"],"distinction":"把页面分成两个比例固定的独立展示区，对照可拖动分隔条动态改宽度的可调分栏和非对称排版。"},{"id":"c7-03","category_index":7,"category_name":"页面布局","term_en":"Asymmetric Layout","term_zh":"","desc_zh":"非对称排版营造视觉张力","demo_type":"static","touch_fallback":null,"confusable_with":["c1-01","c7-02"],"distinction":"用不均衡的尺寸与对齐营造张力，对照规则网格内的错落卡片和两个独立展示区。"},{"id":"c7-04","category_index":7,"category_name":"页面布局","term_en":"Hero Section","term_zh":"","desc_zh":"网站首页最醒目的主视觉区域","demo_type":"static","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c7-05","category_index":7,"category_name":"页面布局","term_en":"Sticky Navigation","term_zh":"","desc_zh":"滚动时固定在指定位置的导航栏","demo_type":"scroll","touch_fallback":null,"confusable_with":["c5-05","c7-07"],"distinction":"固定的是一组导航入口，对照普通内容到达阈值后的固定和悬浮的单个主按钮。"},{"id":"c7-06","category_index":7,"category_name":"页面布局","term_en":"Responsive Grid","term_zh":"","desc_zh":"按屏幕尺寸自动调整列数的网格","demo_type":"simulated","touch_fallback":null,"confusable_with":["c1-01","c7-01"],"distinction":"缩放模拟视口以展示列数自动变化，对照卡片跨格拼排与按列堆叠不同高度的图片。"},{"id":"c7-07","category_index":7,"category_name":"页面布局","term_en":"Floating Action Button","term_zh":"","desc_zh":"悬浮在页面上的主要操作按钮","demo_type":"click","touch_fallback":null,"confusable_with":["c5-05","c7-05"],"distinction":"在页面上悬浮一个主要操作按钮，对照按阈值固定的普通内容和包含多个入口的固定导航。"},{"id":"c7-08","category_index":7,"category_name":"页面布局","term_en":"Bottom Sheet","term_zh":"","desc_zh":"从屏幕底部滑出的操作面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-09","c7-10"],"distinction":"从底边滑出操作面板，对照从侧面滑出的功能面板和暗背景中的媒体放大。"},{"id":"c7-09","category_index":7,"category_name":"页面布局","term_en":"Drawer","term_zh":"","desc_zh":"从页面侧边滑出的功能面板","demo_type":"click","touch_fallback":null,"confusable_with":["c7-08","c7-10"],"distinction":"从侧边滑出功能面板，对照从底边展开的操作面板和用来放大媒体的浮层。"},{"id":"c7-10","category_index":7,"category_name":"页面布局","term_en":"Lightbox","term_zh":"","desc_zh":"背景变暗，放大展示图片或视频","demo_type":"click","touch_fallback":null,"confusable_with":["c4-07","c7-08","c7-09"],"distinction":"让背景变暗并放大整张图片或视频，对照局部放大镜和从边缘滑入的操作面板。"},{"id":"c7-11","category_index":7,"category_name":"页面布局","term_en":"Resizable Split Pane","term_zh":"","desc_zh":"带可拖拽分隔条的分栏布局，用户可实时调节左右面板宽度比例（IDE 与预览器标配）","demo_type":"drag","touch_fallback":"拖动中间分隔柄，或点按快捷比例按钮切换左右分栏宽度。","confusable_with":["c7-02","c8-02"],"distinction":"允许拖动分隔柄实时改变两侧面板占比，对照比例固定的静态分屏布局和把条目拖到目标位置的拖放操作。"},{"id":"c7-12","category_index":7,"category_name":"页面布局","term_en":"Stacked Toast","term_zh":"","desc_zh":"带景深层次的堆叠式通知浮层（Sonner 风格），多条消息自动叠放，悬停或点击可展开管理","demo_type":"click","touch_fallback":null,"confusable_with":["c7-08","c8-07"],"distinction":"在角落以缩放景深叠放多条轻量通知并支持展开处理，对照从底部滑出承载复杂任务的底部抽屉和专用于撤销的交互模式。"},{"id":"c8-01","category_index":8,"category_name":"操作与交互","term_en":"Command Palette","term_zh":"","desc_zh":"快捷键唤出的全局搜索和命令面板","demo_type":"keyboard","touch_fallback":"点按命令面板入口打开面板。","confusable_with":["c8-03","c8-14"],"distinction":"用快捷键唤出跨页面执行操作的全局命令面板，对照在编辑器正文输入 / 触发的斜杠命令菜单和输入补全建议。"},{"id":"c8-02","category_index":8,"category_name":"操作与交互","term_en":"Drag and Drop","term_zh":"","desc_zh":"直接拖动元素完成排序、上传或移动","demo_type":"drag","touch_fallback":"点按选中条目，再点按目标位置完成移动。","confusable_with":["c8-09"],"distinction":"抓住元素移动并在目标处释放，对照把列表项横向划开以露出操作。"},{"id":"c8-03","category_index":8,"category_name":"操作与交互","term_en":"Autocomplete","term_zh":"","desc_zh":"输入时实时给补全建议","demo_type":"state","touch_fallback":null,"confusable_with":["c8-01","c8-04"],"distinction":"展示输入时出现的候选内容，对照全局命令入口和停输后才执行的操作。"},{"id":"c8-04","category_index":8,"category_name":"操作与交互","term_en":"Debounce","term_zh":"","desc_zh":"停止连续输入后再执行搜索等操作","demo_type":"state","touch_fallback":null,"confusable_with":["c8-03","c8-12","c8-13"],"distinction":"停止连续输入后才执行一次操作，对照实时给候选、请求确认前先改界面和用反馈改善等待感受。"},{"id":"c8-05","category_index":8,"category_name":"操作与交互","term_en":"Inline Editing","term_zh":"","desc_zh":"不开新页面，直接改当前位置的内容","demo_type":"click","touch_fallback":"点按内容进入编辑，点按保存确认修改。","confusable_with":[],"distinction":""},{"id":"c8-06","category_index":8,"category_name":"操作与交互","term_en":"Progressive Disclosure","term_zh":"","desc_zh":"先展示核心功能，需要时再展开复杂选项","demo_type":"click","touch_fallback":null,"confusable_with":["c4-03"],"distinction":"让额外选项随用户主动展开而保持可见，对照由悬停状态控制内容显隐。"},{"id":"c8-07","category_index":8,"category_name":"操作与交互","term_en":"Undo Pattern","term_zh":"","desc_zh":"删除或修改后允许短时间内撤销","demo_type":"state","touch_fallback":null,"confusable_with":["c8-12"],"distinction":"提供由用户主动触发的撤销，对照请求确认前先更新界面。"},{"id":"c8-08","category_index":8,"category_name":"操作与交互","term_en":"Long Press","term_zh":"","desc_zh":"长按触发更多操作","demo_type":"click","touch_fallback":null,"confusable_with":["c8-09"],"distinction":"保持按压达到时长阈值后显示操作，对照横向移动达到距离阈值后露出按钮。"},{"id":"c8-09","category_index":8,"category_name":"操作与交互","term_en":"Swipe Actions","term_zh":"","desc_zh":"左右滑动列表项显示快捷操作","demo_type":"drag","touch_fallback":null,"confusable_with":["c5-06","c8-02","c8-08"],"distinction":"横向滑开一个列表项来露出动作，对照整条内容横滚、移动条目到目标和按住到时触发。"},{"id":"c8-10","category_index":8,"category_name":"操作与交互","term_en":"Rubber Banding","term_zh":"","desc_zh":"滚到边界后橡皮筋般回弹","demo_type":"scroll","touch_fallback":null,"confusable_with":["c3-02","c3-10","c5-03"],"distinction":"把回弹限制在超过滚动边界后，对照普通弹簧响应、越过动画目标和滚停后对齐停靠点。"},{"id":"c8-11","category_index":8,"category_name":"操作与交互","term_en":"Coyote Time","term_zh":"","desc_zh":"离开触发区后的短暂宽限：游戏跑出悬崖仍可起跳，Web 悬停（Hover）菜单经过缝隙也不闪关","demo_type":"simulated","touch_fallback":null,"confusable_with":[],"distinction":""},{"id":"c8-12","category_index":8,"category_name":"操作与交互","term_en":"Optimistic UI","term_zh":"","desc_zh":"点赞立即显示成功，后台再确认请求结果","demo_type":"state","touch_fallback":null,"confusable_with":["c8-04","c8-07","c8-13"],"distinction":"在请求确认前先显示成功状态，对照停输后再提交、由用户主动撤销和仅靠反馈让等待感觉更短。"},{"id":"c8-13","category_index":8,"category_name":"操作与交互","term_en":"Perceived Latency","term_zh":"","desc_zh":"实际耗时不变，靠反馈设计让人感觉更快","demo_type":"simulated","touch_fallback":null,"confusable_with":["c8-04","c8-12"],"distinction":"保持同一实际耗时并对比等待反馈，对照延迟触发操作和请求确认前先显示成功。"},{"id":"c8-14","category_index":8,"category_name":"操作与交互","term_en":"Slash Command Menu","term_zh":"","desc_zh":"在编辑器中输入斜杠 / 即刻唤出内联块级命令菜单，常见于 Notion 与 AI 文档工具","demo_type":"keyboard","touch_fallback":"点按「输入 / 唤出」按钮打开斜杠菜单，再点选指令插入内容块。","confusable_with":["c8-01","c8-03"],"distinction":"跟随光标在正文内输入 / 唤出块级插入与 AI 指令，对照用快捷键打开的全局命令面板和普通输入文本自动补全。"},{"id":"c8-15","category_index":8,"category_name":"操作与交互","term_en":"Diff View","term_zh":"","desc_zh":"以红删绿增高亮展示代码或文本修改前后的差异对比视图，支持并排与行内审阅采纳","demo_type":"state","touch_fallback":null,"confusable_with":["c7-02","c8-05"],"distinction":"围绕同一份内容的增删改做行级红绿标注与采纳决策，对照展示两套独立内容的分屏布局和直接就地修改的内联编辑。"}]</script>
 <script id="build-info" type="application/json">{"mock":false,"cat":null}</script>
   <script>
 (() => {
@@ -2923,6 +3785,131 @@ window.runDemoFile(1, () => {
   printDemo('c1-08', '比较同一幅图。看右图天空上细小、不规则的亮暗噪点。', '胶片颗粒', applyGrain);
   printDemo('c1-09', '比较同一幅图。右图的规则点阵用大墨点表现阴影，小墨点表现亮部。', '半色调网点', applyHalftone, true);
   printDemo('c1-10', '比较同一幅图。右图按明暗把整幅画映射为深靛到琥珀的色阶。', '双色调', applyDuotone, true);
+
+  registerDemo('c1-11', {
+    hint: '切换点阵样式、底色和径向渐隐遮罩，观察画布背景如何既提供坐标感又不抢前景。',
+    mount(el, ctx) {
+      el.innerHTML = `
+        <div class="c1-dot-wrap">
+          <div class="c1-dot-canvas" data-pattern="dots" data-surface="light" data-density="normal" data-mask="radial">
+            <div class="c1-dot-pattern" aria-hidden="true"></div>
+            <div class="c1-dot-node">画布节点 · Prompt Canvas</div>
+          </div>
+          <div class="c1-dot-bar" role="group" aria-label="点阵网格选项">
+            <button type="button" class="c1-dot-btn" data-pat="dots" aria-pressed="true">点阵</button>
+            <button type="button" class="c1-dot-btn" data-pat="grid" aria-pressed="false">方格</button>
+            <button type="button" class="c1-dot-btn" data-pat="cross" aria-pressed="false">十字</button>
+            <button type="button" class="c1-dot-btn" data-toggle="mask" aria-pressed="true">径向淡出</button>
+            <button type="button" class="c1-dot-btn" data-toggle="dense" aria-pressed="false">高密度</button>
+            <button type="button" class="c1-dot-btn" data-toggle="dark" aria-pressed="false">深色画布</button>
+          </div>
+          <p class="c1-dot-status" role="status"></p>
+        </div>`;
+      const canvas = el.querySelector('.c1-dot-canvas');
+      const status = el.querySelector('.c1-dot-status');
+      const patBtns = [...el.querySelectorAll('[data-pat]')];
+      const maskBtn = el.querySelector('[data-toggle="mask"]');
+      const denseBtn = el.querySelector('[data-toggle="dense"]');
+      const darkBtn = el.querySelector('[data-toggle="dark"]');
+      let pat = 'dots', radial = true, dense = false, dark = false;
+      const names = { dots: '规则点阵', grid: '细线方格', cross: '十字坐标' };
+      function sync() {
+        canvas.dataset.pattern = pat;
+        canvas.dataset.mask = radial ? 'radial' : 'none';
+        canvas.dataset.density = dense ? 'dense' : 'normal';
+        canvas.dataset.surface = dark ? 'dark' : 'light';
+        for (const b of patBtns) b.setAttribute('aria-pressed', String(b.dataset.pat === pat));
+        maskBtn.setAttribute('aria-pressed', String(radial));
+        denseBtn.setAttribute('aria-pressed', String(dense));
+        darkBtn.setAttribute('aria-pressed', String(dark));
+        status.textContent = `${names[pat]} · ${dense ? '11px 紧密' : '16px 舒朗'} · ${radial ? '边缘径向渐隐' : '铺满容器'}`;
+      }
+      const onClick = event => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.pat) pat = btn.dataset.pat;
+        else if (btn.dataset.toggle === 'mask') radial = !radial;
+        else if (btn.dataset.toggle === 'dense') dense = !dense;
+        else if (btn.dataset.toggle === 'dark') dark = !dark;
+        sync();
+      };
+      el.addEventListener('click', onClick);
+      ctx.onCleanup(() => el.removeEventListener('click', onClick));
+      function reset() { pat = 'dots'; radial = true; dense = false; dark = false; sync(); }
+      reset();
+      return { reset };
+    },
+  });
+
+  registerDemo('c1-12', {
+    hint: '拖动曲率滑块或开启「叠加对比」，看超椭圆（Squircle）比普通圆角更顺滑的转角过渡。',
+    mount(el, ctx) {
+      el.innerHTML = `
+        <div class="c1-sq-wrap">
+          <div class="c1-sq-stage">
+            <div class="c1-sq-item">
+              <svg class="c1-sq-svg" viewBox="-52 -52 104 104" role="img" aria-label="超椭圆图形">
+                <path class="c1-sq-fill" fill="#1e3a5f"></path>
+                <rect class="c1-sq-ref" x="-44" y="-44" width="88" height="88" rx="22" fill="none" stroke="#ff5a36" stroke-width="2.4" stroke-dasharray="4 3" style="display:none"></rect>
+              </svg>
+              <span>Squircle（超椭圆）</span>
+            </div>
+            <div class="c1-sq-item" data-plain-box>
+              <svg class="c1-sq-svg" viewBox="-52 -52 104 104" role="img" aria-label="普通圆角图形">
+                <rect x="-44" y="-44" width="88" height="88" rx="22" fill="#8b95a5"></rect>
+              </svg>
+              <span>普通 border-radius</span>
+            </div>
+          </div>
+          <div class="c1-sq-bar">
+            <label class="c1-sq-slider">平滑度 n=<strong data-n>4.2</strong>
+              <input type="range" min="2.4" max="6.0" step="0.2" value="4.2" aria-label="调节超椭圆指数">
+            </label>
+            <button type="button" class="c1-sq-btn" data-overlay aria-pressed="false">叠加普通圆角轮廓</button>
+          </div>
+          <p class="c1-sq-status" role="status"></p>
+        </div>`;
+      const pathEl = el.querySelector('.c1-sq-fill');
+      const refEl = el.querySelector('.c1-sq-ref');
+      const range = el.querySelector('input[type="range"]');
+      const nOut = el.querySelector('[data-n]');
+      const overlayBtn = el.querySelector('[data-overlay]');
+      const status = el.querySelector('.c1-sq-status');
+      let n = 4.2, overlay = false;
+      function squirclePath(exp) {
+        const r = 44, steps = 96, pts = [];
+        for (let i = 0; i < steps; i++) {
+          const t = (i / steps) * Math.PI * 2;
+          const ct = Math.cos(t), st = Math.sin(t);
+          const x = Math.sign(ct) * Math.pow(Math.abs(ct), 2 / exp) * r;
+          const y = Math.sign(st) * Math.pow(Math.abs(st), 2 / exp) * r;
+          pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(2)},${y.toFixed(2)}`);
+        }
+        return `${pts.join(' ')}Z`;
+      }
+      function sync() {
+        pathEl.setAttribute('d', squirclePath(n));
+        nOut.textContent = n.toFixed(1);
+        range.value = String(n);
+        refEl.style.display = overlay ? '' : 'none';
+        overlayBtn.setAttribute('aria-pressed', String(overlay));
+        status.textContent = overlay
+          ? `红虚线为普通圆角，可见超椭圆在直边接转角处过渡更饱满（n=${n.toFixed(1)}）。`
+          : `当前超椭圆指数 n=${n.toFixed(1)}（约 4.2 接近苹果图标曲率）。`;
+      }
+      const onInput = () => { n = Number(range.value); sync(); };
+      const onToggle = () => { overlay = !overlay; sync(); };
+      range.addEventListener('input', onInput);
+      overlayBtn.addEventListener('click', onToggle);
+      ctx.onCleanup(() => {
+        range.removeEventListener('input', onInput);
+        overlayBtn.removeEventListener('click', onToggle);
+      });
+      function reset() { n = 4.2; overlay = false; sync(); }
+      reset();
+      return { reset };
+    },
+  });
 })();
 
 });
@@ -3242,6 +4229,161 @@ window.runDemoFile(2, () => {
       return { reset: reset, replay: replay, destroy: reset };
     },
   });
+
+  registerDemo('c2-11', {
+    hint: '对比左边的静态灰块与右边持续斜向扫光的骨架屏，也可切换为「AI 思考态」文字扫光。',
+    mount(el, ctx) {
+      el.innerHTML = `
+        <div class="c2-shim-wrap">
+          <div class="c2-shim-grid" data-mode-view="skeleton">
+            <div class="c2-shim-card">
+              <span class="c2-shim-cap">静态占位（无扫光）</span>
+              <div class="c2-shim-row">
+                <div class="c2-shim-bone c2-shim-avatar"></div>
+                <div class="c2-shim-lines"><div class="c2-shim-bone c2-shim-line"></div><div class="c2-shim-bone c2-shim-line c2-shim-line--short"></div></div>
+              </div>
+              <div class="c2-shim-bone c2-shim-block"></div>
+            </div>
+            <div class="c2-shim-card c2-shim-active">
+              <span class="c2-shim-cap">Shimmer 扫光加载</span>
+              <div class="c2-shim-row">
+                <div class="c2-shim-bone c2-shim-avatar"></div>
+                <div class="c2-shim-lines"><div class="c2-shim-bone c2-shim-line"></div><div class="c2-shim-bone c2-shim-line c2-shim-line--short"></div></div>
+              </div>
+              <div class="c2-shim-bone c2-shim-block"></div>
+            </div>
+          </div>
+          <div class="c2-shim-ai" hidden><span class="c2-shim-ai-text">✦ 正在检索上下文并生成回答…</span></div>
+          <div class="c2-shim-bar">
+            <button type="button" class="c2-shim-btn" data-mode="skeleton" aria-pressed="true">骨架屏对比</button>
+            <button type="button" class="c2-shim-btn" data-mode="ai" aria-pressed="false">AI 思考态</button>
+            <button type="button" class="c2-shim-btn" data-pause aria-pressed="false">暂停扫光</button>
+          </div>
+          <p class="c2-shim-status" role="status"></p>
+        </div>`;
+      const grid = el.querySelector('.c2-shim-grid');
+      const activeCard = el.querySelector('.c2-shim-active');
+      const aiBox = el.querySelector('.c2-shim-ai');
+      const modeBtns = [...el.querySelectorAll('[data-mode]')];
+      const pauseBtn = el.querySelector('[data-pause]');
+      const status = el.querySelector('.c2-shim-status');
+      let mode = 'skeleton', paused = false;
+      function sync() {
+        grid.hidden = mode !== 'skeleton';
+        aiBox.hidden = mode !== 'ai';
+        activeCard.classList.toggle('is-paused', paused);
+        activeCard.classList.toggle('is-reduced', ctx.reducedMotion);
+        aiBox.classList.toggle('is-paused', paused);
+        aiBox.classList.toggle('is-reduced', ctx.reducedMotion);
+        for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.textContent = paused ? '继续扫光' : '暂停扫光';
+        status.textContent = ctx.reducedMotion
+          ? '已减少动态：定格展示斜向高光带，避免循环闪动。'
+          : paused ? '扫光已暂停。' : mode === 'skeleton'
+            ? '右侧斜向亮带持续扫过，比静态灰块更有「仍在处理」的活感。'
+            : '文字内部斜向亮带循环掠过，常用于 AI 深度思考提示。';
+      }
+      function replay() {
+        paused = false;
+        activeCard.classList.remove('c2-shim-active');
+        void activeCard.offsetWidth;
+        activeCard.classList.add('c2-shim-active');
+        sync();
+      }
+      function reset() { mode = 'skeleton'; paused = false; sync(); }
+      const onClick = event => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.mode) mode = btn.dataset.mode;
+        else if (btn.hasAttribute('data-pause')) paused = !paused;
+        sync();
+      };
+      el.addEventListener('click', onClick);
+      ctx.onCleanup(() => el.removeEventListener('click', onClick));
+      reset();
+      return { reset, replay };
+    },
+  });
+
+  registerDemo('c2-12', {
+    hint: '观察光束沿圆角边框循环巡游，可切换光束配色、巡游速度或暂停定格。',
+    mount(el, ctx) {
+      const gid = `c2-beam-grad-${Math.random().toString(36).slice(2, 8)}`;
+      el.innerHTML = `
+        <div class="c2-beam-wrap">
+          <div class="c2-beam-stage">
+            <div class="c2-beam-card">
+              <svg class="c2-beam-svg" viewBox="0 0 248 68" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                    <stop offset="55%" stop-color="#38bdf8"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                </defs>
+                <rect class="c2-beam-base" x="1" y="1" width="246" height="66" rx="12" pathLength="100"/>
+                <rect class="c2-beam-glow" x="1" y="1" width="246" height="66" rx="12" pathLength="100" stroke="url(#${gid})"/>
+              </svg>
+              <strong>AI Prompt 输入框</strong>
+              <span>光束沿外框边缘流动，不干扰内部可读性</span>
+            </div>
+          </div>
+          <div class="c2-beam-bar">
+            <button type="button" class="c2-beam-btn" data-palette="cyan" aria-pressed="true">赛博青紫</button>
+            <button type="button" class="c2-beam-btn" data-palette="amber" aria-pressed="false">琥珀金</button>
+            <button type="button" class="c2-beam-btn" data-speed aria-pressed="false">高速巡游</button>
+            <button type="button" class="c2-beam-btn" data-pause aria-pressed="false">暂停</button>
+          </div>
+          <p class="c2-beam-status" role="status"></p>
+        </div>`;
+      const card = el.querySelector('.c2-beam-card');
+      const stops = el.querySelectorAll('linearGradient stop');
+      const palBtns = [...el.querySelectorAll('[data-palette]')];
+      const speedBtn = el.querySelector('[data-speed]');
+      const pauseBtn = el.querySelector('[data-pause]');
+      const status = el.querySelector('.c2-beam-status');
+      let palette = 'cyan', fast = false, paused = false;
+      function sync() {
+        const isAmber = palette === 'amber';
+        stops[0].setAttribute('stop-color', isAmber ? '#f59e0b' : '#38bdf8');
+        stops[1].setAttribute('stop-color', isAmber ? '#fbbf24' : '#38bdf8');
+        stops[2].setAttribute('stop-color', isAmber ? '#f97316' : '#a855f7');
+        card.style.setProperty('--beam-color', isAmber ? '#fbbf24' : '#38bdf8');
+        card.style.setProperty('--beam-dur', fast ? '1.35s' : '2.6s');
+        card.classList.toggle('is-paused', paused);
+        card.classList.toggle('is-reduced', ctx.reducedMotion);
+        for (const b of palBtns) b.setAttribute('aria-pressed', String(b.dataset.palette === palette));
+        speedBtn.setAttribute('aria-pressed', String(fast));
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.textContent = paused ? '继续' : '暂停';
+        status.textContent = ctx.reducedMotion
+          ? '已减少动态：光束静止停靠在边框拐角。'
+          : paused ? '边框光束已定格。' : `${isAmber ? '琥珀金' : '赛博青紫'}光束 · ${fast ? '1.35s 疾速' : '2.6s 柔缓'}绕边框巡游。`;
+      }
+      function replay() {
+        paused = false;
+        const glow = el.querySelector('.c2-beam-glow');
+        glow.style.animation = 'none';
+        void glow.getBoundingClientRect();
+        glow.style.animation = '';
+        sync();
+      }
+      function reset() { palette = 'cyan'; fast = false; paused = false; sync(); }
+      const onClick = event => {
+        const btn = event.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.palette) palette = btn.dataset.palette;
+        else if (btn.hasAttribute('data-speed')) fast = !fast;
+        else if (btn.hasAttribute('data-pause')) paused = !paused;
+        sync();
+      };
+      el.addEventListener('click', onClick);
+      ctx.onCleanup(() => el.removeEventListener('click', onClick));
+      reset();
+      return { reset, replay };
+    },
+  });
 })();
 
 });
@@ -3504,6 +4646,195 @@ window.runDemoFile(3, () => {
     ({ stage, say, play }) => collision(stage, say, play, false), true);
   register('c3-12', '点按「重播」，观察碰撞瞬间插入的局部高反差画面。',
     ({ stage, say, play }) => collision(stage, say, play, true), true);
+
+  registerDemo('c3-13', {
+    hint: '点按不同宽度的标签，观察高亮胶囊平滑滑移并自动伸缩宽度；点「重播」自动演示连续切换。',
+    mount(el, ctx) {
+      const items = [
+        { label: '概览', body: '概览视图：窄标签胶囊，指示当前激活分段。' },
+        { label: 'Prompt 调试', body: 'Prompt 调试：胶囊自动拉宽并弹性滑移到更长标签上。' },
+        { label: 'API', body: 'API 面板：胶囊瞬间收窄，位置与宽度同步过渡。' },
+        { label: '发布日志', body: '发布日志：单层背景胶囊连续移动，比硬切闪烁自然得多。' },
+      ];
+      el.innerHTML = `
+        <div class="c3-pill-wrap">
+          <div class="c3-pill-track" role="tablist" aria-label="分段控件">
+            <span class="c3-pill-indicator" aria-hidden="true"></span>
+            ${items.map((it, i) => `<button type="button" role="tab" class="c3-pill-tab" data-idx="${i}" aria-selected="${i === 0}">${it.label}</button>`).join('')}
+          </div>
+          <div class="c3-pill-panel" role="tabpanel"></div>
+          <p class="c3-pill-status" role="status"></p>
+        </div>`;
+      const track = el.querySelector('.c3-pill-track');
+      const indicator = el.querySelector('.c3-pill-indicator');
+      const tabs = [...el.querySelectorAll('.c3-pill-tab')];
+      const panel = el.querySelector('.c3-pill-panel');
+      const status = el.querySelector('.c3-pill-status');
+      let active = 0;
+      let timers = [];
+      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+      function positionPill(animate = true) {
+        const btn = tabs[active];
+        if (!btn) return;
+        if (!animate || ctx.reducedMotion) indicator.style.transition = 'none';
+        else indicator.style.transition = '';
+        indicator.style.width = `${btn.offsetWidth}px`;
+        indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+        if (!animate && !ctx.reducedMotion) {
+          void indicator.offsetWidth;
+          indicator.style.transition = '';
+        }
+      }
+      function select(index, animate = true) {
+        active = index;
+        tabs.forEach((b, i) => b.setAttribute('aria-selected', String(i === active)));
+        panel.textContent = items[active].body;
+        positionPill(animate);
+        status.textContent = `当前选中「${items[active].label}」 · 胶囊宽 ${Math.round(tabs[active].offsetWidth)}px`;
+      }
+      const onClick = event => {
+        const btn = event.target.closest('.c3-pill-tab');
+        if (!btn) return;
+        clearTimers();
+        select(Number(btn.dataset.idx), true);
+      };
+      const onKey = event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        clearTimers();
+        const next = (active + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(next, true);
+        tabs[next].focus();
+      };
+      track.addEventListener('click', onClick);
+      track.addEventListener('keydown', onKey);
+      let ro;
+      if (typeof ResizeObserver === 'function') {
+        ro = new ResizeObserver(() => positionPill(false));
+        ro.observe(track);
+      }
+      function replay() {
+        clearTimers();
+        select(0, false);
+        if (ctx.reducedMotion) {
+          select(1, false);
+          status.textContent = '已减少动态：直接切换至「Prompt 调试」。';
+          return;
+        }
+        [1, 2, 3, 0].forEach((idx, step) => {
+          timers.push(setTimeout(() => select(idx, true), (step + 1) * 480));
+        });
+      }
+      function reset() { clearTimers(); select(0, false); }
+      ctx.onCleanup(() => {
+        clearTimers();
+        track.removeEventListener('click', onClick);
+        track.removeEventListener('keydown', onKey);
+        ro?.disconnect();
+      });
+      requestAnimationFrame(() => positionPill(false));
+      reset();
+      return { reset, replay, destroy: clearTimers };
+    },
+  });
+
+  registerDemo('c3-14', {
+    hint: '点按「完成部署」或「重播」，体验关键操作达成瞬间的纸屑迸发与勾选反馈。',
+    mount(el, ctx) {
+      el.innerHTML = `
+        <div class="c3-cel-wrap">
+          <canvas class="c3-cel-canvas" aria-hidden="true"></canvas>
+          <button type="button" class="c3-cel-btn" data-trigger>完成部署</button>
+          <p class="c3-cel-status" role="status"></p>
+        </div>`;
+      const wrap = el.querySelector('.c3-cel-wrap');
+      const canvas = el.querySelector('.c3-cel-canvas');
+      const btn = el.querySelector('[data-trigger]');
+      const status = el.querySelector('.c3-cel-status');
+      const g = canvas.getContext('2d');
+      const colors = ['#e11d48', '#f59e0b', '#10b981', '#2563eb', '#8b5cf6', '#ec4899'];
+      let particles = [];
+      let raf = 0;
+      let popTimer = 0;
+      let count = 0;
+      function stop() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        clearTimeout(popTimer);
+        popTimer = 0;
+        particles = [];
+        g.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.round(rect.width));
+        canvas.height = Math.max(1, Math.round(rect.height));
+      }
+      function tick() {
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter(p => p.life > 0);
+        for (const p of particles) {
+          p.vx *= 0.985;
+          p.vy += 0.19;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= 0.022;
+          g.save();
+          g.globalAlpha = Math.max(0, Math.min(1, p.life));
+          g.translate(p.x, p.y);
+          g.rotate(p.rot);
+          g.fillStyle = p.color;
+          g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          g.restore();
+        }
+        if (particles.length) raf = requestAnimationFrame(tick);
+        else raf = 0;
+      }
+      function celebrate() {
+        count += 1;
+        btn.classList.add('is-done', 'is-pop');
+        btn.textContent = '✓ 已上线 · 再庆祝一次';
+        clearTimeout(popTimer);
+        popTimer = setTimeout(() => btn.classList.remove('is-pop'), 220);
+        if (ctx.reducedMotion) {
+          status.textContent = `已减少动态：已完成第 ${count} 次部署，用清晰勾选态替代飞散纸屑。`;
+          return;
+        }
+        resize();
+        const cx = canvas.width / 2;
+        const cy = canvas.height * 0.48;
+        for (let i = 0; i < 36; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.45;
+          const speed = 2.6 + Math.random() * 4.4;
+          particles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            w: 5 + Math.random() * 4,
+            h: 3 + Math.random() * 3,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.35,
+            color: colors[i % colors.length],
+            life: 1,
+          });
+        }
+        status.textContent = `第 ${count} 次发布成功 · 36 片轻量纸屑在约 1 秒内自然落幕。`;
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      function reset() {
+        stop();
+        count = 0;
+        btn.classList.remove('is-done', 'is-pop');
+        btn.textContent = '完成部署';
+        status.textContent = '待触发 · 点击按钮体验完成瞬间的轻量正向奖励。';
+      }
+      btn.addEventListener('click', celebrate);
+      ctx.onCleanup(() => { btn.removeEventListener('click', celebrate); stop(); });
+      reset();
+      return { reset, replay: celebrate, destroy: stop };
+    },
+  });
 })();
 
 });
@@ -3866,6 +5197,124 @@ window.runDemoFile(4, () => {
       return { reset };
     },
   });
+
+  registerDemo('c4-11', {
+    hint: '划选下方任意文字或直接点按带虚线的短语，上方立即就近弹出悬浮工具条并可应用格式。',
+    mount(el, ctx) {
+      const defaults = [
+        { orig: '让按钮更克制优雅', short: '精简按钮质感' },
+        { orig: '用悬停微交互代替弹窗', short: '悬停反馈替代弹窗' },
+        { orig: '保持移动端零溢出', short: '移动端零溢出' },
+      ];
+      el.innerHTML = `
+        <div class="c4-sel-wrap">
+          <div class="c4-sel-doc">
+            <div class="c4-sel-toolbar" role="toolbar" aria-label="选中文本工具条" hidden>
+              <button type="button" data-act="bold" aria-pressed="false">加粗</button>
+              <button type="button" data-act="mark" aria-pressed="false">荧光标注</button>
+              <button type="button" data-act="rewrite" aria-pressed="false">AI 精简</button>
+            </div>
+            写 Prompt 时可以这样描述：<span class="c4-sel-phrase" tabindex="0" data-i="0">让按钮更克制优雅</span>，同时<span class="c4-sel-phrase" tabindex="0" data-i="1">用悬停微交互代替弹窗</span>，并<span class="c4-sel-phrase" tabindex="0" data-i="2">保持移动端零溢出</span>。
+          </div>
+          <p class="c4-sel-status" role="status"></p>
+        </div>`;
+      const doc = el.querySelector('.c4-sel-doc');
+      const toolbar = el.querySelector('.c4-sel-toolbar');
+      const phrases = [...el.querySelectorAll('.c4-sel-phrase')];
+      const status = el.querySelector('.c4-sel-status');
+      const actBtns = {
+        bold: toolbar.querySelector('[data-act="bold"]'),
+        mark: toolbar.querySelector('[data-act="mark"]'),
+        rewrite: toolbar.querySelector('[data-act="rewrite"]'),
+      };
+      let current = null;
+      function syncToolbar() {
+        if (!current) {
+          toolbar.hidden = true;
+          return;
+        }
+        const docRect = doc.getBoundingClientRect();
+        const r = current.getBoundingClientRect();
+        const cx = r.left - docRect.left + r.width / 2;
+        const clamped = Math.max(92, Math.min(docRect.width - 92, cx));
+        toolbar.style.left = `${clamped}px`;
+        toolbar.hidden = false;
+        actBtns.bold.setAttribute('aria-pressed', String(current.classList.contains('is-bold')));
+        actBtns.mark.setAttribute('aria-pressed', String(current.classList.contains('is-mark')));
+        actBtns.rewrite.setAttribute('aria-pressed', String(current.dataset.short === '1'));
+      }
+      function selectPhrase(node) {
+        phrases.forEach(p => p.classList.toggle('is-selected', p === node));
+        current = node;
+        syncToolbar();
+        if (node) status.textContent = `已选中「${node.textContent}」· 工具条已就近弹出，点选动作立即生效。`;
+      }
+      const onDocClick = event => {
+        const btn = event.target.closest('.c4-sel-toolbar button');
+        if (btn && current) {
+          const act = btn.dataset.act;
+          const idx = Number(current.dataset.i);
+          if (act === 'bold') current.classList.toggle('is-bold');
+          else if (act === 'mark') current.classList.toggle('is-mark');
+          else if (act === 'rewrite') {
+            const isShort = current.dataset.short === '1';
+            current.dataset.short = isShort ? '0' : '1';
+            current.textContent = isShort ? defaults[idx].orig : defaults[idx].short;
+          }
+          syncToolbar();
+          status.textContent = `已对「${current.textContent}」应用${btn.textContent}。`;
+          return;
+        }
+        const ph = event.target.closest('.c4-sel-phrase');
+        if (ph) {
+          selectPhrase(ph);
+        } else if (!event.target.closest('.c4-sel-toolbar')) {
+          phrases.forEach(p => p.classList.remove('is-selected'));
+          current = null;
+          toolbar.hidden = true;
+          status.textContent = '已取消选中 · 点按或划选带虚线短语可重新唤出工具条。';
+        }
+      };
+      const onMouseUp = () => {
+        const sel = window.getSelection?.();
+        if (!sel || sel.isCollapsed) return;
+        const anchor = sel.anchorNode?.parentElement?.closest?.('.c4-sel-phrase');
+        if (anchor && doc.contains(anchor)) selectPhrase(anchor);
+      };
+      const onKey = event => {
+        const ph = event.target.closest('.c4-sel-phrase');
+        if (ph && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          selectPhrase(ph);
+        } else if (event.key === 'Escape' && current) {
+          phrases.forEach(p => p.classList.remove('is-selected'));
+          current = null;
+          toolbar.hidden = true;
+        }
+      };
+      doc.addEventListener('click', onDocClick);
+      doc.addEventListener('mouseup', onMouseUp);
+      doc.addEventListener('keydown', onKey);
+      ctx.onCleanup(() => {
+        doc.removeEventListener('click', onDocClick);
+        doc.removeEventListener('mouseup', onMouseUp);
+        doc.removeEventListener('keydown', onKey);
+      });
+      function reset() {
+        phrases.forEach((p, i) => {
+          p.className = 'c4-sel-phrase';
+          p.dataset.short = '0';
+          p.textContent = defaults[i].orig;
+        });
+        current = null;
+        toolbar.hidden = true;
+        status.textContent = '尚未选中文字 · 点按或划选任意带虚线短语试试。';
+      }
+      function replay() { selectPhrase(phrases[0]); }
+      reset();
+      return { reset, replay };
+    },
+  });
 }
 
 });
@@ -4177,6 +5626,86 @@ cat5Register('c5-10', '滚到列表底部自动追加下一批馆藏', ({scroll,
     },
   };
 }, {simulated: true, buttons: ['回列表顶部', '滚到列表底部']});
+
+registerDemo('c5-11', {
+  hint: '左右滑动标签条或点按快捷滚动，观察边缘渐隐遮罩随到达两端自动出现与消失；也可关闭遮罩对比硬裁切。',
+  mount(el, ctx) {
+    const tags = ['Bento Grid', 'Glassmorphism', 'Border Beam', 'Sliding Pill', 'Scroll Fade Mask', 'Streaming Text', 'Tabular Numbers', 'Stacked Toast', 'Slash Menu', 'Diff View'];
+    el.innerHTML = `
+      <div class="c5-fade-wrap">
+        <div class="c5-fade-shell">
+          <div class="c5-fade-rail" tabindex="0" aria-label="可横向滚动标签条">
+            ${tags.map(t => `<span class="c5-fade-chip">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="c5-fade-controls">
+          <button type="button" class="c5-fade-btn" data-pos="start">← 开头</button>
+          <button type="button" class="c5-fade-btn" data-pos="mid">中间</button>
+          <button type="button" class="c5-fade-btn" data-pos="end">末尾 →</button>
+          <button type="button" class="c5-fade-btn" data-mask aria-pressed="true">开启边缘渐隐</button>
+        </div>
+        <p class="c5-fade-status" role="status"></p>
+      </div>`;
+    const rail = el.querySelector('.c5-fade-rail');
+    const maskBtn = el.querySelector('[data-mask]');
+    const status = el.querySelector('.c5-fade-status');
+    let maskOn = true;
+    function updateMask() {
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const leftFade = maskOn && rail.scrollLeft > 4;
+      const rightFade = maskOn && (maxScroll - rail.scrollLeft) > 4;
+      if (!maskOn || (!leftFade && !rightFade)) {
+        rail.style.maskImage = 'none';
+        rail.style.webkitMaskImage = 'none';
+      } else {
+        const l = leftFade ? 'transparent 0%, #000 32px' : '#000 0%';
+        const r = rightFade ? '#000 calc(100% - 32px), transparent 100%' : '#000 100%';
+        const grad = `linear-gradient(to right, ${l}, ${r})`;
+        rail.style.maskImage = grad;
+        rail.style.webkitMaskImage = grad;
+      }
+      maskBtn.setAttribute('aria-pressed', String(maskOn));
+      maskBtn.textContent = maskOn ? '边缘渐隐：已开启' : '边缘渐隐：已关闭（硬裁切）';
+      const state = !maskOn ? '已关闭遮罩，两侧直接硬裁切。'
+        : leftFade && rightFade ? '处于中间 · 左右两侧同时渐隐提示双向可滚。'
+        : rightFade ? '处于开头 · 仅右侧渐隐提示向右还有内容。'
+        : leftFade ? '到达末尾 · 右侧遮罩撤除，仅左侧渐隐。'
+        : '内容已全部展示，无需渐隐。';
+      status.textContent = state;
+    }
+    const onScroll = () => updateMask();
+    const onClick = event => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      if (btn.dataset.pos === 'start') rail.scrollLeft = 0;
+      else if (btn.dataset.pos === 'mid') rail.scrollLeft = Math.round(maxScroll * 0.5);
+      else if (btn.dataset.pos === 'end') rail.scrollLeft = maxScroll;
+      else if (btn.hasAttribute('data-mask')) maskOn = !maskOn;
+      updateMask();
+    };
+    rail.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener('click', onClick);
+    let ro;
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(updateMask);
+      ro.observe(rail);
+    }
+    function reset() {
+      maskOn = true;
+      rail.scrollLeft = 0;
+      updateMask();
+    }
+    ctx.onCleanup(() => {
+      rail.removeEventListener('scroll', onScroll);
+      el.removeEventListener('click', onClick);
+      ro?.disconnect();
+    });
+    requestAnimationFrame(updateMask);
+    reset();
+    return { reset };
+  },
+});
 
 });
 </script>
@@ -4588,6 +6117,221 @@ registerDemo('c6-10', {
     ctx.onCleanup(stop);
     play();
     return { reset, replay: play, destroy: reset };
+  },
+});
+
+registerDemo('c6-11', {
+  hint: '观察 AI 按词块（Token）不均匀节奏流式吐字；生成中途可随时点「停止生成」中断，点「重播」重新流式输出。',
+  simulated: false,
+  mount(el, ctx) {
+    const chunks = [
+      { t: '好的，', d: 90 }, { t: '建议把', d: 70 }, { t: '首屏卡片', d: 110 },
+      { t: '加上 ', d: 65 }, { t: 'Border Beam ', d: 120 }, { t: '微光边框，', d: 95 },
+      { t: '数字指标', d: 80 }, { t: '启用 ', d: 70 }, { t: 'tabular-nums', d: 130 },
+      { t: ' 防止跳动，', d: 95 }, { t: '最后在提交成功时', d: 110 }, { t: '补一次克制的', d: 90 },
+      { t: '纸屑庆祝。', d: 120 },
+    ];
+    el.innerHTML = `
+      <div class="c6-stream-wrap">
+        <div class="c6-stream-bubble">
+          <div class="c6-stream-head"><span>✦ AI 助手回复</span><span data-rate>准备就绪</span></div>
+          <div class="c6-stream-body" aria-live="polite"></div>
+        </div>
+        <div class="c6-stream-bar">
+          <button type="button" class="c6-mini-btn" data-stop>停止生成</button>
+          <button type="button" class="c6-mini-btn" data-again>重新生成</button>
+        </div>
+        <p class="c6-caption" role="status"></p>
+      </div>`;
+    const body = el.querySelector('.c6-stream-body');
+    const rate = el.querySelector('[data-rate]');
+    const stopBtn = el.querySelector('[data-stop]');
+    const againBtn = el.querySelector('[data-again]');
+    const caption = el.querySelector('.c6-caption');
+    let timer = 0, idx = 0, running = false;
+    const cursor = document.createElement('span');
+    cursor.className = 'c6-stream-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = 0; } }
+    function finish(aborted) {
+      clearTimer();
+      running = false;
+      cursor.remove();
+      stopBtn.disabled = true;
+      rate.textContent = aborted ? `已中止（${idx}/${chunks.length} 词块）` : `完成（${chunks.length} 词块）`;
+      caption.textContent = aborted
+        ? '已中途停止流式生成，保留已输出的词块。'
+        : '流式输出完成：按词块（Token）而非机械单字节奏逐步呈现。';
+    }
+    function step() {
+      if (!running) return;
+      if (idx >= chunks.length) { finish(false); return; }
+      const item = chunks[idx++];
+      const span = document.createElement('span');
+      span.className = 'c6-stream-chunk';
+      span.textContent = item.t;
+      body.insertBefore(span, cursor);
+      rate.textContent = `流式输出中 ${idx}/${chunks.length}`;
+      timer = setTimeout(step, item.d);
+    }
+    function play() {
+      clearTimer();
+      body.replaceChildren();
+      idx = 0;
+      if (ctx.reducedMotion) {
+        running = false;
+        body.textContent = chunks.map(c => c.t).join('');
+        stopBtn.disabled = true;
+        rate.textContent = '已一次性展示';
+        caption.textContent = '已减少动态：直接呈现完整生成结果。';
+        return;
+      }
+      running = true;
+      stopBtn.disabled = false;
+      body.append(cursor);
+      caption.textContent = '正在按词块流式吐字，可随时点「停止生成」。';
+      timer = setTimeout(step, 120);
+    }
+    function reset() {
+      clearTimer();
+      running = false;
+      idx = 0;
+      body.replaceChildren();
+      stopBtn.disabled = true;
+      rate.textContent = '待生成';
+      caption.textContent = '已清空输出区。点「重新生成」或「重播」开始流式输出。';
+    }
+    const onStop = () => { if (running) finish(true); };
+    stopBtn.addEventListener('click', onStop);
+    againBtn.addEventListener('click', play);
+    ctx.onCleanup(() => {
+      clearTimer();
+      stopBtn.removeEventListener('click', onStop);
+      againBtn.removeEventListener('click', play);
+    });
+    play();
+    return { reset, replay: play, destroy: clearTimer };
+  },
+});
+
+registerDemo('c6-12', {
+  hint: '盯住右侧虚线标尺：上方比例数字跳动时边缘左右晃动，下方启用 tabular-nums 后完全纹丝不动。',
+  simulated: false,
+  mount(el, ctx) {
+    const samples = ['¥1,111.11', '¥8,888.88', '¥1,011.19', '¥9,848.60', '¥1,171.14', '¥8,680.88'];
+    el.innerHTML = `
+      <div class="c6-tab-wrap">
+        <div class="c6-tab-board">
+          <div class="c6-tab-row">
+            <span class="c6-tab-label">比例数字（易抖动）</span>
+            <span class="c6-tab-num c6-tab-num--prop" data-prop>¥1,111.11</span>
+          </div>
+          <div class="c6-tab-row">
+            <span class="c6-tab-label">Tabular Numbers（等宽对齐）</span>
+            <span class="c6-tab-num c6-tab-num--tab" data-tab>¥1,111.11</span>
+          </div>
+        </div>
+        <div class="c6-tab-bar">
+          <button type="button" class="c6-mini-btn" data-toggle aria-pressed="true">暂停跳动</button>
+          <button type="button" class="c6-mini-btn" data-step>手动切下一组</button>
+        </div>
+        <p class="c6-caption" role="status"></p>
+      </div>`;
+    const propEl = el.querySelector('[data-prop]');
+    const tabEl = el.querySelector('[data-tab]');
+    const toggleBtn = el.querySelector('[data-toggle]');
+    const stepBtn = el.querySelector('[data-step]');
+    const caption = el.querySelector('.c6-caption');
+    let timer = 0, idx = 0, running = !ctx.reducedMotion;
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+    function render() {
+      const val = samples[idx % samples.length];
+      propEl.textContent = val;
+      tabEl.textContent = val;
+      toggleBtn.setAttribute('aria-pressed', String(running));
+      toggleBtn.textContent = running ? '暂停跳动' : '开始跳动';
+      caption.textContent = running
+        ? '同频切换 1 与 8 密集数字：上方总宽忽宽忽窄，下方等宽数字小数点与右缘始终锁死。'
+        : '已暂停 · 点「手动切下一组」可逐帧对比宽窄差异。';
+    }
+    function start() {
+      stop();
+      if (ctx.reducedMotion) {
+        running = false;
+        render();
+        caption.textContent = '已减少动态：点「手动切下一组」对比 1111 与 8888 的宽度变化。';
+        return;
+      }
+      running = true;
+      render();
+      timer = setInterval(() => { idx = (idx + 1) % samples.length; render(); }, 460);
+    }
+    function reset() {
+      stop();
+      idx = 0;
+      running = !ctx.reducedMotion;
+      if (running) start();
+      else render();
+    }
+    const onToggle = () => { if (running) { stop(); running = false; render(); } else start(); };
+    const onStep = () => { idx = (idx + 1) % samples.length; render(); };
+    toggleBtn.addEventListener('click', onToggle);
+    stepBtn.addEventListener('click', onStep);
+    ctx.onCleanup(() => {
+      stop();
+      toggleBtn.removeEventListener('click', onToggle);
+      stepBtn.removeEventListener('click', onStep);
+    });
+    reset();
+    return { reset, replay: start, destroy: stop };
+  },
+});
+
+registerDemo('c6-13', {
+  hint: '切换 1 行、2 行、3 行或展开全文，观察卡片摘要如何按行数截断并自动补齐省略号。',
+  simulated: false,
+  mount(el, ctx) {
+    el.innerHTML = `
+      <div class="c6-clamp-wrap">
+        <div class="c6-clamp-card">
+          <div class="c6-clamp-meta">
+            <span>Prompt 卡片摘要</span>
+            <span class="c6-clamp-code" data-code>line-clamp: 2</span>
+          </div>
+          <p class="c6-clamp-text" data-lines="2">在设计信息流或 Bento 卡片网格时，每条摘要的真实字数往往长短不一。使用 CSS 多行截断（line-clamp）可以把溢出内容收束到统一行数并自动补上省略号，避免卡片参差不齐，也能按需展开全文阅读。</p>
+        </div>
+        <div class="c6-clamp-bar" role="group" aria-label="切换截断行数">
+          <button type="button" class="c6-mini-btn" data-clamp="1" aria-pressed="false">1 行</button>
+          <button type="button" class="c6-mini-btn" data-clamp="2" aria-pressed="true">2 行</button>
+          <button type="button" class="c6-mini-btn" data-clamp="3" aria-pressed="false">3 行</button>
+          <button type="button" class="c6-mini-btn" data-clamp="none" aria-pressed="false">展开全文</button>
+        </div>
+        <p class="c6-caption" role="status"></p>
+      </div>`;
+    const textEl = el.querySelector('.c6-clamp-text');
+    const codeEl = el.querySelector('[data-code]');
+    const btns = [...el.querySelectorAll('[data-clamp]')];
+    const caption = el.querySelector('.c6-caption');
+    let lines = '2';
+    function sync() {
+      textEl.dataset.lines = lines;
+      codeEl.textContent = lines === 'none' ? 'line-clamp: none' : `line-clamp: ${lines}`;
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.clamp === lines)));
+      caption.textContent = lines === 'none'
+        ? '已取消行数限制，展示全部正文内容。'
+        : `最多显示 ${lines} 行，超出部分自动截断并补上省略号（…）。`;
+    }
+    const onClick = event => {
+      const btn = event.target.closest('[data-clamp]');
+      if (!btn) return;
+      lines = btn.dataset.clamp;
+      sync();
+    };
+    el.addEventListener('click', onClick);
+    ctx.onCleanup(() => el.removeEventListener('click', onClick));
+    function reset() { lines = '2'; sync(); }
+    reset();
+    return { reset };
   },
 });
 
@@ -5073,6 +6817,171 @@ window.runDemoFile(7, () => {
       elRoot.append(frame, note);
       reset();
       return { reset, replay: openLight, destroy: reset };
+    },
+  });
+
+  registerDemo('c7-11', {
+    hint: '拖动中间分隔条、聚焦后按方向键，或点按预设比例，实时调节左右两栏宽度。',
+    simulated: false,
+    mount(elRoot, ctx) {
+      elRoot.innerHTML = `
+        <div class="c7-rs-wrap">
+          <div class="c7-rs-box" style="--rs-pct:46%">
+            <div class="c7-rs-left"><code>const ui = {<br>&nbsp;&nbsp;split: true,<br>&nbsp;&nbsp;ratio: '46%'<br>};</code></div>
+            <div class="c7-rs-handle" role="separator" aria-orientation="vertical" aria-label="拖动调节分栏比例" aria-valuemin="22" aria-valuemax="78" aria-valuenow="46" tabindex="0"></div>
+            <div class="c7-rs-right"><strong>实时预览区</strong><span data-ratio>左 46% · 右 54%</span></div>
+          </div>
+          <div class="c7-rs-bar" role="group" aria-label="分栏预设比例">
+            <button type="button" class="c7-mini-btn" data-pct="30">30 / 70</button>
+            <button type="button" class="c7-mini-btn" data-pct="50">50 / 50</button>
+            <button type="button" class="c7-mini-btn" data-pct="70">70 / 30</button>
+          </div>
+        </div>`;
+      const box = elRoot.querySelector('.c7-rs-box');
+      const leftCode = elRoot.querySelector('.c7-rs-left code');
+      const handle = elRoot.querySelector('.c7-rs-handle');
+      const ratioOut = elRoot.querySelector('[data-ratio]');
+      const presets = [...elRoot.querySelectorAll('[data-pct]')];
+      const note = statusOf(elRoot);
+      elRoot.append(note);
+      let pct = 46;
+      let dragging = false;
+      function apply(next) {
+        pct = Math.max(22, Math.min(78, Math.round(next)));
+        box.style.setProperty('--rs-pct', `${pct}%`);
+        handle.setAttribute('aria-valuenow', String(pct));
+        ratioOut.textContent = `左 ${pct}% · 右 ${100 - pct}%`;
+        leftCode.innerHTML = `const ui = {<br>&nbsp;&nbsp;split: true,<br>&nbsp;&nbsp;ratio: '${pct}%'<br>};`;
+        presets.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.pct) === pct)));
+        note.textContent = `当前分栏比例：代码区 ${pct}% / 预览区 ${100 - pct}%（双击分隔条可回 50/50）。`;
+      }
+      function updateFromClientX(clientX) {
+        const rect = box.getBoundingClientRect();
+        if (!rect.width) return;
+        apply(((clientX - rect.left) / rect.width) * 100);
+      }
+      listen(ctx, handle, 'pointerdown', event => {
+        dragging = true;
+        handle.classList.add('is-dragging');
+        handle.setPointerCapture?.(event.pointerId);
+        updateFromClientX(event.clientX);
+      });
+      listen(ctx, handle, 'pointermove', event => {
+        if (dragging) updateFromClientX(event.clientX);
+      });
+      const stopDrag = () => {
+        dragging = false;
+        handle.classList.remove('is-dragging');
+      };
+      listen(ctx, handle, 'pointerup', stopDrag);
+      listen(ctx, handle, 'pointercancel', stopDrag);
+      listen(ctx, handle, 'dblclick', () => apply(50));
+      listen(ctx, handle, 'keydown', event => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); apply(pct - 4); }
+        else if (event.key === 'ArrowRight') { event.preventDefault(); apply(pct + 4); }
+        else if (event.key === 'Home') { event.preventDefault(); apply(22); }
+        else if (event.key === 'End') { event.preventDefault(); apply(78); }
+      });
+      listen(ctx, elRoot, 'click', event => {
+        const btn = event.target.closest('[data-pct]');
+        if (btn) apply(Number(btn.dataset.pct));
+      });
+      function reset() { stopDrag(); apply(46); }
+      reset();
+      return { reset, destroy: stopDrag };
+    },
+  });
+
+  registerDemo('c7-12', {
+    hint: '点「推送通知」观察新通知压入堆叠层；悬停通知区或点「展开堆叠」即可逐条查看与关闭。',
+    simulated: false,
+    mount(elRoot, ctx) {
+      const catalog = [
+        { text: '设计稿已自动保存', tone: 'ok' },
+        { text: '构建成功 · 耗时 1.2s', tone: 'info' },
+        { text: '已复制 Tailwind 代码', tone: 'ok' },
+        { text: '检测到 1 处对比度警告', tone: 'warn' },
+        { text: '已推送至预览环境', tone: 'info' },
+      ];
+      elRoot.innerHTML = `
+        <div class="c7-toast-wrap">
+          <div class="c7-toast-viewport">
+            <div class="c7-toast-stack" aria-live="polite" aria-label="堆叠通知列表"></div>
+          </div>
+          <div class="c7-toast-bar">
+            <button type="button" class="c7-mini-btn" data-push>+ 推送通知</button>
+            <button type="button" class="c7-mini-btn" data-expand aria-pressed="false">展开堆叠</button>
+          </div>
+        </div>`;
+      const stack = elRoot.querySelector('.c7-toast-stack');
+      const pushBtn = elRoot.querySelector('[data-push]');
+      const expandBtn = elRoot.querySelector('[data-expand]');
+      const note = statusOf(elRoot);
+      elRoot.append(note);
+      let items = [];
+      let seq = 0;
+      let pinnedExpand = false;
+      let hovered = false;
+      function render() {
+        const expanded = pinnedExpand || hovered;
+        stack.replaceChildren();
+        const visible = items.slice(0, 3);
+        visible.forEach((item, depth) => {
+          const row = el('div', 'c7-toast-item');
+          row.dataset.tone = item.tone;
+          row.style.zIndex = String(10 - depth);
+          if (expanded) {
+            row.style.transform = `translateY(${-depth * 42}px) scale(1)`;
+            row.style.opacity = '1';
+          } else {
+            row.style.transform = `translateY(${-depth * 10}px) scale(${(1 - depth * 0.06).toFixed(2)})`;
+            row.style.opacity = String(Math.max(0.45, 1 - depth * 0.22));
+          }
+          const dot = el('span', 'c7-toast-dot');
+          dot.setAttribute('aria-hidden', 'true');
+          const label = el('span', 'c7-toast-text', item.text);
+          const close = button('c7-toast-close', '×');
+          close.setAttribute('aria-label', `关闭通知 ${item.text}`);
+          close.dataset.dismiss = String(item.id);
+          row.append(dot, label, close);
+          stack.append(row);
+        });
+        expandBtn.setAttribute('aria-pressed', String(pinnedExpand));
+        expandBtn.textContent = pinnedExpand ? '收起堆叠' : '展开堆叠';
+        note.textContent = items.length === 0
+          ? '通知已全部清空 · 点「+ 推送通知」或「重置」重新生成。'
+          : expanded
+            ? `已展开 ${visible.length} 条通知（共 ${items.length} 条），可逐条点 × 关闭。`
+            : `堆叠态：${visible.length} 条通知按景深缩放叠放，不遮挡主界面。`;
+      }
+      function pushOne() {
+        const tpl = catalog[seq % catalog.length];
+        seq += 1;
+        items.unshift({ id: seq, text: `${tpl.text} #${seq}`, tone: tpl.tone });
+        if (items.length > 5) items.pop();
+        render();
+      }
+      function reset() {
+        seq = 0;
+        pinnedExpand = false;
+        hovered = false;
+        items = [];
+        pushOne();
+        pushOne();
+      }
+      listen(ctx, pushBtn, 'click', pushOne);
+      listen(ctx, expandBtn, 'click', () => { pinnedExpand = !pinnedExpand; render(); });
+      listen(ctx, stack, 'pointerenter', () => { hovered = true; render(); });
+      listen(ctx, stack, 'pointerleave', () => { hovered = false; render(); });
+      listen(ctx, stack, 'click', event => {
+        const btn = event.target.closest('[data-dismiss]');
+        if (!btn) return;
+        const id = Number(btn.dataset.dismiss);
+        items = items.filter(it => it.id !== id);
+        render();
+      });
+      reset();
+      return { reset, replay: pushOne };
     },
   });
 })();
@@ -6221,6 +8130,184 @@ window.runDemoFile(8, () => {
       reset();
       return { reset, replay: start };
     }, true);
+
+  demo('c8-14', '在输入框键入 /（或点「输入 / 唤出」），用方向键与回车或直接点选命令插入内容块。',
+    ({ panel, select, listen, button, status }) => {
+      const commands = [
+        { key: 'h2', title: 'H2 章节标题', tag: '/h2', cls: 'c8-slash-block--h2', text: '## 发布检查清单' },
+        { key: 'todo', title: '☑ 待办事项', tag: '/todo', cls: '', text: '☑ 核对暗色与亮色主题对比度' },
+        { key: 'ai', title: '✦ AI 续写段落', tag: '/ai', cls: '', text: '✦ AI 生成：优先用渐进式披露减少首屏认知负担。' },
+        { key: 'code', title: '</> 代码片段', tag: '/code', cls: 'c8-slash-block--code', text: 'font-variant-numeric: tabular-nums;' },
+      ];
+      panel.innerHTML = `
+        <div class="c8-slash-doc" aria-label="文档预览"></div>
+        <div class="c8-slash-input-wrap">
+          <input type="text" class="c8-slash-input" placeholder="输入 / 唤出块级指令（如 /ai、/todo）…" autocomplete="off" aria-label="斜杠命令输入框">
+          <div class="c8-slash-menu" role="listbox" aria-label="斜杠指令列表" hidden></div>
+        </div>`;
+      const doc = select('.c8-slash-doc');
+      const input = select('.c8-slash-input');
+      const menu = select('.c8-slash-menu');
+      button('输入 / 唤出', () => {
+        input.value = '/';
+        input.focus();
+        syncMenu();
+      });
+      const result = status();
+      let filtered = [];
+      let activeIdx = 0;
+      function insertBlock(cmd) {
+        const block = document.createElement('div');
+        block.className = `c8-slash-block ${cmd.cls}`.trim();
+        block.textContent = cmd.text;
+        doc.append(block);
+        input.value = '';
+        menu.hidden = true;
+        result.textContent = `已通过斜杠菜单插入「${cmd.title}」（当前共 ${doc.childElementCount} 个块）。`;
+      }
+      function renderMenu() {
+        menu.replaceChildren();
+        if (!filtered.length) {
+          menu.hidden = true;
+          return;
+        }
+        menu.hidden = false;
+        filtered.forEach((cmd, i) => {
+          const opt = document.createElement('button');
+          opt.type = 'button';
+          opt.className = 'c8-slash-opt';
+          opt.setAttribute('role', 'option');
+          opt.setAttribute('aria-selected', String(i === activeIdx));
+          opt.innerHTML = `<span>${cmd.title}</span><span class="c8-slash-tag">${cmd.tag}</span>`;
+          listen(opt, 'click', () => insertBlock(cmd));
+          menu.append(opt);
+        });
+      }
+      function syncMenu() {
+        const val = input.value;
+        const slashAt = val.lastIndexOf('/');
+        if (slashAt < 0) {
+          filtered = [];
+          menu.hidden = true;
+          return;
+        }
+        const q = val.slice(slashAt + 1).trim().toLowerCase();
+        filtered = commands.filter(c => !q || c.key.includes(q) || c.title.toLowerCase().includes(q));
+        activeIdx = 0;
+        renderMenu();
+        result.textContent = filtered.length
+          ? `检测到 / 指令 · 匹配 ${filtered.length} 项（↑↓ 选择，Enter 插入）`
+          : `没有匹配 "/${q}" 的指令，可尝试 /h2、/todo、/ai、/code`;
+      }
+      listen(input, 'input', syncMenu);
+      listen(input, 'keydown', event => {
+        if (menu.hidden || !filtered.length) return;
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          activeIdx = (activeIdx + 1) % filtered.length;
+          renderMenu();
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+          renderMenu();
+        } else if (event.key === 'Enter') {
+          event.preventDefault();
+          insertBlock(filtered[activeIdx]);
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          menu.hidden = true;
+          result.textContent = '已收起斜杠菜单';
+        }
+      });
+      function reset() {
+        doc.innerHTML = '<div class="c8-slash-block">项目说明：在下方键入 / 即可就地插入结构化块。</div>';
+        input.value = '';
+        filtered = [];
+        menu.hidden = true;
+        result.textContent = '等待输入 / 唤出内联命令菜单';
+      }
+      reset();
+      return { reset, replay() { input.value = '/'; syncMenu(); } };
+    }, false);
+
+  demo('c8-15', '切换「行内 / 并排」审阅 AI 生成的代码差异，再点「采纳修改」或「保留原样」完成决策。',
+    ({ panel, select, button, status }) => {
+      panel.innerHTML = `
+        <div class="c8-diff-head">
+          <strong>button.css · AI 建议修改</strong>
+          <span class="c8-diff-stats"><span class="c8-diff-add-stat">+2</span><span class="c8-diff-del-stat">-1</span></span>
+        </div>
+        <div class="c8-diff-code" data-diff></div>
+        <div class="c8-row" data-diff-actions></div>`;
+      const codeBox = select('[data-diff]');
+      const bar = select('[data-diff-actions]');
+      const modeBtn = button('切换并排视图', () => {
+        viewMode = viewMode === 'unified' ? 'split' : 'unified';
+        render();
+      }, bar);
+      const acceptBtn = button('采纳修改', () => { decision = 'accepted'; render(); }, bar);
+      const rejectBtn = button('保留原样', () => { decision = 'rejected'; render(); }, bar);
+      const result = status();
+      let viewMode = 'unified';
+      let decision = 'pending';
+      function line(mark, text, cls = '') {
+        return `<div class="c8-diff-line ${cls}"><span>${mark}</span><code>${text}</code></div>`;
+      }
+      function render() {
+        modeBtn.textContent = viewMode === 'unified' ? '切换并排视图' : '切换行内视图';
+        acceptBtn.setAttribute('aria-pressed', String(decision === 'accepted'));
+        rejectBtn.setAttribute('aria-pressed', String(decision === 'rejected'));
+        if (decision === 'accepted') {
+          codeBox.innerHTML = [
+            line(' ', '.counter {'),
+            line('✓', '  font-variant-numeric: tabular-nums;', 'c8-diff-line--add'),
+            line('✓', '  transition: color 180ms ease;', 'c8-diff-line--add'),
+            line(' ', '}'),
+          ].join('');
+          result.textContent = '已采纳差异修改 · 绿色新增行已合入文件';
+          return;
+        }
+        if (decision === 'rejected') {
+          codeBox.innerHTML = [
+            line(' ', '.counter {'),
+            line(' ', '  font-variant-numeric: normal;'),
+            line(' ', '}'),
+          ].join('');
+          result.textContent = '已拒绝修改 · 保持原始代码不变';
+          return;
+        }
+        if (viewMode === 'unified') {
+          codeBox.innerHTML = [
+            line(' ', '.counter {'),
+            line('-', '  font-variant-numeric: normal;', 'c8-diff-line--del'),
+            line('+', '  font-variant-numeric: tabular-nums;', 'c8-diff-line--add'),
+            line('+', '  transition: color 180ms ease;', 'c8-diff-line--add'),
+            line(' ', '}'),
+          ].join('');
+          result.textContent = '行内模式（Unified）· 红底为删除，绿底为新增';
+        } else {
+          codeBox.innerHTML = `<div class="c8-diff-split">
+            <div class="c8-diff-col">
+              <div class="c8-diff-col-title">修改前</div>
+              ${line(' ', '.counter {')}
+              ${line('-', '  font-variant-numeric: normal;', 'c8-diff-line--del')}
+              ${line(' ', '}')}
+            </div>
+            <div class="c8-diff-col">
+              <div class="c8-diff-col-title">修改后</div>
+              ${line(' ', '.counter {')}
+              ${line('+', '  font-variant-numeric: tabular-nums;', 'c8-diff-line--add')}
+              ${line('+', '  transition: color 180ms ease;', 'c8-diff-line--add')}
+              ${line(' ', '}')}
+            </div>
+          </div>`;
+          result.textContent = '并排模式（Split）· 左右对照审阅删除与新增行';
+        }
+      }
+      function reset() { viewMode = 'unified'; decision = 'pending'; render(); }
+      reset();
+      return { reset };
+    }, false);
 })();
 
 });
